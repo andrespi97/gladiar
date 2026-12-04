@@ -1,0 +1,151 @@
+---
+const sliders = [
+	{ id: 'p', label: 'Personas haciendo tareas manuales', aria: 'Personas en tareas manuales', min: 1, max: 50, step: 1, value: 8, unit: '' },
+	{ id: 'h', label: 'Horas perdidas por persona y semana', aria: 'Horas perdidas por semana', min: 1, max: 20, step: 1, value: 6, unit: ' h' },
+	{ id: 'c', label: 'Coste por hora', aria: 'Coste por hora', min: 10, max: 100, step: 5, value: 35, unit: ' €' },
+];
+---
+
+<section class="calc-sec" id="g-calc">
+	<div class="wrap">
+		<p class="kicker">HAZ LAS CUENTAS</p>
+		<h2>¿Cuánto dinero dejas sobre la mesa <span>cada mes</span>?</h2>
+
+		<div class="calc">
+			<div class="controls">
+				{sliders.map((s) => (
+					<div class="sl">
+						<label for={`r-${s.id}`}>
+							{s.label}
+							<output id={`o-${s.id}`}>{s.value}{s.unit}</output>
+						</label>
+						<input
+							type="range"
+							id={`r-${s.id}`}
+							min={s.min}
+							max={s.max}
+							step={s.step}
+							value={s.value}
+							data-unit={s.unit}
+							aria-label={s.aria}
+						/>
+					</div>
+				))}
+				<p class="hint">Mueve los controles. El número de la derecha es lo que cuesta no hacer nada.</p>
+			</div>
+
+			<div class="loss">
+				<small>Pierdes aproximadamente</small>
+				<b id="loss" aria-live="polite">7.274 €</b>
+				<span>al mes en trabajo que el software haría por ti</span>
+				<a class="cta" href="#g-final">Recuperar ese dinero →</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.calc-sec {
+		--ice: #7df9ff;
+		--navy: #003049;
+		box-sizing: border-box;
+		min-height: 100svh;
+		display: flex;
+		align-items: center;
+		padding: clamp(48px, 8vw, 96px) clamp(20px, 3vw, 40px);
+		background: linear-gradient(180deg, #03060b 0%, var(--navy) 100%);
+		color: #fff;
+		font-family: 'Sora', system-ui, sans-serif;
+	}
+	.wrap { width: 100%; max-width: 1020px; margin: 0 auto; }
+	.kicker {
+		font-family: 'Geist Mono', ui-monospace, monospace;
+		font-size: 13px;
+		letter-spacing: 0.14em;
+		color: var(--ice);
+		margin: 0 0 12px;
+	}
+	h2 {
+		margin: 0;
+		font-size: clamp(23px, 3.8vw, 36px);
+		font-weight: 500;
+		line-height: 1.16;
+		letter-spacing: -0.01em;
+		max-width: 26ch;
+	}
+	h2 span { color: var(--ice); }
+
+	.calc { display: grid; gap: 28px; margin-top: 36px; }
+	@media (min-width: 720px) {
+		.calc { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 48px; }
+	}
+
+	.sl { margin-bottom: 24px; }
+	.sl label {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		font-size: 14px;
+		margin-bottom: 10px;
+	}
+	.sl output {
+		flex: none;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--ice);
+	}
+	.sl input[type='range'] { width: 100%; height: 24px; accent-color: var(--ice); cursor: pointer; }
+	.hint { font-size: 14px; line-height: 22px; opacity: 0.75; margin: 4px 0 0; }
+
+	.loss {
+		padding: 30px 26px;
+		text-align: center;
+		background: rgba(255, 255, 255, 0.08);
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		border-radius: 22px;
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		box-shadow: 0 12px 40px rgba(0, 20, 35, 0.35);
+	}
+	.loss small { font-size: 13px; opacity: 0.75; }
+	.loss b {
+		display: block;
+		margin: 8px 0 4px;
+		font-size: clamp(34px, 5vw, 48px);
+		font-weight: 600;
+		color: var(--ice);
+		font-variant-numeric: tabular-nums;
+	}
+	.loss span { display: block; font-size: 13px; opacity: 0.75; }
+	.cta {
+		display: inline-flex;
+		margin-top: 22px;
+		padding: 13px 24px;
+		border-radius: 999px;
+		background: var(--ice);
+		color: var(--navy);
+		font-weight: 600;
+		font-size: 15px;
+		text-decoration: none;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+	.cta:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(125, 249, 255, 0.5); }
+</style>
+
+<script>
+	const fmt = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+	const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('.calc input[type=range]'));
+	const loss = document.getElementById('loss');
+
+	function update() {
+		const [p, h, c] = inputs.map((i) => Number(i.value));
+		inputs.forEach((i) => {
+			const out = document.getElementById(i.id.replace('r-', 'o-'));
+			if (out) out.textContent = i.value + (i.dataset.unit ?? '');
+		});
+		if (loss) loss.textContent = fmt.format(Math.round(p * h * c * 4.33)) + ' €';
+	}
+
+	inputs.forEach((i) => i.addEventListener('input', update));
+	update();
+</script>

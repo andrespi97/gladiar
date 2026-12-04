@@ -1,46 +1,38 @@
-# Astro Starter Kit: Basics
+# Gladiar
 
-```sh
-npm create astro@latest -- --template basics
-```
+Esta carpeta es el proyecto de la web de la empresa **Gladiar**, la marca con la que Andres Piñeiro vende software a medida en Galicia.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+La web se enfoca en **resolver problemas con software**. Vende resultados, no tecnología: software que ahorra horas, ordena el negocio y ayuda a vender.
 
-## 🚀 Project Structure
+## La web
 
-Inside of your Astro project, you'll see the following folders and files:
+La landing está en [`recursos/landing-kimi.html`](recursos/landing-kimi.html). Es el borrador de la web de la empresa.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+Título de la página: «Gladiar — Software que entrega resultados».
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Recorre, en este orden: el problema, qué obtienes, el proceso, resultados, una calculadora de horas perdidas, precios, garantía y preguntas frecuentes.
 
-## 🧞 Commands
+## Referencias de la landing
 
-All commands are run from the root of the project, from a terminal:
+Layout principal: [Curation by](https://curation-by.com/).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Captura del hero: [`recursos/referencias/curation-by-hero.png`](recursos/referencias/curation-by-hero.png).
 
-## 👀 Want to learn more?
+Qué se toma de ese layout:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Arriba a la izquierda:** logo y nombre.
+- **Arriba a la derecha:** botón de contacto y el control de sonido, el botón con las ondas que activa o silencia el audio.
+- **Abajo a la izquierda:** un texto corto y un selector. En la referencia las opciones son Spaces, Brands y Events.
+- **Abajo a la derecha:** el texto grande, que cambia según la opción elegida en el selector.
+- **En el hero:** una pieza visual que representa la opción elegida. En la referencia es el fondo de partículas, que también cambia con el selector. En Gladiar, esa pieza irá previsiblemente encima del texto de la derecha.
+
+El selector de Gladiar servirá para cambiar entre distintos problemas que resolvemos con software. Las opciones concretas aún no están decididas.
+
+## Recursos
+
+Todo el material visual está en `recursos/`:
+
+- `gladiar.svg` y `gladiar-logo.png`: el logo, un glaciar geométrico dentro de un hexágono abierto.
+- `iceberg/`: el iceberg de la sección de precios, en pixel art. La versión final está en `iceberg/final/`, con y sin textos, las capas por separado y una demo que las anima al hacer scroll.
+- `pixel-a-vector/` y `svg-carga/`: animaciones de carga del logo.
+- `referencias/curation-by-hero.png`: captura del hero de Curation by, referencia del layout principal.

@@ -1,0 +1,50 @@
+---
+const pains = [
+	'Pagas por cinco herramientas. Usas dos. Las otras tres solo te roban tiempo y dinero.',
+	'Tu equipo hace a mano lo que un buen software hace en segundos. Cada semana. Sin descanso.',
+	'Tu competencia ya automatizó lo que tú sigues haciendo a mano. Y cada mes se adelanta un poco más.',
+];
+---
+
+<section class="pain-sec" id="g-pain">
+	<div class="wrap">
+		<p class="kicker">EL PROBLEMA</p>
+		<div class="grid">
+			{pains.map((t, i) => (
+				<article class="pain">
+					<span class="n">{String(i + 1).padStart(2, '0')}</span>
+					<p>{t}</p>
+				</article>
+			))}
+		</div>
+		<p class="punch">El problema no es tu equipo. <em>Es tu software.</em></p>
+	</div>
+</section>
+
+<style>
+	.pain-sec {
+		--ice: #7df9ff;
+		--navy: #003049;
+		box-sizing: border-box;
+		padding: clamp(56px, 8vw, 110px) clamp(20px, 3vw, 40px);
+		background: #03060b;
+		color: #fff;
+		font-family: 'Sora', system-ui, sans-serif;
+	}
+	.wrap { max-width: 1020px; margin: 0 auto; }
+	.kicker { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; color: var(--ice); margin: 0 0 24px; }
+	.grid { display: grid; gap: 14px; }
+	@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+	.pain {
+		padding: 26px;
+		border-radius: 22px;
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+	}
+	.n { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: var(--ice); }
+	.pain p { margin: 12px 0 0; font-size: 16px; line-height: 25px; opacity: 0.93; }
+	.punch { margin: 36px 0 0; font-size: clamp(20px, 3.2vw, 28px); font-weight: 600; color: #fff; }
+	.punch em { font-style: normal; color: var(--navy); background: var(--ice); border-radius: 8px; padding: 2px 10px; }
+</style>

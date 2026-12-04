@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 210" role="img" aria-labelledby="title">
+  <title id="title">GLADIAR — emblema geométrico</title>
+  <defs>
+    <mask id="frameCut" maskUnits="userSpaceOnUse" x="0" y="0" width="244" height="210">
+      <rect x="0" y="0" width="244" height="210" fill="white"/>
+      <path d="M58 136 L83 113 L101 116 L125 83 L156 115
+        L171 105 L185 117 L195 128 L195 145 L125 181 L58 145 Z"
+        fill="black" stroke="black" stroke-width="14"
+        stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path d="M58.5 124.5 L58.5 75 Q58.5 70.5 63 68
+           L123.5 34 Q126 32.5 128.5 34
+           L190.5 68.5 Q195 71 195 76
+           L195 115"
+        fill="none" stroke="#fff" stroke-width="14"
+        stroke-linecap="butt" stroke-linejoin="round"
+        mask="url(#frameCut)"/>
+  <defs>
+    <clipPath id="mountain">
+      <path d="M58 136 L83 113 L101 116 L125 83 L156 115
+        L171 105 L185 117 L195 128 L195 145 L125 181 L58 145 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#mountain)">
+    <path d="M50 78 H202 V190 H50 Z" fill="#fff" fill-opacity="0.99"/>
+    <path d="M51 140 L83 113 L101 116 L125 83 L125 181 L58 145 Z"
+          fill="#fff" fill-opacity="0.64"/>
+    <path d="M83 113 L101 116 L125 83 L125 119 L107 145 L88 132 Z"
+          fill="#fff" fill-opacity="0.52"/>
+    <path d="M101 116 L125 83 L125 119 L107 145 L88 132 Z"
+          fill="#fff" fill-opacity="0.57"/>
+    <path d="M58 136 L83 113 L101 116 L107 145 L125 159 L125 181 L58 145 Z"
+          fill="#fff" fill-opacity="0.60"/>
+    <path d="M83 113 L101 116 L107 145 L125 159 L125 181 L58 145 Z"
+          fill="#fff" fill-opacity="0.58"/>
+    <path d="M125 83 L156 115 L125 145 Z" fill="#fff" fill-opacity="0.77"/>
+    <path d="M125 119 L156 115 L177 139 L125 160 Z" fill="#fff" fill-opacity="0.88"/>
+    <path d="M125 145 L177 139 L195 128 L195 145 L125 181 Z"
+          fill="#fff" fill-opacity="1.00"/>
+    <path d="M156 115 L171 105 L185 117 L195 128 L179 137 L162 124 Z"
+          fill="#fff" fill-opacity="1.00"/>
+    <path d="M171 105 L183 108 L193 119 L185 117 L177 113 Z"
+          fill="#fff" fill-opacity="1.00"/>
+    <path d="M156 115 L171 105 L179 115 L169 126 Z" fill="#fff" fill-opacity="1.00"/>
+    <path d="M58 136 L83 113 L101 116 L88 130 L72 137 L58 145 Z"
+          fill="#fff" fill-opacity="0.95"/>
+  </g>
+</svg>

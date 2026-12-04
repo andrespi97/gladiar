@@ -1,0 +1,230 @@
+---
+import GradientASCII from './GradientASCII.astro';
+const tabs = [
+	{ label: 'SOFTWARE A MEDIDA', text: 'Para autónomos y PYMES que pierden horas en tareas manuales o frenan su crecimiento por su tecnología.' },
+	{ label: 'AUTOMATIZACIÓN', text: 'Conectamos tus herramientas y eliminamos tareas repetitivas para que tu equipo produzca más sin contratar más gente.' },
+	{ label: 'CONFIANZA', text: 'Sin permanencias\nSoporte en horas\nCódigo 100 % propio' },
+];
+---
+
+<section class="hero" id="inicio">
+	<GradientASCII colors={["#ffffff", "#7df9ff", "#003049"]} shape="horizon" characters=" =+xX0S8#@" cellSize={15} density={0.8} />
+
+	<header class="hero-top">
+		<a class="brand" href="#inicio" aria-label="Gladiar">
+			<img src="/gladiar-blanco.svg" alt="" width="61" height="52" />
+			<span>GLADIAR<sup>®</sup></span>
+		</a>
+
+		<div class="top-actions">
+			<a class="pill pill-dark" href="#g-final">EMPEZAR</a>
+			<button class="pill pill-dark pill-icon" id="sound-btn" aria-label="Activar sonido" aria-pressed="false">
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor" stroke="none" />
+					<g class="waves"><path d="M15.5 9a4 4 0 0 1 0 6" /><path d="M18 6.5a8 8 0 0 1 0 11" /></g>
+					<path class="muted" d="M15.5 9.5l5 5M20.5 9.5l-5 5" />
+				</svg>
+			</button>
+			<audio id="ambient" src="/ambient.mp3" loop preload="none"></audio>
+		</div>
+	</header>
+
+	<div class="hero-left">
+		<p class="lead">
+			Diseñamos y creamos soluciones digitales, desde el prototipo hasta el lanzamiento y el soporte.
+		</p>
+		<div class="tags" role="tablist" aria-label="Servicios">
+			{tabs.map((t, i) => (
+				<button role="tab" type="button" class:list={['pill tab', i === 0 ? 'pill-active' : 'pill-dark']} aria-selected={i === 0} data-i={i}>{t.label}</button>
+			))}
+		</div>
+	</div>
+
+	<div class="hero-right">
+		<a class="quote" href="#g-plans">
+			<span>Conseguir mi hoja de ruta gratis</span>
+			<span class="quote-plus" aria-hidden="true">+</span>
+		</a>
+		<h1 id="hero-title" aria-live="polite" data-texts={JSON.stringify(tabs.map((t) => t.text))}>{tabs[0].text}</h1>
+	</div>
+</section>
+
+<style>
+	.hero {
+		--cream: #ffffff;
+		--ice: #7df9ff;
+		position: relative;
+		box-sizing: border-box;
+		height: 100svh;
+		min-height: 620px;
+		overflow: hidden;
+		background: radial-gradient(ellipse at 50% 45%, #06101a 0%, #03060b 70%);
+		color: var(--cream);
+		font-family: 'Sora', system-ui, sans-serif;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+		grid-template-rows: auto 1fr auto;
+		padding: clamp(20px, 3vw, 40px);
+		gap: 24px;
+	}
+	.hero-top {
+		grid-column: 1 / -1;
+		position: relative;
+		z-index: 2;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: #fff;
+		text-decoration: none;
+		font-weight: 600;
+		letter-spacing: 0.26em;
+		font-size: 18px;
+	}
+	.brand sup { font-size: 9px; letter-spacing: 0; vertical-align: super; margin-left: 2px; }
+	.top-actions { display: flex; gap: 12px; align-items: center; }
+
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 48px;
+		padding: 0 28px;
+		border-radius: 12px;
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		font: 500 14px/1 'Sora', system-ui, sans-serif;
+		text-decoration: none;
+		cursor: pointer;
+		transition: transform 150ms ease, background 150ms, color 150ms;
+	}
+	.pill:hover { transform: translateY(-2px); }
+	.pill:active { transform: scale(0.97); }
+	.pill-dark { background: rgba(20, 22, 26, 0.9); color: #fff; }
+	.pill-dark:hover { background: rgba(40, 44, 52, 0.95); }
+	.pill-active { background: var(--cream); color: #12364d; border-color: var(--cream); }
+	.pill-icon { width: 48px; padding: 0; }
+	.pill-icon { color: #fff; }
+	.pill-icon .waves { display: none; }
+	.pill-icon[aria-pressed='true'] .waves { display: inline; }
+	.pill-icon .muted { display: inline; }
+	.pill-icon[aria-pressed='true'] .muted { display: none; }
+
+	.hero-left {
+		grid-column: 1;
+		grid-row: 3;
+		align-self: end;
+		position: relative;
+		z-index: 2;
+		max-width: 640px;
+	}
+	.lead { color: #fff; font-size: clamp(15px, 1.4vw, 19px); line-height: 1.4; margin: 0 0 28px; max-width: 34ch; }
+	.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+	.tags .pill { height: 48px; padding: 0 clamp(10px, 1.25vw, 18px); font-size: clamp(10px, 0.85vw, 12px); white-space: nowrap; }
+	@media (min-width: 1000px) { .tags { flex-wrap: nowrap; } }
+
+	.hero-right {
+		grid-column: 2;
+		grid-row: 3;
+		align-self: end;
+		justify-self: end;
+		text-align: right;
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 28px;
+	}
+	.quote {
+		display: inline-flex;
+		border: 1px solid var(--cream);
+		color: #fff;
+		text-decoration: none;
+		font-size: 15px;
+		background: #000;
+		transition: transform 150ms;
+	}
+	.quote:hover { transform: translateY(-2px); }
+	.quote span:first-child { padding: 14px 14px; }
+	.quote-plus {
+		display: grid; place-items: center; width: 48px; background: var(--cream); color: #12364d; font-size: 22px;
+	}
+	h1 {
+		margin: 0;
+		font-weight: 400;
+		font-size: clamp(20px, 2.15vw, 34px);
+		line-height: 1.12;
+		letter-spacing: -0.02em;
+		color: #fff;
+		max-width: none;
+		text-wrap: balance;
+		/* siempre 3 líneas de alto: el botón de presupuesto no se mueve */
+		height: calc(3 * 1.12em);
+		overflow: hidden;
+		white-space: pre-line;
+	}
+	h1 { transition: opacity 180ms ease, transform 180ms ease; }
+	h1.swap { opacity: 0; transform: translateY(8px); }
+	h1 em { font-style: normal; color: inherit; }
+
+	@media (max-width: 760px) {
+		.hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; }
+		.hero-left, .hero-right { grid-column: 1; justify-self: start; text-align: left; align-items: flex-start; }
+		.hero-right { grid-row: 3; }
+		.hero-left { grid-row: 4; }
+		h1 { font-size: clamp(22px, 6vw, 32px); height: auto; min-height: calc(3 * 1.12em); }
+	}
+</style>
+
+
+<script>
+	const btn = document.getElementById('sound-btn') as HTMLButtonElement;
+	const audio = document.getElementById('ambient') as HTMLAudioElement;
+	const TARGET = 0.6;
+	let fade = 0;
+
+	function ramp(to: number, done?: () => void) {
+		cancelAnimationFrame(fade);
+		const step = () => {
+			const d = to - audio.volume;
+			if (Math.abs(d) < 0.03) { audio.volume = to; done?.(); return; }
+			audio.volume = Math.min(1, Math.max(0, audio.volume + Math.sign(d) * 0.03));
+			fade = requestAnimationFrame(step);
+		};
+		step();
+	}
+
+	btn.addEventListener('click', async () => {
+		const on = btn.getAttribute('aria-pressed') === 'true';
+		if (on) {
+			btn.setAttribute('aria-pressed', 'false');
+			btn.setAttribute('aria-label', 'Activar sonido');
+			ramp(0, () => audio.pause());
+		} else {
+			audio.volume = 0;
+			try { await audio.play(); } catch { return; }
+			btn.setAttribute('aria-pressed', 'true');
+			btn.setAttribute('aria-label', 'Silenciar sonido');
+			ramp(TARGET);
+		}
+	});
+
+	const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab')];
+	const title = document.getElementById('hero-title')!;
+	const texts = JSON.parse(title.dataset.texts || '[]') as string[];
+	tabs.forEach((tab) => tab.addEventListener('click', () => {
+		if (tab.getAttribute('aria-selected') === 'true') return;
+		tabs.forEach((t) => {
+			const on = t === tab;
+			t.setAttribute('aria-selected', String(on));
+			t.classList.toggle('pill-active', on);
+			t.classList.toggle('pill-dark', !on);
+		});
+		title.classList.add('swap');
+		setTimeout(() => { title.textContent = texts[Number(tab.dataset.i)]; title.classList.remove('swap'); }, 180);
+	}));
+</script>
