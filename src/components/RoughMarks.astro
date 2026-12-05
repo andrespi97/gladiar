@@ -1,0 +1,67 @@
+<!--
+	Anotaciones dibujadas a mano (rough-notation) que se trazan al entrar en pantalla.
+	Marca cualquier elemento con data-rn="underline|circle|highlight|box|…" y, opcionalmente:
+	  data-rn-padding="6" o "4,14"  (px; mismo formato que la librería: 1, 2 o 4 valores)
+	  data-rn-width="2"             (grosor del trazo)
+	  data-rn-delay="300"           (ms tras entrar en pantalla)
+	  data-rn-duration="800"        (ms que dura el trazo)
+	  data-rn-iterations="2"         (pasadas del trazo; por defecto 1)
+	Al iniciarse añade .rn-ready (para quitar estilos de respaldo sin JS) y al dibujar, .rn-on.
+	Con "reducir movimiento" el trazo aparece sin animación.
+-->
+<script>
+	import { annotate } from 'rough-notation';
+
+	type Config = Parameters<typeof annotate>[1];
+
+	const ICE = '#7df9ff';
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+	const els = document.querySelectorAll<HTMLElement>('[data-rn]');
+
+	const num = (v: string | undefined) => (v === undefined || v === '' ? undefined : Number(v));
+	const padding = (v: string | undefined) => {
+		if (!v) return undefined;
+		const p = v.split(',').map(Number);
+		return p.length === 1 ? p[0] : p;
+	};
+
+	function draw(el: HTMLElement) {
+		const d = el.dataset;
+		const type = d.rn as Config['type'];
+		const config: Config = {
+			type,
+			color: ICE,
+			animate: !reduce.matches,
+			// los trazos que cruzan líneas (texto inline) se dibujan por línea
+			multiline: getComputedStyle(el).display === 'inline',
+			strokeWidth: num(d.rnWidth) ?? (type === 'highlight' ? undefined : 2),
+			padding: padding(d.rnPadding),
+			animationDuration: num(d.rnDuration),
+			iterations: num(d.rnIterations) ?? 1, // una sola pasada (la librería hace 2 por defecto)
+		};
+		const a = annotate(el, config);
+		el.classList.add('rn-on');
+		a.show();
+	}
+
+	const io = new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue;
+				io.unobserve(e.target);
+				const el = e.target as HTMLElement;
+				// Esperar a las fuentes: si Sora llega después del trazo, el texto se recoloca y la marca queda desplazada.
+				document.fonts.ready.then(() => {
+					const delay = reduce.matches ? 0 : (num(el.dataset.rnDelay) ?? 0);
+					setTimeout(() => draw(el), delay);
+				});
+			}
+		},
+		{ threshold: 1, rootMargin: '0px 0px -15% 0px' },
+	);
+
+	els.forEach((el) => {
+		el.classList.add('rn-ready');
+		io.observe(el);
+	});
+</script>

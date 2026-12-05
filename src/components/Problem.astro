@@ -6,7 +6,7 @@ const pains = [
 ];
 ---
 
-<section class="pain-sec" id="g-pain">
+<section class="pain-sec" id="g-pain" data-snap>
 	<div class="wrap">
 		<p class="kicker">EL PROBLEMA</p>
 		<div class="grid">
@@ -17,7 +17,7 @@ const pains = [
 				</article>
 			))}
 		</div>
-		<p class="punch">El problema no es tu equipo. <em>Es tu software.</em></p>
+		<p class="punch">El problema no es tu equipo. <em data-rn="highlight" data-rn-padding="0" data-rn-delay="200" data-rn-duration="700">Es tu software.</em></p>
 	</div>
 </section>
 
@@ -26,12 +26,15 @@ const pains = [
 		--ice: #7df9ff;
 		--navy: #003049;
 		box-sizing: border-box;
+		min-height: 100svh;
+		display: flex;
+		align-items: center;
 		padding: clamp(56px, 8vw, 110px) clamp(20px, 3vw, 40px);
 		background: #03060b;
 		color: #fff;
 		font-family: 'Sora', system-ui, sans-serif;
 	}
-	.wrap { max-width: 1020px; margin: 0 auto; }
+	.wrap { width: 100%; max-width: 1020px; margin: 0 auto; }
 	.kicker { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; color: var(--ice); margin: 0 0 24px; }
 	.grid { display: grid; gap: 14px; }
 	@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }
@@ -39,12 +42,14 @@ const pains = [
 		padding: 26px;
 		border-radius: 22px;
 		background: rgba(255, 255, 255, 0.06);
-		border: 1px solid rgba(255, 255, 255, 0.22);
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22);
 	}
 	.n { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: var(--ice); }
-	.pain p { margin: 12px 0 0; font-size: 16px; line-height: 25px; opacity: 0.93; }
-	.punch { margin: 36px 0 0; font-size: clamp(20px, 3.2vw, 28px); font-weight: 600; color: #fff; }
+	.pain p { margin: 12px 0 0; font-size: 16px; line-height: 25px; opacity: 0.93; text-wrap: pretty; }
+	.punch { position: relative; margin: 36px 0 0; font-size: clamp(20px, 3.2vw, 28px); font-weight: 600; color: #fff; text-wrap: balance; }
+	/* sin JS: píldora; con JS: subrayador a mano (rough-notation) que se dibuja al entrar en pantalla */
 	.punch em { font-style: normal; color: var(--navy); background: var(--ice); border-radius: 8px; padding: 2px 10px; }
+	.punch em.rn-ready { color: inherit; background: none; border-radius: 0; padding: 0 6px; transition: color 400ms ease-in; }
+	.punch em.rn-on { color: var(--navy); }
+	@media (prefers-reduced-motion: reduce) { .punch em.rn-ready { transition: none; } }
 </style>

@@ -1,0 +1,64 @@
+---
+// TODO: destino real del botón (formulario, Calendly, mailto…)
+const CONTACT_HREF = '#';
+---
+
+<section class="final-sec" id="g-final" data-snap tabindex="-1">
+	<div class="wrap">
+		<p class="kicker">EMPIEZA HOY</p>
+		<h2>Cada semana que esperas es <span data-rn="underline" data-rn-padding="2" data-rn-delay="250" data-rn-width="3">dinero que dejas sobre la mesa</span>.</h2>
+		<p class="sub">Empieza hoy y en dos semanas tendrás el primer resultado en tus manos.</p>
+		<p class="last">La única decisión difícil es seguir esperando.</p>
+		<a class="cta" href={CONTACT_HREF}>Conseguir mi hoja de ruta gratis →</a>
+	</div>
+</section>
+
+<style>
+	.final-sec {
+		--ice: #7df9ff;
+		--navy: #003049;
+		box-sizing: border-box;
+		min-height: 100svh;
+		display: flex;
+		align-items: center;
+		padding: clamp(56px, 8vw, 110px) clamp(20px, 3vw, 40px);
+		background: radial-gradient(ellipse at 50% 60%, #06243a 0%, #03060b 70%);
+		color: #fff;
+		font-family: 'Sora', system-ui, sans-serif;
+		text-align: center;
+		outline: none;
+	}
+	.wrap { position: relative; width: 100%; max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+	.kicker { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; color: var(--ice); margin: 0 0 16px; }
+	h2 {
+		margin: 0;
+		font-size: clamp(28px, 5vw, 52px);
+		font-weight: 500;
+		line-height: 1.24;
+		letter-spacing: -0.02em;
+		max-width: 20ch;
+		text-wrap: balance;
+	}
+	h2 span { color: var(--ice); }
+	.sub { margin: 28px 0 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; opacity: 0.85; max-width: 44ch; text-wrap: balance; }
+	.last { margin: 10px 0 0; font-size: clamp(16px, 1.6vw, 19px); font-weight: 600; }
+	.cta {
+		display: inline-flex;
+		margin-top: 36px;
+		padding: 16px 26px 16px 28px; /* lado de la flecha 2px menos */
+		border-radius: 999px;
+		background: var(--ice);
+		color: var(--navy);
+		font-weight: 600;
+		font-size: 16px;
+		text-decoration: none;
+		transition-property: translate, scale, box-shadow;
+		transition-duration: 150ms;
+		transition-timing-function: ease-out;
+	}
+	.cta:hover { translate: 0 -2px; box-shadow: 0 6px 22px rgba(125, 249, 255, 0.5); }
+	.cta:active { scale: 0.96; }
+	@media (prefers-reduced-motion: reduce) {
+		.cta:hover { translate: none; }
+	}
+</style>

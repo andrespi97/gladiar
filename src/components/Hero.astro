@@ -2,12 +2,12 @@
 import GradientASCII from './GradientASCII.astro';
 const tabs = [
 	{ label: 'SOFTWARE A MEDIDA', text: 'Para autónomos y PYMES que pierden horas en tareas manuales o frenan su crecimiento por su tecnología.' },
-	{ label: 'AUTOMATIZACIÓN', text: 'Conectamos tus herramientas y eliminamos tareas repetitivas para que tu equipo produzca más sin contratar más gente.' },
+	{ label: 'AUTOMATIZACIÓN', text: 'Conectamos tus herramientas y eliminamos tareas repetitivas para tú o tu equipo produzca más sin contratar más gente.' },
 	{ label: 'CONFIANZA', text: 'Sin permanencias\nSoporte en horas\nCódigo 100 % propio' },
 ];
 ---
 
-<section class="hero" id="inicio">
+<section class="hero" id="inicio" data-snap-skip>
 	<GradientASCII colors={["#ffffff", "#7df9ff", "#003049"]} shape="horizon" characters=" =+xX0S8#@" cellSize={15} density={0.8} />
 
 	<header class="hero-top">
@@ -95,23 +95,35 @@ const tabs = [
 		height: 48px;
 		padding: 0 28px;
 		border-radius: 12px;
-		border: 1px solid rgba(255, 255, 255, 0.28);
+		border: 0;
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28);
 		font: 500 14px/1 'Sora', system-ui, sans-serif;
 		text-decoration: none;
 		cursor: pointer;
-		transition: transform 150ms ease, background 150ms, color 150ms;
+		transition-property: translate, scale, background-color, color, box-shadow;
+		transition-duration: 150ms;
+		transition-timing-function: ease-out;
 	}
-	.pill:hover { transform: translateY(-2px); }
-	.pill:active { transform: scale(0.97); }
+	.pill:hover { translate: 0 -2px; }
+	.pill:active { scale: 0.96; }
 	.pill-dark { background: rgba(20, 22, 26, 0.9); color: #fff; }
 	.pill-dark:hover { background: rgba(40, 44, 52, 0.95); }
-	.pill-active { background: var(--cream); color: #12364d; border-color: var(--cream); }
+	.pill-active { background: var(--cream); color: #12364d; box-shadow: 0 0 0 1px var(--cream); }
 	.pill-icon { width: 48px; padding: 0; }
 	.pill-icon { color: #fff; }
-	.pill-icon .waves { display: none; }
-	.pill-icon[aria-pressed='true'] .waves { display: inline; }
-	.pill-icon .muted { display: inline; }
-	.pill-icon[aria-pressed='true'] .muted { display: none; }
+	/* cross-fade entre ondas y "x" de silencio */
+	.pill-icon .waves,
+	.pill-icon .muted {
+		transform-box: fill-box;
+		transform-origin: center;
+		transition-property: opacity, scale, filter;
+		transition-duration: 300ms;
+		transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+	}
+	.pill-icon .waves,
+	.pill-icon[aria-pressed='true'] .muted { opacity: 0; scale: 0.25; filter: blur(4px); }
+	.pill-icon .muted,
+	.pill-icon[aria-pressed='true'] .waves { opacity: 1; scale: 1; filter: blur(0); }
 
 	.hero-left {
 		grid-column: 1;
@@ -121,7 +133,7 @@ const tabs = [
 		z-index: 2;
 		max-width: 640px;
 	}
-	.lead { color: #fff; font-size: clamp(15px, 1.4vw, 19px); line-height: 1.4; margin: 0 0 28px; max-width: 34ch; }
+	.lead { color: #fff; font-size: clamp(15px, 1.4vw, 19px); line-height: 1.4; margin: 0 0 28px; max-width: 34ch; text-wrap: pretty; }
 	.tags { display: flex; flex-wrap: wrap; gap: 10px; }
 	.tags .pill { height: 48px; padding: 0 clamp(10px, 1.25vw, 18px); font-size: clamp(10px, 0.85vw, 12px); white-space: nowrap; }
 	@media (min-width: 1000px) { .tags { flex-wrap: nowrap; } }
@@ -146,9 +158,12 @@ const tabs = [
 		text-decoration: none;
 		font-size: 15px;
 		background: #000;
-		transition: transform 150ms;
+		transition-property: translate, scale;
+		transition-duration: 150ms;
+		transition-timing-function: ease-out;
 	}
-	.quote:hover { transform: translateY(-2px); }
+	.quote:hover { translate: 0 -2px; }
+	.quote:active { scale: 0.96; }
 	.quote span:first-child { padding: 14px 14px; }
 	.quote-plus {
 		display: grid; place-items: center; width: 48px; background: var(--cream); color: #12364d; font-size: 22px;
@@ -167,11 +182,16 @@ const tabs = [
 		overflow: hidden;
 		white-space: pre-line;
 	}
-	h1 { transition: opacity 180ms ease, transform 180ms ease; }
-	h1.swap { opacity: 0; transform: translateY(8px); }
+	h1 { transition: opacity 180ms ease-out, translate 180ms ease-out; }
+	h1.swap { opacity: 0; translate: 0 8px; }
 	h1 em { font-style: normal; color: inherit; }
 
-	@media (max-width: 760px) {
+	@media (prefers-reduced-motion: reduce) {
+		.pill:hover, .quote:hover, h1.swap { translate: none; }
+	}
+
+	/* 820px y no 760: entre 761 y 789px el texto de la pestaña 2 ocupaba 4 líneas y se cortaba */
+	@media (max-width: 820px) {
 		.hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; }
 		.hero-left, .hero-right { grid-column: 1; justify-self: start; text-align: left; align-items: flex-start; }
 		.hero-right { grid-row: 3; }
@@ -216,6 +236,7 @@ const tabs = [
 	const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab')];
 	const title = document.getElementById('hero-title')!;
 	const texts = JSON.parse(title.dataset.texts || '[]') as string[];
+	let swapTimer = 0;
 	tabs.forEach((tab) => tab.addEventListener('click', () => {
 		if (tab.getAttribute('aria-selected') === 'true') return;
 		tabs.forEach((t) => {
@@ -224,7 +245,8 @@ const tabs = [
 			t.classList.toggle('pill-active', on);
 			t.classList.toggle('pill-dark', !on);
 		});
+		clearTimeout(swapTimer);
 		title.classList.add('swap');
-		setTimeout(() => { title.textContent = texts[Number(tab.dataset.i)]; title.classList.remove('swap'); }, 180);
+		swapTimer = window.setTimeout(() => { title.textContent = texts[Number(tab.dataset.i)]; title.classList.remove('swap'); }, 180);
 	}));
 </script>

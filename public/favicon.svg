@@ -1,9 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
-    <path d="M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z" />
-    <style>
-        path { fill: #000; }
-        @media (prefers-color-scheme: dark) {
-            path { fill: #FFF; }
-        }
-    </style>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 32 140 140" role="img" aria-labelledby="title">
+  <title id="title">GLADIAR</title>
+  <defs>
+    <mask id="frameCut" maskUnits="userSpaceOnUse" x="0" y="0" width="244" height="210">
+      <rect x="0" y="0" width="244" height="210" fill="white"/>
+      <path d="M58 136 L83 113 L101 116 L125 83 L156 115
+        L171 105 L185 117 L195 128 L195 145 L125 181 L58 145 Z"
+        fill="black" stroke="black" stroke-width="14"
+        stroke-linejoin="round"/>
+    </mask>
+    <clipPath id="mountain">
+      <path d="M58 136 L83 113 L101 116 L125 83 L156 115
+        L171 105 L185 117 L195 128 L195 145 L125 181 L58 145 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M58.5 124.5 L58.5 75 Q58.5 70.5 63 68
+           L123.5 34 Q126 32.5 128.5 34
+           L190.5 68.5 Q195 71 195 76
+           L195 115"
+        fill="none" stroke="#12364D" stroke-width="14"
+        stroke-linecap="butt" stroke-linejoin="round"
+        mask="url(#frameCut)"/>
+  <g clip-path="url(#mountain)">
+    <path d="M50 78 H202 V190 H50 Z" fill="#8BB8D0"/>
+    <path d="M51 140 L83 113 L101 116 L125 83 L125 181 L58 145 Z"
+          fill="#315F7A"/>
+    <path d="M83 113 L101 116 L125 83 L125 119 L107 145 L88 132 Z"
+          fill="#173F5A"/>
+    <path d="M101 116 L125 83 L125 119 L107 145 L88 132 Z"
+          fill="#214B66"/>
+    <path d="M58 136 L83 113 L101 116 L107 145 L125 159 L125 181 L58 145 Z"
+          fill="#28536E"/>
+    <path d="M83 113 L101 116 L107 145 L125 159 L125 181 L58 145 Z"
+          fill="#244F6A"/>
+    <path d="M125 83 L156 115 L125 145 Z" fill="#527F99"/>
+    <path d="M125 119 L156 115 L177 139 L125 160 Z" fill="#6F9DB8"/>
+    <path d="M125 145 L177 139 L195 128 L195 145 L125 181 Z"
+          fill="#8FBBD3"/>
+    <path d="M156 115 L171 105 L185 117 L195 128 L179 137 L162 124 Z"
+          fill="#A8CADD"/>
+    <path d="M171 105 L183 108 L193 119 L185 117 L177 113 Z"
+          fill="#B8D4E3"/>
+    <path d="M156 115 L171 105 L179 115 L169 126 Z" fill="#94BCD3"/>
+    <path d="M58 136 L83 113 L101 116 L88 130 L72 137 L58 145 Z"
+          fill="#80AFC9"/>
+  </g>
 </svg>

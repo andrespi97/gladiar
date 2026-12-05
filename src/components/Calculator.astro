@@ -6,7 +6,7 @@ const sliders = [
 ];
 ---
 
-<section class="calc-sec" id="g-calc">
+<section class="calc-sec" id="g-calc" data-snap>
 	<div class="wrap">
 		<p class="kicker">HAZ LAS CUENTAS</p>
 		<h2>¿Cuánto dinero dejas sobre la mesa <span>cada mes</span>?</h2>
@@ -36,7 +36,7 @@ const sliders = [
 
 			<div class="loss">
 				<small>Pierdes aproximadamente</small>
-				<b id="loss" aria-live="polite">7.274 €</b>
+				<b id="loss" data-rn="circle" data-rn-padding="3,22" data-rn-delay="2000" data-rn-duration="900">7.274 €</b>
 				<span>al mes en trabajo que el software haría por ti</span>
 				<a class="cta" href="#g-final">Recuperar ese dinero →</a>
 			</div>
@@ -72,6 +72,7 @@ const sliders = [
 		line-height: 1.16;
 		letter-spacing: -0.01em;
 		max-width: 26ch;
+		text-wrap: balance;
 	}
 	h2 span { color: var(--ice); }
 
@@ -94,23 +95,22 @@ const sliders = [
 		font-variant-numeric: tabular-nums;
 		color: var(--ice);
 	}
-	.sl input[type='range'] { width: 100%; height: 24px; accent-color: var(--ice); cursor: pointer; }
-	.hint { font-size: 14px; line-height: 22px; opacity: 0.75; margin: 4px 0 0; }
+	.sl input[type='range'] { width: 100%; height: 44px; margin: 0; accent-color: var(--ice); cursor: pointer; }
+	.hint { font-size: 14px; line-height: 22px; opacity: 0.75; margin: 4px 0 0; text-wrap: pretty; }
 
 	.loss {
 		padding: 30px 26px;
 		text-align: center;
 		background: rgba(255, 255, 255, 0.08);
-		border: 1px solid rgba(255, 255, 255, 0.25);
 		border-radius: 22px;
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
-		box-shadow: 0 12px 40px rgba(0, 20, 35, 0.35);
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 12px 40px rgba(0, 20, 35, 0.35);
 	}
 	.loss small { font-size: 13px; opacity: 0.75; }
 	.loss b {
 		display: block;
-		margin: 8px 0 4px;
+		/* ancho del número, no de la tarjeta: el círculo a mano (data-rn) se ajusta a la cifra */
+		width: fit-content;
+		margin: 8px auto 4px;
 		font-size: clamp(34px, 5vw, 48px);
 		font-weight: 600;
 		color: var(--ice);
@@ -120,32 +120,59 @@ const sliders = [
 	.cta {
 		display: inline-flex;
 		margin-top: 22px;
-		padding: 13px 24px;
+		padding: 13px 22px 13px 24px; /* lado de la flecha 2px menos */
 		border-radius: 999px;
 		background: var(--ice);
 		color: var(--navy);
 		font-weight: 600;
 		font-size: 15px;
 		text-decoration: none;
-		transition: transform 0.2s ease, box-shadow 0.2s ease;
+		transition-property: translate, scale, box-shadow;
+		transition-duration: 150ms;
+		transition-timing-function: ease-out;
 	}
-	.cta:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(125, 249, 255, 0.5); }
+	.cta:hover { translate: 0 -2px; box-shadow: 0 6px 22px rgba(125, 249, 255, 0.5); }
+	.cta:active { scale: 0.96; }
+	@media (prefers-reduced-motion: reduce) {
+		.cta:hover { translate: none; }
+	}
 </style>
 
 <script>
+	import { createRoll } from './roll-number';
+
 	const fmt = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
 	const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('.calc input[type=range]'));
-	const loss = document.getElementById('loss');
+	const loss = document.getElementById('loss')!;
+	const roll = createRoll(loss, { initial: 0, separator: '.', suffix: ' €', format: (v) => fmt.format(v) + ' €' });
+
+	let started = false;
+	let pending = 0;
+
+	const total = () => {
+		const [p, h, c] = inputs.map((i) => Number(i.value));
+		return Math.round(p * h * c * 4.33);
+	};
 
 	function update() {
-		const [p, h, c] = inputs.map((i) => Number(i.value));
 		inputs.forEach((i) => {
 			const out = document.getElementById(i.id.replace('r-', 'o-'));
 			if (out) out.textContent = i.value + (i.dataset.unit ?? '');
 		});
-		if (loss) loss.textContent = fmt.format(Math.round(p * h * c * 4.33)) + ' €';
+		if (!started) return;
+		// Agrupa los eventos de arrastre en uno por frame.
+		cancelAnimationFrame(pending);
+		pending = requestAnimationFrame(() => roll.set(total(), 0.8));
 	}
 
 	inputs.forEach((i) => i.addEventListener('input', update));
 	update();
+
+	// Primera animación (0 → valor) al entrar en pantalla.
+	new IntersectionObserver((entries, io) => {
+		if (!entries.some((e) => e.isIntersecting)) return;
+		io.disconnect();
+		started = true;
+		roll.set(total(), 2);
+	}).observe(loss);
 </script>

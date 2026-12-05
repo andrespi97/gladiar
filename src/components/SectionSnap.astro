@@ -1,0 +1,185 @@
+<!--
+	Scroll suave + encaje entre secciones.
+	- Rueda/trackpad: en vez del salto nativo, la página sigue el gesto casi directa mientras
+	  dura y, al soltar, continúa con la velocidad que llevaba y frena con easing (easeOutQuart).
+	- Enlaces #ancla: deslizamiento con easing hasta la sección.
+	- Encaje: cuando el scroll se detiene durante DELAY ms, la página se desliza hasta el inicio de la
+	  sección [data-snap] más cercana. La sección [data-snap-skip] (el hero) no encaja: si más de media
+	  pantalla de hero sigue visible, no se hace nada.
+	Táctil, teclado y barra de scroll siguen siendo nativos. Con "reducir movimiento" no se toca nada.
+-->
+<script>
+	const DELAY = 1200; // ms quieto antes de encajar
+	const DURATION = 1100; // ms que dura el deslizamiento de encaje / ancla
+	const FOLLOW = 0.45; // durante el gesto: fracción del recorrido por frame a 60 fps (1 = totalmente directo)
+	const RELEASE = 70; // ms sin eventos de rueda para considerar que se ha soltado
+	const GLIDE = 650; // ms que dura la inercia al soltar (más alto = más largo y suave)
+	const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // easeInOutCubic
+	const glideEase = (t: number) => 1 - Math.pow(1 - t, 4); // easeOutQuart: velocidad inicial = 4·dist/duración
+
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+	const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+	const clamp = (v: number) => Math.min(maxScroll(), Math.max(0, v));
+
+	let mode: 'idle' | 'wheel' | 'tween' = 'idle';
+	let raf = 0;
+	let timer = 0;
+	let touching = false;
+	// Estado de la rueda
+	let phase: 'follow' | 'glide' = 'follow';
+	let target = 0; // destino acumulado por los eventos
+	let pos = 0; // posición dibujada
+	let vel = 0; // px/ms de la posición dibujada (suavizada)
+	let lastInput = 0;
+	let lastFrame = 0;
+	let gFrom = 0, gDist = 0, gT0 = 0;
+
+	function stop() {
+		cancelAnimationFrame(raf);
+		mode = 'idle';
+	}
+
+	// --- Rueda: directa durante el gesto, inercia con easing al soltar ----
+	function wheelFrame(now: number) {
+		if (mode !== 'wheel') return;
+		const dt = Math.max(1, Math.min(64, now - lastFrame));
+		lastFrame = now;
+
+		if (phase === 'follow') {
+			// Seguimiento casi directo: solo reparte los saltos de la rueda en un par de frames.
+			const prev = pos;
+			pos += (target - pos) * (1 - Math.pow(1 - FOLLOW, dt / 16.67));
+			if (Math.abs(target - pos) < 0.5) pos = target;
+			vel = vel * 0.5 + ((pos - prev) / dt) * 0.5;
+
+			if (now - lastInput > RELEASE) {
+				// Soltado: continúa con la velocidad que llevaba y frena con easeOutQuart.
+				// dist = vel·GLIDE/4 hace que la velocidad inicial de la curva coincida con la actual (sin tirón).
+				const coast = (vel * GLIDE) / 4;
+				const rest = target - pos;
+				const dist = Math.abs(coast) > Math.abs(rest) && coast * rest >= 0 ? coast : rest;
+				if (Math.abs(dist) < 0.5) {
+					window.scrollTo({ top: target, behavior: 'instant' });
+					mode = 'idle';
+					return;
+				}
+				phase = 'glide';
+				gFrom = pos;
+				gDist = clamp(pos + dist) - pos;
+				gT0 = now;
+			}
+		} else {
+			const p = Math.min(1, (now - gT0) / GLIDE);
+			pos = gFrom + gDist * glideEase(p);
+			if (p >= 1) {
+				window.scrollTo({ top: pos, behavior: 'instant' });
+				mode = 'idle';
+				return;
+			}
+		}
+
+		window.scrollTo({ top: pos, behavior: 'instant' });
+		raf = requestAnimationFrame(wheelFrame);
+	}
+
+	// ¿Hay un elemento con scroll propio bajo el cursor que aún puede moverse en esa dirección?
+	function scrollableAncestor(el: Element | null, dy: number) {
+		for (; el && el !== document.documentElement && el !== document.body; el = el.parentElement) {
+			const oy = getComputedStyle(el).overflowY;
+			if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight) {
+				if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+			}
+		}
+		return false;
+	}
+
+	addEventListener('wheel', (e) => {
+		if (reduce.matches || e.ctrlKey || e.defaultPrevented) return; // ctrl = zoom con pellizco
+		if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // gesto horizontal
+		if (scrollableAncestor(e.target as Element, e.deltaY)) return;
+		e.preventDefault();
+
+		const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+		const now = performance.now();
+		if (mode !== 'wheel') {
+			cancelAnimationFrame(raf);
+			pos = target = scrollY;
+			vel = 0;
+			lastFrame = now;
+			mode = 'wheel';
+			phase = 'follow';
+			raf = requestAnimationFrame(wheelFrame);
+		} else if (phase === 'glide') {
+			// nuevo gesto durante la inercia: retoma el control desde donde va
+			target = pos;
+			phase = 'follow';
+		}
+		target = clamp(target + e.deltaY * unit);
+		lastInput = now;
+	}, { passive: false });
+
+	// --- Deslizamiento con easing (encaje y anclas) ------------------------
+	function go(to: number, onDone?: () => void) {
+		cancelAnimationFrame(raf);
+		const from = scrollY;
+		const dist = clamp(to) - from;
+		const t0 = performance.now();
+		mode = 'tween';
+		const step = (now: number) => {
+			if (mode !== 'tween') return;
+			const p = Math.min(1, (now - t0) / DURATION);
+			window.scrollTo({ top: from + dist * ease(p), behavior: 'instant' });
+			if (p < 1) raf = requestAnimationFrame(step);
+			else { mode = 'idle'; onDone?.(); }
+		};
+		raf = requestAnimationFrame(step);
+	}
+
+	document.addEventListener('click', (e) => {
+		if (reduce.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+		const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+		if (!a) return;
+		const id = decodeURIComponent(a.hash.slice(1));
+		const el = id ? document.getElementById(id) : null;
+		if (!el) return;
+		e.preventDefault();
+		history.pushState(null, '', a.hash);
+		go(el.getBoundingClientRect().top + scrollY, () => el.focus({ preventScroll: true }));
+	});
+
+	// --- Encaje entre secciones --------------------------------------------
+	function snapTarget(): number | null {
+		const y = scrollY;
+		const vh = innerHeight;
+		const skip = document.querySelector<HTMLElement>('[data-snap-skip]');
+		if (skip && y < skip.offsetTop + skip.offsetHeight / 2) return null;
+
+		let best: number | null = null;
+		let bestD = Infinity;
+		for (const s of document.querySelectorAll<HTMLElement>('[data-snap]')) {
+			const top = s.getBoundingClientRect().top + y;
+			const h = s.offsetHeight;
+			// dentro de una sección más alta que la pantalla (p. ej. la calculadora en móvil): no tocar
+			if (h > vh + 2 && y > top && y + vh < top + h) return null;
+			const d = Math.abs(top - y);
+			if (d < bestD) { bestD = d; best = top; }
+		}
+		return best !== null && bestD > 2 ? best : null;
+	}
+
+	addEventListener('scroll', () => {
+		if (mode === 'tween') return;
+		clearTimeout(timer);
+		if (reduce.matches) return;
+		timer = window.setTimeout(() => {
+			if (touching || mode !== 'idle') return;
+			const t = snapTarget();
+			if (t !== null) go(t);
+		}, DELAY);
+	}, { passive: true });
+
+	// teclado, barra de scroll y táctil vuelven al scroll nativo e interrumpen cualquier animación
+	for (const ev of ['pointerdown', 'keydown'] as const) addEventListener(ev, stop, { passive: true });
+	addEventListener('touchstart', () => { touching = true; stop(); }, { passive: true });
+	addEventListener('touchend', () => { touching = false; }, { passive: true });
+</script>
