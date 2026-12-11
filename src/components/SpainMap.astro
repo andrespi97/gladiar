@@ -1,0 +1,38 @@
+---
+import geo from './spain-geo.json';
+const [hx, hy] = geo.hq;
+---
+
+<svg class="sm" viewBox={`-215 120 ${geo.W + 215} ${geo.H - 100}`} role="img" aria-label="Mapa de España con la sede de Gladiar en Redondela, Galicia">
+	<defs>
+		<clipPath id="sm-flag"><circle r="20" /></clipPath>
+	</defs>
+
+	<path d={geo.spain} fill="#0b3350" />
+
+	<!-- punto en Redondela, unido por una línea a la etiqueta con la bandera gallega -->
+	<g transform={`translate(${hx} ${hy})`}>
+		<g transform="scale(1.2)">
+		<line x1="0" y1="0" x2="-40" y2="0" stroke="#0b3350" stroke-width="7" stroke-linecap="round" />
+		<line x1="0" y1="0" x2="-40" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+		<circle r="12" fill="#0b3350" />
+		<circle r="8" fill="#fff" />
+		<g transform="translate(-40 0)">
+			<rect x="-276" y="-30" width="276" height="60" rx="30" fill="#fff" stroke="#0b3350" stroke-opacity=".2" />
+			<g transform="translate(-246 0)">
+				<g clip-path="url(#sm-flag)">
+					<rect x="-20" y="-20" width="40" height="40" fill="#fff" />
+					<polygon points="-20,-20 -9,-20 20,9 20,20 9,20 -20,-9" fill="#009fe3" />
+				</g>
+				<circle r="20" fill="none" stroke="#0b3350" stroke-opacity=".2" />
+			</g>
+			<text x="-212" y="1" class="sm-name" dominant-baseline="middle">Redondela, Galicia</text>
+		</g>
+		</g>
+	</g>
+</svg>
+
+<style>
+	.sm { display: block; width: 100%; height: auto; overflow: visible; }
+	.sm-name { font: 500 20px 'Sora', system-ui, sans-serif; fill: #0b3350; }
+</style>
