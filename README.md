@@ -28,6 +28,19 @@ Qué se toma de ese layout:
 
 El selector de Gladiar servirá para cambiar entre distintos problemas que resolvemos con software. Las opciones concretas aún no están decididas.
 
+## Reglas de la landing
+
+Criterios de conversión y estructura para la web (adaptados para una web de marca, sin caer en estética de embudo agresivo):
+
+- **Regla de corte:** todo lo que no acerque a que un cliente cualificado contacte, se quita.
+- **Titular y subtítulo:** el titular promete un resultado concreto y frena al visitante; el subtítulo aclara esa promesa y le da contexto.
+- **Visual del hero como prueba:** la pieza visual que acompaña a cada opción del selector enseña el resultado o lo que el cliente va a recibir, no es un adorno vacío.
+- **Botón explícito:** dice qué recibe el cliente y cómo, en lugar de un «Enviar» genérico.
+- **Formulario que filtra:** pide solo los datos necesarios para recibir contactos cualificados (4 o 5 campos; si supera 5, se divide en varios pasos).
+- **Solo 3 objeciones bajo el pliegue:** si hay preguntas frecuentes o puntos extra, se limitan a las 3 dudas más comunes, ordenadas de mayor a menor.
+- **Prueba social real:** cuando haya casos reales con permiso, se muestran debajo (sin inventar logos ni cifras).
+- **Página corta, móvil y rápida:** mucho espacio en blanco, optimizada para móvil, imágenes y animaciones comprimidas, y textos legales completos.
+
 ## Recursos
 
 Todo el material visual está en `recursos/`:

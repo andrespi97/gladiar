@@ -1,64 +1,191 @@
 ---
-// TODO: destino real del botón (formulario, Calendly, mailto…)
-const CONTACT_HREF = '#';
+import { SITE, WEB3FORMS_KEY, PLANS } from '../site';
+const plans = PLANS.map((p) => p.name);
 ---
 
-<section class="final-sec" id="g-final" data-snap tabindex="-1">
-	<div class="wrap">
-		<p class="kicker">EMPIEZA HOY</p>
-		<h2>Cada semana que esperas es <span data-rn="underline" data-rn-padding="2" data-rn-delay="250" data-rn-width="3">dinero que dejas sobre la mesa</span>.</h2>
-		<p class="sub">Empieza hoy y en dos semanas tendrás el primer resultado en tus manos.</p>
-		<p class="last">La única decisión difícil es seguir esperando.</p>
-		<a class="cta" href={CONTACT_HREF}>Conseguir mi hoja de ruta gratis →</a>
+<section class="section final-sec" id="g-final" data-snap tabindex="-1">
+	<div class="wrap final-grid">
+		<div class="copy">
+			<p class="kicker" data-reveal>EMPIEZA HOY</p>
+			<h2 data-split>Cada semana que esperas es <span data-rn="underline" data-rn-padding="2" data-rn-delay="900" data-rn-width="3">dinero que dejas sobre la mesa</span>.</h2>
+			<p class="sub" data-reveal>Imagina tu semana sin copiar datos de un sitio a otro: pedidos y clientes en orden, procesos que avanzan solos y las horas de vuelta para vender o para ti.</p>
+			<p class="sub sub-tight" data-reveal>Cuéntanos qué te quita tiempo y te enviamos tu hoja de ruta: qué automatizar primero, cuánto cuesta y cuánto vas a ahorrar. Gratis y sin compromiso.</p>
+			<p class="last" data-reveal>La única decisión difícil es seguir esperando.</p>
+		</div>
+
+		<div class="card form-card" data-reveal>
+			<form id="lead-form" action="https://api.web3forms.com/submit" method="POST" data-key={WEB3FORMS_KEY} data-email={SITE.email}>
+				<input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+				<input type="hidden" name="subject" value="Nueva solicitud de hoja de ruta (web Gladiar)" />
+				<input type="hidden" name="from_name" value="Web Gladiar" />
+				<!-- trampa antispam: los humanos no la ven -->
+				<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+				<div class="row">
+					<div class="field">
+						<label for="f-name">Nombre</label>
+						<input id="f-name" name="name" type="text" autocomplete="name" required data-first />
+					</div>
+					<div class="field">
+						<label for="f-email">Email</label>
+						<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+					</div>
+				</div>
+				<div class="row">
+					<div class="field">
+						<label for="f-company">Empresa <small>(opcional)</small></label>
+						<input id="f-company" name="company" type="text" autocomplete="organization" />
+					</div>
+					<div class="field">
+						<label for="f-plan">Plan que te interesa</label>
+						<select id="f-plan" name="plan">
+							<option value="Aún no lo sé">Aún no lo sé</option>
+							{plans.map((p) => <option value={p}>{p}</option>)}
+						</select>
+					</div>
+				</div>
+				<div class="field">
+					<label for="f-msg">¿Qué te gustaría automatizar o construir?</label>
+					<textarea id="f-msg" name="message" rows="4" required placeholder="Ej.: cada semana pasamos a mano los pedidos de la web a la hoja de cálculo del almacén…"></textarea>
+				</div>
+				<label class="check">
+					<input type="checkbox" name="privacy" value="Aceptada" required />
+					<span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
+				</label>
+
+				<button class="cta submit" type="submit">
+					<span class="label">Conseguir mi hoja de ruta gratis</span> <span class="arrow" aria-hidden="true">→</span>
+				</button>
+				<p class="status" role="status" aria-live="polite"></p>
+				<p class="micro">Sin compromiso y sin spam. Solo usamos tus datos para responderte.</p>
+			</form>
+
+			<div class="done" hidden tabindex="-1">
+				<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>
+				<h3>¡Recibido!</h3>
+				<p>Gracias. Te escribiremos al email que nos has dejado para preparar tu hoja de ruta.</p>
+			</div>
+		</div>
 	</div>
 </section>
 
 <style>
-	.final-sec {
-		--ice: #7df9ff;
-		--navy: #003049;
+	.final-sec { background: radial-gradient(ellipse at 30% 50%, #06243a 0%, var(--bg) 70%); }
+	.final-grid { display: grid; gap: 48px; }
+	@media (min-width: 940px) { .final-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; } }
+
+	h2 { margin: 0; font-size: clamp(30px, 4.4vw, 52px); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+	.sub { margin: 28px 0 0; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.6; color: rgba(255, 255, 255, 0.78); max-width: 44ch; text-wrap: pretty; }
+	.sub-tight { margin-top: 14px; }
+	.last { margin: 14px 0 0; font-size: clamp(16px, 1.5vw, 18px); font-weight: 600; }
+
+	.form-card { padding: clamp(24px, 3vw, 36px); background: rgba(255, 255, 255, 0.06); }
+	.form-card::before { display: none; } /* sin brillo de cursor: distrae mientras se escribe */
+	form { display: grid; gap: 16px; }
+	form[hidden] { display: none; }
+	.row { display: grid; gap: 16px; }
+	@media (min-width: 560px) { .row { grid-template-columns: 1fr 1fr; } }
+	.field { display: grid; gap: 7px; min-width: 0; }
+	label { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+	label small { color: rgba(255, 255, 255, 0.5); }
+	input:not([type='checkbox']),
+	select,
+	textarea {
 		box-sizing: border-box;
-		min-height: 100svh;
-		display: flex;
-		align-items: center;
-		padding: clamp(56px, 8vw, 110px) clamp(20px, 3vw, 40px);
-		background: radial-gradient(ellipse at 50% 60%, #06243a 0%, #03060b 70%);
+		width: 100%;
+		padding: 12px 14px;
+		border: 0;
+		border-radius: 12px;
+		background-color: rgb(0 0 0 / 0.35);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
 		color: #fff;
-		font-family: 'Sora', system-ui, sans-serif;
-		text-align: center;
-		outline: none;
+		font: 400 16px/1.4 var(--sans); /* 16px: evita el zoom automático en iOS */
+		transition: box-shadow 150ms ease-out;
 	}
-	.wrap { position: relative; width: 100%; max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-	.kicker { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.7); margin: 0 0 16px; }
-	h2 {
-		margin: 0;
-		font-size: clamp(28px, 5vw, 52px);
-		font-weight: 500;
-		line-height: 1.24;
-		letter-spacing: -0.02em;
-		max-width: 20ch;
-		text-wrap: balance;
+	/* flecha del desplegable dibujada con dos degradados */
+	select {
+		appearance: none;
+		padding-right: 36px;
+		background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+		background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%;
+		background-size: 5px 5px;
+		background-repeat: no-repeat;
 	}
-	h2 span { color: #fff; }
-	.sub { margin: 28px 0 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; opacity: 0.85; max-width: 44ch; text-wrap: balance; }
-	.last { margin: 10px 0 0; font-size: clamp(16px, 1.6vw, 19px); font-weight: 600; }
-	.cta {
-		display: inline-flex;
-		margin-top: 36px;
-		padding: 16px 26px 16px 28px; /* lado de la flecha 2px menos */
-		border-radius: 999px;
-		background: var(--ice);
-		color: var(--navy);
-		font-weight: 600;
-		font-size: 16px;
-		text-decoration: none;
-		transition-property: translate, scale, box-shadow;
-		transition-duration: 150ms;
-		transition-timing-function: ease-out;
-	}
-	.cta:hover { translate: 0 -2px; box-shadow: 0 6px 22px rgba(125, 249, 255, 0.5); }
-	.cta:active { scale: 0.96; }
-	@media (prefers-reduced-motion: reduce) {
-		.cta:hover { translate: none; }
-	}
+	select option { color: #000; }
+	textarea { resize: vertical; min-height: 110px; }
+	::placeholder { color: rgba(255, 255, 255, 0.35); }
+	input:not([type='checkbox']):hover, select:hover, textarea:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+	input:not([type='checkbox']):focus, select:focus, textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--ice), 0 0 0 4px rgb(125 249 255 / 0.15); }
+	.was-validated :invalid:not(:focus) { box-shadow: inset 0 0 0 1.5px #ff8a8a; }
+
+	.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; cursor: pointer; }
+	.check input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--ice); }
+	.check a { color: var(--ice); }
+	.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+	.submit { justify-content: center; width: 100%; margin-top: 4px; }
+	.submit[disabled] { opacity: 0.7; cursor: progress; }
+	.status { margin: 0; font-size: 14px; color: #ff9d9d; text-align: center; }
+	.status:empty { display: none; }
+	.micro { margin: 0; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.55); }
+
+	.done { display: grid; justify-items: center; gap: 10px; padding: 40px 10px; text-align: center; outline: none; }
+	.done[hidden] { display: none; }
+	.done svg { color: var(--ice); }
+	.done h3 { margin: 6px 0 0; font-size: 24px; font-weight: 600; }
+	.done p { margin: 0; max-width: 34ch; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
 </style>
+
+<script>
+	const section = document.getElementById('g-final')!;
+	const form = document.getElementById('lead-form') as HTMLFormElement;
+	const done = section.querySelector<HTMLElement>('.done')!;
+	const status = form.querySelector<HTMLElement>('.status')!;
+	const submit = form.querySelector<HTMLButtonElement>('.submit')!;
+	const label = submit.querySelector<HTMLElement>('.label')!;
+	const plan = form.querySelector<HTMLSelectElement>('#f-plan')!;
+	const first = form.querySelector<HTMLInputElement>('[data-first]')!;
+	const EMAIL = form.dataset.email;
+
+	// Los botones de precios rellenan el plan elegido.
+	document.addEventListener('click', (e) => {
+		const a = (e.target as Element).closest<HTMLElement>('[data-plan]');
+		if (a?.dataset.plan) plan.value = a.dataset.plan;
+	});
+
+	// Al llegar a la sección desde cualquier CTA (SectionSnap o el ancla nativa la enfocan), el foco pasa al primer campo.
+	section.addEventListener('focus', () => {
+		if (!form.hidden) first.focus({ preventScroll: true });
+	});
+
+	// Marca los campos inválidos solo después del primer intento de envío.
+	form.addEventListener('invalid', () => form.classList.add('was-validated'), true);
+
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		status.textContent = '';
+		if (!form.dataset.key) {
+			status.textContent = `El formulario aún no está activo. Escríbenos a ${EMAIL}.`;
+			return;
+		}
+		submit.disabled = true;
+		label.textContent = 'Enviando…';
+		try {
+			const res = await fetch(form.action, {
+				method: 'POST',
+				headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+				body: JSON.stringify(Object.fromEntries(new FormData(form))),
+			});
+			const data = await res.json().catch(() => ({}));
+			if (!res.ok || data.success === false) throw new Error(data.message || res.statusText);
+			form.hidden = true;
+			done.hidden = false;
+			done.focus();
+		} catch {
+			status.textContent = `No hemos podido enviarlo. Inténtalo de nuevo o escríbenos a ${EMAIL}.`;
+		} finally {
+			submit.disabled = false;
+			label.textContent = 'Conseguir mi hoja de ruta gratis';
+		}
+	});
+</script>

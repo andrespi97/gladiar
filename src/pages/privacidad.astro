@@ -1,0 +1,34 @@
+---
+// PLANTILLA: revisar con un profesional antes de publicar. Los datos marcados en amarillo están pendientes (src/site.ts).
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../site';
+const L = SITE.legal;
+---
+
+<LegalLayout title="Política de privacidad" description="Cómo trata Gladiar los datos personales que recibe a través de su web." updated="diciembre de 2026">
+	<h2>1. Responsable del tratamiento</h2>
+	<ul>
+		<li>Responsable: <span class="todo">{L.owner}</span> (Gladiar)</li>
+		<li>NIF: <span class="todo">{L.taxId}</span></li>
+		<li>Domicilio: <span class="todo">{L.address}</span></li>
+		<li>Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+	</ul>
+
+	<h2>2. Qué datos tratamos</h2>
+	<p>Solo los que nos facilitas en el formulario de contacto: nombre, email, empresa (opcional), el plan que te interesa y el mensaje.</p>
+
+	<h2>3. Para qué los usamos</h2>
+	<p>Para responder a tu solicitud, preparar tu hoja de ruta y, si lo pides, enviarte un presupuesto. No los usamos para enviarte publicidad ni elaboramos perfiles.</p>
+
+	<h2>4. Base legal</h2>
+	<p>Tu consentimiento, que das al marcar la casilla del formulario (art. 6.1.a RGPD), y la aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD).</p>
+
+	<h2>5. Cuánto tiempo los conservamos</h2>
+	<p>Mientras dure la conversación y, si no llegamos a trabajar juntos, un máximo de 12 meses. Si llegamos a un acuerdo, durante la relación contractual y los plazos legales posteriores.</p>
+
+	<h2>6. A quién se comunican</h2>
+	<p>No cedemos tus datos a terceros salvo obligación legal. Para recibir los mensajes del formulario usamos Web3Forms, que actúa como encargado del tratamiento y solo reenvía el mensaje a nuestro email.</p>
+
+	<h2>7. Tus derechos</h2>
+	<p>Puedes acceder, rectificar, suprimir, oponerte, limitar el tratamiento o pedir la portabilidad de tus datos escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. También puedes retirar tu consentimiento en cualquier momento y presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+</LegalLayout>

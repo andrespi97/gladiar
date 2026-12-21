@@ -1,0 +1,97 @@
+<!--
+	Aparición al hacer scroll.
+	- data-reveal: el elemento entra con un fundido corto (estilos en global.css).
+	- data-reveal-stagger: lo mismo para cada hijo directo, escalonados.
+	- data-split (títulos): el texto se parte en palabras que suben línea a línea desde detrás de una máscara.
+	  data-split-keep en un hijo lo trata como una sola pieza (p. ej. si lleva subrayado CSS).
+	Sin JS o con «reducir movimiento» no se añade .reveal-ready y todo está visible desde el principio.
+-->
+<script>
+	const STAGGER = 70; // ms entre hijos
+	const LINE_STAGGER = 90; // ms entre líneas de un título [data-split]
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (!reduce && 'IntersectionObserver' in window) {
+		document.documentElement.classList.add('reveal-ready');
+
+		document.querySelectorAll<HTMLElement>('[data-reveal-stagger]').forEach((group) => {
+			[...group.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--rd', `${i * STAGGER}ms`));
+		});
+
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					if (!e.isIntersecting) continue;
+					io.unobserve(e.target);
+					const el = e.target as HTMLElement;
+					el.classList.add('is-in');
+					// quitar el retardo cuando termine, para que los hovers posteriores no lo hereden
+					const kids = el.hasAttribute('data-reveal-stagger') ? [...el.children] : [];
+					setTimeout(() => kids.forEach((k) => (k as HTMLElement).style.removeProperty('--rd')), 900 + kids.length * STAGGER);
+				}
+			},
+			{ rootMargin: '0px 0px -12% 0px' },
+		);
+		document.querySelectorAll('[data-reveal], [data-reveal-stagger]').forEach((el) => io.observe(el));
+
+		// Títulos [data-split]: cada palabra sube desde detrás de una máscara y las de una misma línea
+		// suben juntas, así que se ve entrar el título línea a línea.
+		const splitIo = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					if (!e.isIntersecting) continue;
+					splitIo.unobserve(e.target);
+					const el = e.target as HTMLElement;
+					// la línea de cada palabra se mide ahora (con las fuentes y el ancho definitivos)
+					let line = -1, lastTop = -Infinity;
+					el.querySelectorAll<HTMLElement>('.sw').forEach((w) => {
+						const top = w.getBoundingClientRect().top;
+						if (top > lastTop + 4) { line++; lastTop = top; }
+						(w.firstChild as HTMLElement).style.setProperty('--rd', `${line * LINE_STAGGER}ms`);
+					});
+					el.classList.add('is-in');
+				}
+			},
+			{ rootMargin: '0px 0px -12% 0px' },
+		);
+		document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+			split(el);
+			splitIo.observe(el);
+		});
+	}
+
+	function split(root: HTMLElement) {
+		const WS = /^[ \t\n\r]+$/;
+		const wrap = (...content: Node[]) => {
+			const outer = document.createElement('span');
+			const inner = document.createElement('span');
+			outer.className = 'sw';
+			inner.className = 'si';
+			inner.append(...content);
+			outer.append(inner);
+			return outer;
+		};
+		const walk = (node: Node) => {
+			for (const child of [...node.childNodes]) {
+				if (child.nodeType === Node.TEXT_NODE) {
+					const parts = (child.textContent || '').split(/([ \t\n\r]+)/).filter(Boolean);
+					const frag = document.createDocumentFragment();
+					parts.forEach((p, i) => {
+						if (WS.test(p)) return frag.append(p);
+						// signo pegado a un elemento anterior («mesa</span>.»): un word joiner evita que se quede solo en otra línea
+						if (i === 0 && child.previousSibling instanceof Element) frag.append('\u2060');
+						frag.append(wrap(document.createTextNode(p)));
+					});
+					child.replaceWith(frag);
+				} else if (child instanceof HTMLElement) {
+					if (child.hasAttribute('data-split-keep')) {
+						const w = wrap();
+						child.replaceWith(w);
+						w.firstChild!.appendChild(child);
+					} else walk(child);
+				}
+			}
+		};
+		walk(root);
+	}
+</script>

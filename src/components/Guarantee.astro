@@ -2,14 +2,17 @@
 import Cite from './Cite.astro';
 ---
 
-<section class="guar-sec" id="g-guar" data-snap>
+<section class="section guar-sec" id="g-guar" data-snap>
 	<div class="wrap">
-		<p class="kicker">GARANTÍA TOTAL</p>
-		<h2>La garantía que casi nadie se atreve a darte.</h2>
-		<div class="gcard">
-			<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z" /><path d="M8.5 12l2.4 2.4L15.5 9.8" /></svg>
+		<p class="kicker" data-reveal>GARANTÍA TOTAL</p>
+		<h2 class="sec-title" data-split>La garantía que casi nadie se atreve a darte.</h2>
+		<div class="card gcard" data-reveal>
+			<!-- «30 días» rodeado a mano (rough-notation), como el resto de marcas de la página -->
+			<div class="seal" aria-hidden="true">
+				<span class="seal-n" data-rn="circle" data-rn-padding="18,26" data-rn-delay="500" data-rn-duration="900">30<small>días</small></span>
+			</div>
 			<div>
-				<p>Si en los primeros 30 días tu software no te ahorra tiempo o no te ayuda a vender más, <span data-rn="underline" data-rn-padding="3" data-rn-delay="250">te devolvemos cada céntimo</span>. Sin preguntas incómodas, sin condiciones escondidas, sin drama.</p>
+				<p>Si en los primeros 30 días tu software no te ahorra tiempo o no te ayuda a vender más, <span data-rn="underline" data-rn-padding="3" data-rn-delay="400">te devolvemos cada céntimo</span>. Sin preguntas incómodas, sin condiciones escondidas, sin drama.</p>
 				<p class="zero">Tú asumes cero riesgo. Nosotros asumimos todo.</p>
 				<Cite name="Andrés Piñeiro" role="Fundador de Gladiar" />
 			</div>
@@ -18,32 +21,27 @@ import Cite from './Cite.astro';
 </section>
 
 <style>
-	.guar-sec {
-		--ice: #7df9ff;
-		box-sizing: border-box;
-		min-height: 100svh;
-		display: flex;
-		align-items: center;
-		padding: clamp(56px, 8vw, 110px) clamp(20px, 3vw, 40px);
-		background: #03060b;
-		color: #fff;
-		font-family: 'Sora', system-ui, sans-serif;
-	}
-	.wrap { width: 100%; max-width: 1020px; margin: 0 auto; }
-	.kicker { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.7); margin: 0 0 12px; }
-	h2 { margin: 0; font-size: clamp(23px, 3.8vw, 36px); font-weight: 500; line-height: 1.16; letter-spacing: -0.01em; max-width: 26ch; text-wrap: balance; }
+	.guar-sec { background: var(--bg); }
 	.gcard {
-		position: relative;
-		margin-top: 32px;
-		display: flex;
-		gap: 18px;
-		align-items: flex-start;
-		padding: 28px;
-		border-radius: 22px;
-		background: rgba(255, 255, 255, 0.06);
-		border: 1px solid rgba(255, 255, 255, 0.22);
+		margin-top: 48px;
+		display: grid;
+		gap: 28px;
+		align-items: center;
+		padding: clamp(28px, 4vw, 44px);
 	}
-	.gcard svg { flex: none; color: #fff; }
-	.gcard p { margin: 0; font-size: 17px; line-height: 27px; text-wrap: pretty; }
-	.gcard .zero { margin-top: 14px; font-size: 15px; font-weight: 600; color: #fff; }
+	@media (min-width: 720px) { .gcard { grid-template-columns: auto 1fr; gap: 44px; } }
+
+	.seal { display: grid; place-items: center; width: 168px; height: 150px; }
+	.seal-n {
+		display: block;
+		text-align: center;
+		font-size: 46px;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.03em;
+	}
+	.seal-n small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+
+	.gcard p { margin: 0; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; text-wrap: pretty; }
+	.gcard .zero { margin-top: 16px; font-size: 16px; font-weight: 600; color: var(--ice); }
 </style>

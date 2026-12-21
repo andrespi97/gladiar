@@ -1,41 +1,16 @@
 ---
-const plans = [
-	{
-		name: 'Esencial',
-		price: '1.900 €',
-		unit: ' / proyecto',
-		desc: 'Para validar tu primera idea sin arriesgar el presupuesto.',
-		items: ['Prototipo funcional en 2 semanas', 'Diseño listo para mostrar a clientes o inversores', '1 ronda de cambios incluida', 'Código 100 % tuyo'],
-		cta: 'Empezar con Esencial',
-	},
-	{
-		name: 'Pro',
-		price: '4.900 €',
-		unit: ' / proyecto',
-		desc: 'Para negocios que quieren un producto real, en producción, vendiendo.',
-		items: ['Todo lo del plan Esencial', 'Producto completo lanzado en 4–8 semanas', 'Automatizaciones y panel de control', 'Formación de tu equipo incluida', '30 días de soporte prioritario'],
-		cta: 'Quiero el plan Pro',
-		hot: true,
-	},
-	{
-		name: 'A medida',
-		price: 'Hablemos',
-		unit: '',
-		desc: 'Para productos serios: SaaS, plataformas con usuarios, integraciones complejas.',
-		items: ['Equipo dedicado a tu producto', 'Roadmap y evolución continua', 'SLA de soporte con tiempos garantizados', 'Escala ilimitada, sin sorpresas'],
-		cta: 'Contarnos tu proyecto',
-	},
-];
+// Los planes y precios están en src/site.ts (también los usa la FAQ).
+import { PLANS as plans } from '../site';
 ---
 
-<section class="plans-sec" id="g-plans">
+<section class="section plans-sec" id="g-plans" data-snap tabindex="-1">
 	<div class="wrap">
-		<p class="kicker">PRECIOS</p>
-		<h2>Precios claros. Como todo lo demás en esta página.</h2>
+		<p class="kicker" data-reveal>PRECIOS</p>
+		<h2 class="sec-title" data-split>Precios claros. Como todo lo demás en esta página.</h2>
 
-		<div class="plans">
+		<div class="plans" data-reveal-stagger>
 			{plans.map((p) => (
-				<article class:list={['plan', p.hot && 'hot']}>
+				<article class:list={['card plan', p.hot && 'hot']}>
 					{p.hot && <span class="tagpop">El más elegido</span>}
 					<h3>{p.name}</h3>
 					<div class="pr">{p.price}<small>{p.unit}</small></div>
@@ -50,69 +25,57 @@ const plans = [
 							</li>
 						))}
 					</ul>
-					<a class="btn" href="#g-final">{p.cta}</a>
+					<a class:list={['btn', p.hot && 'cta']} href="#g-final" data-plan={p.name}>{p.cta}</a>
 				</article>
 			))}
 		</div>
-		<p class="micro">Todos los planes incluyen la garantía de 30 días. Si no funciona, no pagas.</p>
+		<p class="micro" data-reveal>Todos los planes incluyen la garantía de 30 días. Si no funciona, no pagas.</p>
 	</div>
 </section>
 
 <style>
-	.plans-sec {
-		--ice: #7df9ff;
-		--navy: #003049;
-		box-sizing: border-box;
-		padding: clamp(56px, 8vw, 110px) clamp(20px, 3vw, 40px);
-		background: linear-gradient(180deg, var(--navy) 0%, #03060b 100%);
-		color: #fff;
-		font-family: 'Sora', system-ui, sans-serif;
-	}
-	.wrap { max-width: 1020px; margin: 0 auto; }
-	.kicker { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.7); margin: 0 0 12px; }
-	h2 { margin: 0; font-size: clamp(23px, 3.8vw, 36px); font-weight: 500; line-height: 1.16; letter-spacing: -0.01em; max-width: 26ch; }
+	.plans-sec { background: linear-gradient(180deg, var(--bg) 0%, var(--navy) 55%, var(--bg) 100%); }
 
-	.plans { display: grid; gap: 18px; margin-top: 40px; align-items: stretch; }
-	@media (min-width: 860px) { .plans { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+	.plans { display: grid; gap: 18px; margin-top: 48px; align-items: stretch; }
+	@media (min-width: 880px) { .plans { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 
-	.plan {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		padding: 28px 26px;
-		border-radius: 22px;
-		background: rgba(255, 255, 255, 0.06);
-		border: 1px solid rgba(255, 255, 255, 0.22);
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
+	.plan { display: flex; flex-direction: column; padding: 30px 28px; }
+	.plan.hot {
+		background: rgb(125 249 255 / 0.08);
+		box-shadow: 0 0 0 1px var(--ice), 0 20px 60px rgb(125 249 255 / 0.14);
 	}
-	.plan.hot { background: rgba(125, 249, 255, 0.10); border-color: var(--ice); box-shadow: 0 16px 44px rgba(125, 249, 255, 0.15); }
+	/* top y no translate: translate lo usa la animación de aparición */
+	@media (min-width: 880px) { .plan.hot { top: -12px; } }
 	.tagpop {
 		position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
 		background: var(--ice); color: var(--navy); font-size: 12px; font-weight: 600;
 		border-radius: 999px; padding: 4px 14px; white-space: nowrap;
 	}
 	h3 { margin: 0; font-size: 18px; font-weight: 600; }
-	.pr { margin-top: 10px; font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
-	.pr small { font-size: 13px; font-weight: 400; opacity: 0.65; }
-	.pd { margin: 6px 0 0; font-size: 13px; line-height: 20px; opacity: 0.7; }
-	ul { list-style: none; padding: 0; margin: 20px 0 26px; display: grid; gap: 10px; font-size: 14px; line-height: 20px; }
+	.pr { margin-top: 12px; font-size: clamp(32px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+	.pr small { font-size: 13px; font-weight: 400; letter-spacing: 0; opacity: 0.65; }
+	.pd { margin: 8px 0 0; font-size: 14px; line-height: 21px; opacity: 0.72; text-wrap: pretty; }
+	ul { list-style: none; padding: 20px 0 0; margin: 20px 0 28px; display: grid; gap: 11px; font-size: 14px; line-height: 20px; border-top: 1px solid rgb(255 255 255 / 0.12); }
 	li { display: flex; gap: 10px; align-items: flex-start; }
 	.check {
 		flex: none; width: 18px; height: 18px; border-radius: 50%;
 		display: inline-flex; align-items: center; justify-content: center;
 		border: 1px solid rgba(255, 255, 255, 0.5); color: #fff;
 	}
-	.hot .check { background: var(--ice); color: var(--navy); }
+	.hot .check { background: var(--ice); border-color: var(--ice); color: var(--navy); }
 
 	.btn {
-		margin-top: auto; display: flex; justify-content: center; padding: 13px 24px;
-		border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.5); color: #fff;
+		margin-top: auto; display: flex; justify-content: center; padding: 14px 24px;
+		border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45); color: #fff;
 		font-weight: 600; font-size: 15px; text-decoration: none;
-		transition: transform 0.2s ease, box-shadow 0.2s ease;
+		transition-property: translate, scale, box-shadow;
+		transition-duration: 150ms;
+		transition-timing-function: ease-out;
 	}
-	.btn:hover { transform: translateY(-2px); border-color: #fff; }
-	.hot .btn { background: var(--ice); color: var(--navy); border-color: var(--ice); }
-	.hot .btn:hover { box-shadow: 0 6px 22px rgba(125, 249, 255, 0.5); }
-	.micro { margin: 28px 0 0; text-align: center; font-size: 13px; opacity: 0.65; }
+	.btn:hover { translate: 0 -2px; box-shadow: inset 0 0 0 1.5px #fff; }
+	.btn:active { scale: 0.96; }
+	.btn.cta { justify-content: center; color: var(--navy); box-shadow: none; }
+	.btn.cta:hover { box-shadow: 0 6px 22px rgb(125 249 255 / 0.5); }
+	.micro { margin: 32px 0 0; text-align: center; font-size: 13px; opacity: 0.65; }
+	@media (prefers-reduced-motion: reduce) { .btn:hover { translate: none; } }
 </style>

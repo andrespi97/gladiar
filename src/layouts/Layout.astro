@@ -1,31 +1,73 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import { SITE } from '../site';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Bloques JSON-LD extra de la página (se suman al de la empresa). */
+	jsonLd?: Record<string, unknown>[];
+}
+
+const { title = SITE.title, description = SITE.description, jsonLd = [] } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og.png', site).href;
+
+const business = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: SITE.name,
+	description: SITE.description,
+	url: site.href,
+	email: SITE.email,
+	image: ogImage,
+	logo: new URL('/favicon.svg', site).href,
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: SITE.city,
+		addressRegion: SITE.region,
+		addressCountry: SITE.country,
+	},
+	areaServed: 'ES',
+	founder: { '@type': 'Person', name: 'Andrés Piñeiro' },
+};
+---
+
 <!doctype html>
 <html lang="es">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta name="theme-color" content="#03060b" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_ES" />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<Font cssVariable="--font-sora" preload />
+		<Font cssVariable="--font-geist-mono" />
+
+		{[business, ...jsonLd].map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 		<meta name="generator" content={Astro.generator} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Geist+Mono:wght@300&display=swap" rel="stylesheet" />
-		<title>Gladiar — Software que entrega</title>
 	</head>
 	<body>
+		<a class="skip-link" href="#main">Saltar al contenido</a>
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-		background: #03060b;
-	}
-	html {
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-</style>

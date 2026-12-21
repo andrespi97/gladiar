@@ -436,6 +436,7 @@ function normalize(o) {
 		scrambleRadius: clamp(o.scrambleRadius ?? 0.1, 0.02, 0.4),
 		clickEffect: CLICK_EFFECTS[o.clickEffect ?? 'wave'] ?? 1,
 		intro: o.intro ?? true,
+		introEvent: o.introEvent,
 		lightMode: o.lightMode ?? false,
 		fontFamily: o.fontFamily || DEFAULT_FONT,
 		dpr: o.dpr,
@@ -498,6 +499,14 @@ export function mountGradientASCII(container, options = {}) {
 	let introClock = s.intro && !reduce ? 0 : 1;
 	let frameSeed = 0, grainClock = 0, raf = 0, last = 0;
 	let visible = true, disposed = false, ready = !parallel;
+	// introEvent: la animación de entrada espera a ese evento (p. ej. a que termine el loader).
+	let introHeld = false;
+	if (s.introEvent && introClock < 1) {
+		introHeld = true;
+		const release = () => { if (introHeld) { introHeld = false; last = 0; wake(); } };
+		window.addEventListener(s.introEvent, release, { once: true });
+		setTimeout(release, 8000); // por si el evento no llega nunca
+	}
 
 	const linked = () => !parallel || programs.every((item) => gl.getProgramParameter(item.program, parallel.COMPLETION_STATUS_KHR));
 
@@ -654,7 +663,7 @@ export function mountGradientASCII(container, options = {}) {
 			time += dt * s.speed * 0.5;
 			glyphTime += dt * Math.max(s.speed, 0.15);
 		}
-		if (introClock < 1) introClock = Math.min(1, introClock + dt / INTRO_SECONDS);
+		if (introClock < 1 && !introHeld) introClock = Math.min(1, introClock + dt / INTRO_SECONDS);
 		grainClock += dt;
 		if (!reduce && grainClock > 1 / 24) { grainClock = 0; frameSeed = (frameSeed + 1) % 97; }
 		updateInput(dt);

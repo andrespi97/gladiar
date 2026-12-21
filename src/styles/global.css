@@ -1,0 +1,166 @@
+/* Estilos compartidos por todas las secciones. Los componentes solo añaden lo suyo. */
+
+:root {
+	--ice: #7df9ff;
+	--navy: #003049;
+	--bg: #03060b;
+	--sans: var(--font-sora, 'Sora'), system-ui, sans-serif;
+	--mono: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace;
+	--radius: 22px;
+	--pad-x: clamp(20px, 3vw, 40px);
+	--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+	color-scheme: dark;
+}
+
+html,
+body {
+	margin: 0;
+	width: 100%;
+	background: var(--bg);
+}
+html {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+body {
+	font-family: var(--sans);
+	color: #fff;
+}
+::selection { background: var(--ice); color: var(--navy); }
+
+:focus-visible {
+	outline: 2px solid var(--ice);
+	outline-offset: 3px;
+}
+
+.skip-link {
+	position: fixed;
+	top: 12px;
+	left: 12px;
+	z-index: 2000;
+	padding: 10px 16px;
+	border-radius: 10px;
+	background: var(--ice);
+	color: var(--navy);
+	font-weight: 600;
+	text-decoration: none;
+	translate: 0 -200%;
+}
+.skip-link:focus-visible { translate: none; }
+
+/* ---------- Estructura de sección ---------- */
+.section {
+	box-sizing: border-box;
+	min-height: 100svh;
+	display: flex;
+	align-items: center;
+	padding: clamp(72px, 9vw, 128px) var(--pad-x);
+	color: #fff;
+	font-family: var(--sans);
+	outline: none;
+}
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; }
+
+.kicker {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 0 18px;
+	font-family: var(--mono);
+	font-size: 13px;
+	letter-spacing: 0.14em;
+	color: rgba(255, 255, 255, 0.7);
+}
+/* rayita delante del kicker, como en la sección de ubicación */
+.kicker::before {
+	content: '';
+	width: 28px;
+	height: 1px;
+	background: currentColor;
+	opacity: 0.6;
+}
+
+.sec-title {
+	margin: 0;
+	font-size: clamp(28px, 4.4vw, 52px);
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
+	max-width: 22ch;
+	text-wrap: balance;
+}
+.sec-lead {
+	margin: 20px 0 0;
+	max-width: 52ch;
+	font-size: clamp(16px, 1.5vw, 18px);
+	line-height: 1.6;
+	color: rgba(255, 255, 255, 0.72);
+	text-wrap: pretty;
+}
+
+/* ---------- Tarjeta ---------- */
+.card {
+	position: relative;
+	border-radius: var(--radius);
+	background: rgba(255, 255, 255, 0.05);
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+/* ---------- Botón principal (píldora hielo) ---------- */
+.cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 15px 24px 15px 26px; /* lado de la flecha 2px menos */
+	border: 0;
+	border-radius: 999px;
+	background: var(--ice);
+	color: var(--navy);
+	font: 600 16px/1.2 var(--sans);
+	text-decoration: none;
+	cursor: pointer;
+	transition-property: translate, scale, box-shadow;
+	transition-duration: 150ms;
+	transition-timing-function: ease-out;
+}
+.cta:hover { translate: 0 -2px; box-shadow: 0 6px 22px rgb(125 249 255 / 0.5); }
+.cta:active { scale: 0.96; }
+.cta .arrow { transition: translate 200ms var(--ease-out); }
+.cta:hover .arrow { translate: 3px 0; }
+
+/* ---------- Aparición al hacer scroll (ver Reveal.astro) ---------- */
+/* Sin JS (o con «reducir movimiento») no se añade .reveal-ready y todo se ve desde el principio. */
+/* Solo un fundido corto: sin desenfoque ni subida, que es lo que hace que todo parezca de plantilla. */
+.reveal-ready [data-reveal],
+.reveal-ready [data-reveal-stagger] > * {
+	opacity: 0;
+	transition: opacity 600ms ease-out;
+	transition-delay: var(--rd, 0ms);
+}
+.reveal-ready [data-reveal].is-in,
+.reveal-ready [data-reveal-stagger].is-in > * { opacity: 1; }
+
+/* Títulos que entran línea a línea (ver Reveal.astro). La máscara es un clip-path y no overflow,
+   para que la línea base de cada palabra no cambie. */
+.reveal-ready [data-split] .sw {
+	display: inline-block;
+	clip-path: inset(-0.3em -0.2em -0.16em -0.2em);
+}
+.reveal-ready [data-split] .si {
+	display: inline-block;
+	translate: 0 125%;
+	transition: translate 1000ms cubic-bezier(0.16, 1, 0.3, 1) var(--rd, 0ms);
+}
+.reveal-ready [data-split].is-in .si { translate: none; }
+
+/* ---------- Transición entre páginas (home ↔ páginas legales) ---------- */
+/* La activación (@view-transition) va en línea en Layout.astro: desde una hoja externa Chrome a veces la evalúa tarde y cancela la transición. */
+::view-transition-old(root) { animation: vt-out 260ms ease-in both; }
+::view-transition-new(root) { animation: vt-in 520ms var(--ease-out) 60ms both; }
+::view-transition-group(brand) { animation-duration: 600ms; animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1); }
+@keyframes vt-out { to { opacity: 0; translate: 0 -12px; filter: blur(4px); } }
+@keyframes vt-in { from { opacity: 0; translate: 0 18px; filter: blur(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+	.cta:hover, .cta:hover .arrow { translate: none; }
+}

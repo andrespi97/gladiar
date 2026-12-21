@@ -5,15 +5,16 @@ const sliders = [
 	{ id: 'h', label: 'Horas perdidas por persona y semana', aria: 'Horas perdidas por semana', min: 1, max: 20, step: 1, value: 6, unit: ' h' },
 	{ id: 'c', label: 'Coste por hora', aria: 'Coste por hora', min: 10, max: 100, step: 5, value: 35, unit: ' €' },
 ];
+const pct = (s: (typeof sliders)[number]) => `${((s.value - s.min) / (s.max - s.min)) * 100}%`;
 ---
 
-<section class="calc-sec" id="g-calc" data-snap>
+<section class="section calc-sec" id="g-calc" data-snap>
 	<div class="wrap">
-		<p class="kicker">HAZ LAS CUENTAS</p>
-		<h2>¿Cuánto dinero dejas sobre la mesa <span>cada mes</span>?</h2>
+		<p class="kicker" data-reveal>HAZ LAS CUENTAS</p>
+		<h2 class="sec-title" data-split>¿Cuánto dinero dejas sobre la mesa <span data-split-keep>cada mes</span>?</h2>
 
 		<div class="calc">
-			<div class="controls">
+			<div class="controls" data-reveal>
 				{sliders.map((s) => (
 					<div class="sl">
 						<label for={`r-${s.id}`}>
@@ -29,82 +30,84 @@ const sliders = [
 							value={s.value}
 							data-unit={s.unit}
 							aria-label={s.aria}
+							style={`--p: ${pct(s)}`}
 						/>
 					</div>
 				))}
 				<p class="hint">Mueve los controles. El número de la derecha es lo que cuesta no hacer nada.</p>
 			</div>
 
-			<div class="loss">
+			<div class="card loss" data-reveal>
 				<small>Pierdes aproximadamente</small>
 				<b id="loss" data-rn="circle" data-rn-padding="3,22" data-rn-delay="2000" data-rn-duration="900">7.274 €</b>
 				<span>al mes en trabajo que el software haría por ti</span>
 				<Cite source="Cálculo: personas × horas × coste × 4,33 semanas/mes" />
-				<a class="cta" href="#g-final">Recuperar ese dinero →</a>
+				<a class="cta" href="#g-final">Recuperar ese dinero <span class="arrow" aria-hidden="true">→</span></a>
 			</div>
 		</div>
 	</div>
 </section>
 
 <style>
-	.calc-sec {
-		--ice: #7df9ff;
-		--navy: #003049;
-		box-sizing: border-box;
-		min-height: 100svh;
-		display: flex;
-		align-items: center;
-		padding: clamp(48px, 8vw, 96px) clamp(20px, 3vw, 40px);
-		background: linear-gradient(180deg, #03060b 0%, var(--navy) 100%);
-		color: #fff;
-		font-family: 'Sora', system-ui, sans-serif;
-	}
-	.wrap { width: 100%; max-width: 1020px; margin: 0 auto; }
-	.kicker {
-		font-family: 'Geist Mono', ui-monospace, monospace;
-		font-size: 13px;
-		letter-spacing: 0.14em;
-		color: rgba(255, 255, 255, 0.7);
-		margin: 0 0 12px;
-	}
-	h2 {
-		margin: 0;
-		font-size: clamp(23px, 3.8vw, 36px);
-		font-weight: 500;
-		line-height: 1.16;
-		letter-spacing: -0.01em;
-		max-width: 26ch;
-		text-wrap: balance;
-	}
-	h2 span { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); text-underline-offset: 6px; }
+	.calc-sec { background: linear-gradient(180deg, var(--bg) 0%, var(--navy) 100%); }
+	.sec-title span { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 
-	.calc { display: grid; gap: 28px; margin-top: 36px; }
-	@media (min-width: 720px) {
-		.calc { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 48px; }
+	.calc { display: grid; gap: 28px; margin-top: 48px; }
+	@media (min-width: 760px) {
+		.calc { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 56px; }
 	}
 
 	.sl { margin-bottom: 24px; }
-	.sl label {
-		display: flex;
-		justify-content: space-between;
-		gap: 12px;
-		font-size: 14px;
-		margin-bottom: 10px;
+	.sl label { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 6px; }
+	.sl output { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ice); }
+
+	/* Slider propio: pista con relleno hasta el valor (--p lo actualiza el script) */
+	.sl input[type='range'] {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 100%;
+		height: 44px;
+		margin: 0;
+		background: transparent;
+		cursor: pointer;
 	}
-	.sl output {
-		flex: none;
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-		color: #fff;
+	.sl input[type='range']::-webkit-slider-runnable-track {
+		height: 6px;
+		border-radius: 999px;
+		background: linear-gradient(90deg, var(--ice) var(--p), rgb(255 255 255 / 0.16) var(--p));
 	}
-	.sl input[type='range'] { width: 100%; height: 44px; margin: 0; accent-color: var(--ice); cursor: pointer; }
+	.sl input[type='range']::-moz-range-track { height: 6px; border-radius: 999px; background: rgb(255 255 255 / 0.16); }
+	.sl input[type='range']::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--ice); }
+	.sl input[type='range']::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		width: 22px;
+		height: 22px;
+		margin-top: -8px;
+		border: 0;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 0 0 5px rgb(125 249 255 / 0.25), 0 2px 8px rgb(0 0 0 / 0.4);
+		transition: box-shadow 150ms ease-out, scale 150ms ease-out;
+	}
+	.sl input[type='range']::-moz-range-thumb {
+		width: 22px;
+		height: 22px;
+		border: 0;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 0 0 5px rgb(125 249 255 / 0.25), 0 2px 8px rgb(0 0 0 / 0.4);
+	}
+	.sl input[type='range']:hover::-webkit-slider-thumb,
+	.sl input[type='range']:active::-webkit-slider-thumb { box-shadow: 0 0 0 9px rgb(125 249 255 / 0.3), 0 2px 8px rgb(0 0 0 / 0.4); }
+	.sl input[type='range']:focus-visible { outline: none; }
+	.sl input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px var(--ice); }
+	.sl input[type='range']:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px var(--ice); }
 	.hint { font-size: 14px; line-height: 22px; opacity: 0.75; margin: 4px 0 0; text-wrap: pretty; }
 
 	.loss {
-		padding: 30px 26px;
+		padding: 34px 28px;
 		text-align: center;
 		background: rgba(255, 255, 255, 0.08);
-		border-radius: 22px;
 		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 12px 40px rgba(0, 20, 35, 0.35);
 	}
 	.loss small { font-size: 13px; opacity: 0.75; }
@@ -113,31 +116,14 @@ const sliders = [
 		/* ancho del número, no de la tarjeta: el círculo a mano (data-rn) se ajusta a la cifra */
 		width: fit-content;
 		margin: 8px auto 4px;
-		font-size: clamp(34px, 5vw, 48px);
+		font-size: clamp(38px, 5.4vw, 56px);
 		font-weight: 600;
+		letter-spacing: -0.02em;
 		color: #fff;
 		font-variant-numeric: tabular-nums;
 	}
-	.loss span { display: block; font-size: 13px; opacity: 0.75; }
-	.cta {
-		display: inline-flex;
-		margin-top: 22px;
-		padding: 13px 22px 13px 24px; /* lado de la flecha 2px menos */
-		border-radius: 999px;
-		background: var(--ice);
-		color: var(--navy);
-		font-weight: 600;
-		font-size: 15px;
-		text-decoration: none;
-		transition-property: translate, scale, box-shadow;
-		transition-duration: 150ms;
-		transition-timing-function: ease-out;
-	}
-	.cta:hover { translate: 0 -2px; box-shadow: 0 6px 22px rgba(125, 249, 255, 0.5); }
-	.cta:active { scale: 0.96; }
-	@media (prefers-reduced-motion: reduce) {
-		.cta:hover { translate: none; }
-	}
+	.loss > span { display: block; font-size: 13px; opacity: 0.75; }
+	.loss .cta { margin-top: 24px; font-size: 15px; }
 </style>
 
 <script>
@@ -160,6 +146,8 @@ const sliders = [
 		inputs.forEach((i) => {
 			const out = document.getElementById(i.id.replace('r-', 'o-'));
 			if (out) out.textContent = i.value + (i.dataset.unit ?? '');
+			const min = Number(i.min), max = Number(i.max);
+			i.style.setProperty('--p', `${((Number(i.value) - min) / (max - min)) * 100}%`);
 		});
 		if (!started) return;
 		// Agrupa los eventos de arrastre en uno por frame.

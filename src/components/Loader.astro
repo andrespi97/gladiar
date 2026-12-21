@@ -1,9 +1,25 @@
 ---
-// Animación de entrada: el marco del emblema se dibuja como barra de carga,
-// las facetas aparecen y, al llegar al 100 %, el overlay se desvanece.
+// Animación de entrada: el marco del emblema se dibuja como barra de carga y las facetas aparecen.
+// Al llegar al 100 %, el emblema vuela hasta el logo del hero mientras el fondo claro se cierra
+// en un círculo sobre él; a la vez, el hero entra en cascada (ver Hero.astro).
+// No se repite al volver desde otra página del sitio (sí al recargar o al entrar de fuera).
 ---
 
+<script is:inline>
+	(function () {
+		var h = document.documentElement;
+		var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+		var type = nav ? nav.type : 'navigate';
+		var internal = false;
+		try { internal = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+		if (type === 'back_forward' || (type === 'navigate' && internal)) { h.classList.add('intro-skip'); return; }
+		h.classList.add('intro-lock');
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('intro-pending', 'logo-pending');
+	})();
+</script>
+
 <div id="intro" class="intro" aria-hidden="true">
+	<div class="intro-bg"></div>
 	<svg id="gl" viewBox="0 0 244 210" role="img" aria-label="GLADIAR">
 		<defs>
 			<path id="gl-p" d="M58 136l25-23 18 3 24-33 31 32 15-10 14 12 10 11v17l-70 36-67-36z"/>
@@ -38,11 +54,13 @@
 		z-index: 1000;
 		display: grid;
 		place-items: center;
-		background: #f0f4fc;
 		transition: opacity 500ms ease-out, visibility 0s linear 500ms;
 	}
+	.intro-skip .intro { display: none; }
+	.intro-bg { position: absolute; inset: 0; background: #f0f4fc; }
 	.intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
 	.intro svg {
+		position: relative;
 		width: min(320px, 56vw);
 		overflow: visible;
 		transform-origin: center;
@@ -70,56 +88,114 @@
 </style>
 
 <script>
+	const html = document.documentElement;
 	const root = document.getElementById('intro')!;
-	const g = document.getElementById('gl') as unknown as SVGSVGElement;
-	const frame = document.getElementById('gl-f')!;
-	const mount = document.getElementById('gl-m')!;
-	const paths = [...mount.children] as SVGElement[];
-	const base = paths[0];
-	const facets: SVGElement[] = [];
-	// orden de aparición: de más oscuras a más claras
-	[4, 0, 1, 3, 2, 5, 6, 8, 10, 11, 9, 7].forEach((k, j) => { facets[k] = paths[j + 1]; });
 
-	// capa de destello: mismas facetas, un tono más claro
-	const WASH = '8FBBD3527F99214B66244F6A315F7A28536E6F9DB880AFC994BCD3B8D4E3B8D4E3A8CADD8BB8D0';
-	const wash = mount.cloneNode(true) as SVGElement;
-	wash.id = 'gl-gw';
-	[...wash.children].forEach((p, j) => p.setAttribute('fill', '#' + WASH.substr(j * 6, 6)));
-	mount.parentNode!.appendChild(wash);
-
-	const DURATION = 2160, ALL_IN = 90, FADE = (60 / DURATION) * 100;
-	const op = (p: number, i: number) => {
-		const t = (p - (i * (ALL_IN - FADE)) / 11) / FADE;
-		return t <= 0 ? 0 : t >= 1 ? 1 : t;
-	};
-	function apply(p: number) {
-		frame.style.strokeDashoffset = String(100 - p);
-		facets.forEach((f, i) => { f.style.opacity = String(op(p, i)); });
-		base.style.opacity = String(p < ALL_IN ? 0 : (p - ALL_IN) / (100 - ALL_IN));
-	}
-
-	function dismiss() {
-		root.classList.add('done');
-		document.documentElement.classList.remove('intro-lock');
-		window.dispatchEvent(new Event('intro:done'));
-		setTimeout(() => root.remove(), 700);
-	}
-
-	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-	document.documentElement.classList.add('intro-lock');
-	if (reduce) {
-		apply(100);
-		setTimeout(dismiss, 400);
+	if (html.classList.contains('intro-skip')) {
+		root.remove();
 	} else {
-		apply(0);
-		const t0 = performance.now();
-		const tick = (now: number) => {
-			const k = Math.min(1, (now - t0) / DURATION);
-			apply(k * 100);
-			if (k < 1) return requestAnimationFrame(tick);
-			g.classList.add('settle', 'sweep');
-			setTimeout(dismiss, 700);
+		const bg = root.querySelector<HTMLElement>('.intro-bg')!;
+		const g = document.getElementById('gl') as unknown as SVGSVGElement;
+		const frame = document.getElementById('gl-f')!;
+		const mount = document.getElementById('gl-m')!;
+		const paths = [...mount.children] as SVGElement[];
+		const base = paths[0];
+		const facets: SVGElement[] = [];
+		// orden de aparición: de más oscuras a más claras
+		[4, 0, 1, 3, 2, 5, 6, 8, 10, 11, 9, 7].forEach((k, j) => { facets[k] = paths[j + 1]; });
+
+		// capa de destello: mismas facetas, un tono más claro
+		const WASH = '8FBBD3527F99214B66244F6A315F7A28536E6F9DB880AFC994BCD3B8D4E3B8D4E3A8CADD8BB8D0';
+		const wash = mount.cloneNode(true) as SVGElement;
+		wash.id = 'gl-gw';
+		[...wash.children].forEach((p, j) => p.setAttribute('fill', '#' + WASH.substr(j * 6, 6)));
+		mount.parentNode!.appendChild(wash);
+
+		const DURATION = 2160, ALL_IN = 90, FADE = (60 / DURATION) * 100;
+		const op = (p: number, i: number) => {
+			const t = (p - (i * (ALL_IN - FADE)) / 11) / FADE;
+			return t <= 0 ? 0 : t >= 1 ? 1 : t;
 		};
-		requestAnimationFrame(tick);
+		function apply(p: number) {
+			frame.style.strokeDashoffset = String(100 - p);
+			facets.forEach((f, i) => { f.style.opacity = String(op(p, i)); });
+			base.style.opacity = String(p < ALL_IN ? 0 : (p - ALL_IN) / (100 - ALL_IN));
+		}
+
+		const FLIGHT = 1000; // ms del vuelo del emblema al logo del hero
+		const EASE = 'cubic-bezier(0.65, 0, 0.2, 1)';
+
+		function finish() {
+			html.classList.remove('intro-lock');
+			window.dispatchEvent(new Event('intro:done'));
+		}
+
+		// El hero empieza a entrar (Hero.astro y GradientASCII escuchan intro:handoff).
+		function startHero() {
+			html.classList.add('hero-entering');
+			html.classList.remove('intro-pending');
+			window.dispatchEvent(new Event('intro:handoff'));
+			setTimeout(() => html.classList.remove('hero-entering'), 2400);
+		}
+
+		function handoff() {
+			const logo = document.querySelector<HTMLElement>('.hero .brand img');
+			const t = logo?.getBoundingClientRect();
+			startHero();
+
+			// sin logo a la vista (p. ej. scroll restaurado): fundido simple
+			if (!t || t.width === 0 || t.bottom < 0 || t.top > innerHeight) {
+				html.classList.remove('logo-pending');
+				root.classList.add('done');
+				setTimeout(() => { root.remove(); finish(); }, 600);
+				return;
+			}
+
+			// Vuelo: el SVG del loader y el del logo comparten viewBox, así que basta con encajar las cajas.
+			const s = g.getBoundingClientRect();
+			const k = Math.min(t.width / s.width, t.height / s.height);
+			const dx = t.left + t.width / 2 - (s.left + (s.width * k) / 2);
+			const dy = t.top + t.height / 2 - (s.top + (s.height * k) / 2);
+			g.style.transformOrigin = '0 0';
+			g.animate(
+				[{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }],
+				{ duration: FLIGHT, easing: EASE, fill: 'forwards' },
+			);
+
+			// Iris: el fondo claro se cierra sobre el logo y deja ver el hero.
+			const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
+			const r = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+			bg.animate(
+				[{ clipPath: `circle(${r}px at ${cx}px ${cy}px)` }, { clipPath: `circle(0px at ${cx}px ${cy}px)` }],
+				{ duration: FLIGHT * 0.9, easing: 'cubic-bezier(0.7, 0, 0.25, 1)', fill: 'forwards' },
+			);
+
+			// Al aterrizar: el emblema de color se funde en el logo blanco.
+			setTimeout(() => {
+				html.classList.remove('logo-pending');
+				g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+			}, FLIGHT - 200);
+			setTimeout(() => { root.remove(); finish(); }, FLIGHT + 120);
+		}
+
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduce) {
+			apply(100);
+			setTimeout(() => {
+				root.classList.add('done');
+				setTimeout(() => { root.remove(); finish(); }, 600);
+			}, 400);
+		} else {
+			apply(0);
+			const t0 = performance.now();
+			const tick = (now: number) => {
+				const k = Math.min(1, (now - t0) / DURATION);
+				apply(k * 100);
+				if (k < 1) return requestAnimationFrame(tick);
+				g.classList.add('settle', 'sweep');
+				setTimeout(handoff, 650);
+			};
+			requestAnimationFrame(tick);
+		}
 	}
 </script>

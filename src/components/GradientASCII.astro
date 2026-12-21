@@ -12,6 +12,9 @@ const { class: className = '', ...options } = Astro.props;
 		position: absolute;
 		inset: 0;
 		overflow: hidden;
+		/* la parte baja no pinta nada: así el borde inferior del hero no deja un escalón de color */
+		-webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 90%);
+		mask-image: linear-gradient(to bottom, #000 60%, transparent 90%);
 	}
 	.gradient-ascii-canvas {
 		position: absolute;
@@ -24,7 +27,13 @@ const { class: className = '', ...options } = Astro.props;
 
 <script>
 	import { mountGradientASCII } from './gradient-ascii.js';
+	// La Fonts API de Astro renombra las familias (p. ej. "Geist Mono-<hash>"): el canvas necesita el nombre real.
+	const mono = getComputedStyle(document.documentElement).getPropertyValue('--font-geist-mono').trim();
 	document.querySelectorAll<HTMLElement>('.gradient-ascii-container').forEach((el) => {
-		mountGradientASCII(el, JSON.parse(el.dataset.options || '{}'));
+		const options = JSON.parse(el.dataset.options || '{}');
+		if (!options.fontFamily && mono) options.fontFamily = mono;
+		// con el loader en pantalla, el fondo empieza a dibujarse cuando el loader da paso al hero
+		if (document.documentElement.classList.contains('intro-pending')) options.introEvent = 'intro:handoff';
+		mountGradientASCII(el, options);
 	});
 </script>

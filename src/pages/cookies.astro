@@ -1,0 +1,21 @@
+---
+// PLANTILLA: revisar con un profesional antes de publicar.
+// Si en el futuro se añade analítica o publicidad, habrá que añadir un banner de consentimiento.
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../site';
+---
+
+<LegalLayout title="Política de cookies" description="Información sobre el uso de cookies en la web de Gladiar." updated="diciembre de 2026">
+	<h2>1. ¿Usamos cookies?</h2>
+	<p>No. Esta web no instala cookies propias ni de terceros, ni usa herramientas de analítica o publicidad. Por eso no te mostramos ningún banner de cookies.</p>
+
+	<h2>2. Recursos que se cargan</h2>
+	<p>Las fuentes tipográficas, las imágenes y el audio opcional del inicio se sirven desde nuestro propio servidor, sin llamadas a servicios externos.</p>
+	<p>Solo si envías el formulario de contacto se conecta con Web3Forms para hacernos llegar tu mensaje. Ese envío no instala cookies en tu navegador.</p>
+
+	<h2>3. Cambios</h2>
+	<p>Si en el futuro incorporamos cookies, actualizaremos esta página y te pediremos el consentimiento antes de instalarlas.</p>
+
+	<h2>4. Contacto</h2>
+	<p>Para cualquier duda, escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</LegalLayout>

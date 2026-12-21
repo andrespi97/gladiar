@@ -1,0 +1,85 @@
+---
+import { SITE } from '../site';
+
+interface Props {
+	/** En las páginas legales los enlaces a secciones apuntan a la home. */
+	home?: string;
+}
+const { home = '' } = Astro.props;
+const year = new Date().getFullYear();
+const explore = [
+	{ href: `${home}#g-pain`, label: 'El problema' },
+	{ href: `${home}#g-calc`, label: 'Calculadora' },
+	{ href: `${home}#g-proceso`, label: 'Proceso' },
+	{ href: `${home}#g-plans`, label: 'Precios' },
+	{ href: `${home}#g-faq`, label: 'Preguntas' },
+];
+const legal = [
+	{ href: '/aviso-legal', label: 'Aviso legal' },
+	{ href: '/privacidad', label: 'Privacidad' },
+	{ href: '/cookies', label: 'Cookies' },
+];
+---
+
+<footer class="foot">
+	<div class="wrap">
+		<div class="top">
+			<div class="brand-col">
+				<a class="brand" href={home || '#inicio'}>
+					<img src="/gladiar-blanco.svg" alt="" width="47" height="40" />
+					<span>GLADIAR<sup>®</sup></span>
+				</a>
+				<p>Software a medida que entrega resultados. Para autónomos y PYMES que quieren dejar de perder horas.</p>
+			</div>
+			<div class="col">
+				<h2>Explora</h2>
+				<ul>{explore.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+			</div>
+			<div class="col">
+				<h2>Contacto</h2>
+				<ul>
+					<li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+					<li><a href={`${home}#g-final`}>Pedir mi hoja de ruta</a></li>
+					<li><span>{SITE.city}, {SITE.region}</span></li>
+				</ul>
+			</div>
+		</div>
+		<div class="bottom">
+			<span>© {year} Gladiar. Hecho en Galicia.</span>
+			<ul>{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.foot {
+		padding: clamp(56px, 7vw, 96px) var(--pad-x) 32px;
+		background: var(--bg);
+		border-top: 1px solid rgb(255 255 255 / 0.1);
+		color: #fff;
+		font-family: var(--sans);
+	}
+	.top { display: grid; gap: 40px; }
+	@media (min-width: 760px) { .top { grid-template-columns: 2fr 1fr 1fr; } }
+	.brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 600; letter-spacing: 0.26em; font-size: 16px; }
+	.brand sup { font-size: 8px; letter-spacing: 0; }
+	.brand-col p { margin: 18px 0 0; max-width: 36ch; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.6); }
+	h2 { margin: 0 0 14px; font-family: var(--mono); font-size: 12px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+	ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+	a { color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 150ms ease-out; }
+	a:hover { color: var(--ice); }
+	li span { color: rgba(255, 255, 255, 0.6); }
+	.bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 16px;
+		margin-top: 56px;
+		padding-top: 24px;
+		border-top: 1px solid rgb(255 255 255 / 0.1);
+		font-size: 13px;
+		color: rgba(255, 255, 255, 0.5);
+	}
+	.bottom ul { display: flex; gap: 20px; font-size: 13px; }
+	.bottom a { color: rgba(255, 255, 255, 0.6); }
+</style>

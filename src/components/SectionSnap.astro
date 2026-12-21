@@ -94,6 +94,8 @@
 	}
 
 	addEventListener('wheel', (e) => {
+		// con el loader en pantalla la página no se mueve (scrollTo se saltaría el overflow: hidden)
+		if (document.documentElement.classList.contains('intro-lock')) { e.preventDefault(); return; }
 		if (reduce.matches || e.ctrlKey || e.defaultPrevented) return; // ctrl = zoom con pellizco
 		if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // gesto horizontal
 		if (scrollableAncestor(e.target as Element, e.deltaY)) return;
@@ -164,6 +166,9 @@
 			const d = Math.abs(top - y);
 			if (d < bestD) { bestD = d; best = top; }
 		}
+		// el final de la página también es un punto de encaje: si no, el footer nunca se quedaría a la vista
+		const end = maxScroll();
+		if (Math.abs(end - y) < bestD) { bestD = Math.abs(end - y); best = end; }
 		return best !== null && bestD > 2 ? best : null;
 	}
 

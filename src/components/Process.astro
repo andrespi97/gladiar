@@ -1,0 +1,106 @@
+---
+// Texto del proceso tomado del borrador (recursos/landing-kimi.html), ajustado a los plazos del resto de la web.
+const steps = [
+	{
+		t: 'Cuéntanos el problema',
+		d: 'Una llamada sin tecnicismos. Entendemos qué te frena y te llevas tu hoja de ruta gratis, decidas lo que decidas.',
+		w: 'Día 1',
+	},
+	{
+		t: 'Construimos rápido',
+		d: 'Prototipo funcional en 2 semanas y producto completo en 4–8. Ves avances reales cada semana, no una gran revelación al final.',
+		w: 'Semanas 1–8',
+	},
+	{
+		t: 'Lanzas y escalas',
+		d: 'Ponemos el software en marcha, formamos a tu equipo, medimos y mejoramos. Tu software empieza a pagarse solo.',
+		w: 'Desde el lanzamiento',
+	},
+];
+---
+
+<section class="section proc-sec" id="g-proceso" data-snap tabindex="-1">
+	<div class="wrap">
+		<p class="kicker" data-reveal>EL PROCESO</p>
+		<h2 class="sec-title" data-split>De la idea al lanzamiento en tres pasos.</h2>
+
+		<ol class="steps" data-reveal-stagger>
+			{steps.map((s, i) => (
+				<li class="step">
+					<span class="dot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+					<span class="when">{s.w}</span>
+					<h3>{s.t}</h3>
+					<p>{s.d}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.proc-sec { background: radial-gradient(ellipse at 20% 0%, rgb(0 48 73 / 0.9) 0%, var(--bg) 60%); }
+
+	.steps {
+		--line: rgb(255 255 255 / 0.18);
+		position: relative;
+		display: grid;
+		gap: 40px;
+		margin: 56px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* Línea que une los pasos: vertical en móvil, horizontal en escritorio. Se «dibuja» al entrar en pantalla. */
+	.steps::before {
+		content: '';
+		position: absolute;
+		left: 23px;
+		top: 24px;
+		bottom: 24px;
+		width: 1px;
+		background: linear-gradient(var(--ice), rgb(125 249 255 / 0.15));
+		transform-origin: top;
+		transition: scale 1400ms var(--ease-out) 200ms;
+	}
+	.step { position: relative; padding-left: 72px; }
+	.dot {
+		position: absolute;
+		left: 0;
+		top: 0;
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		background: var(--bg);
+		box-shadow: 0 0 0 1px var(--ice), 0 0 24px rgb(125 249 255 / 0.25);
+		font-family: var(--mono);
+		font-size: 13px;
+		color: var(--ice);
+	}
+	.when { display: block; padding-top: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+	h3 { margin: 10px 0 0; font-size: clamp(20px, 2vw, 24px); font-weight: 500; letter-spacing: -0.01em; }
+	.step p { margin: 10px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.72); text-wrap: pretty; }
+
+	@media (min-width: 860px) {
+		.steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+		.steps::before {
+			left: 24px;
+			right: 24px;
+			top: 24px;
+			bottom: auto;
+			width: auto;
+			height: 1px;
+			background: linear-gradient(90deg, var(--ice), rgb(125 249 255 / 0.15));
+			transform-origin: left;
+		}
+		.step { padding-left: 0; padding-top: 76px; }
+		.when { padding-top: 0; }
+	}
+
+	:global(.reveal-ready) .steps::before { scale: 1 0; }
+	:global(.reveal-ready) .steps.is-in::before { scale: 1 1; }
+	@media (min-width: 860px) {
+		:global(.reveal-ready) .steps::before { scale: 0 1; }
+		:global(.reveal-ready) .steps.is-in::before { scale: 1 1; }
+	}
+</style>

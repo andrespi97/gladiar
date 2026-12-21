@@ -1,8 +1,8 @@
 ---
 import GradientASCII from './GradientASCII.astro';
 const tabs = [
-	{ label: 'SOFTWARE A MEDIDA', text: 'Para autónomos y PYMES que pierden horas en tareas manuales o frenan su crecimiento por su tecnología.' },
-	{ label: 'AUTOMATIZACIÓN', text: 'Conectamos tus herramientas y eliminamos tareas repetitivas para tú o tu equipo produzca más sin contratar más gente.' },
+	{ label: 'SOFTWARE A MEDIDA', text: 'Deja de perder horas en tareas manuales y haz crecer tu negocio sin que tus herramientas te frenen.' },
+	{ label: 'AUTOMATIZACIÓN', text: 'Conectamos tus herramientas y eliminamos tareas repetitivas: tú y tu equipo producís más sin contratar a nadie.' },
 	{ label: 'CONFIANZA', text: 'Sin permanencias\nSoporte en horas\nCódigo 100 % propio' },
 ];
 ---
@@ -13,35 +13,39 @@ const tabs = [
 	<header class="hero-top">
 		<a class="brand" href="#inicio" aria-label="Gladiar">
 			<img src="/gladiar-blanco.svg" alt="" width="61" height="52" />
-			<span>GLADIAR<sup>®</sup></span>
+			<span data-enter style="--ed: 260ms">GLADIAR<sup>®</sup></span>
 		</a>
 
 		<div class="top-actions">
-			<a class="pill pill-dark" href="#g-final">EMPEZAR</a>
-			<button class="pill pill-dark pill-icon" id="sound-btn" aria-label="Activar sonido" aria-pressed="false">
+			<a class="pill pill-dark" href="#g-final" data-enter style="--ed: 360ms">EMPEZAR</a>
+			<button class="pill pill-dark pill-icon" id="sound-btn" data-enter style="--ed: 430ms" aria-label="Activar sonido" aria-pressed="false">
 				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor" stroke="none" />
 					<g class="waves"><path d="M15.5 9a4 4 0 0 1 0 6" /><path d="M18 6.5a8 8 0 0 1 0 11" /></g>
 					<path class="muted" d="M15.5 9.5l5 5M20.5 9.5l-5 5" />
 				</svg>
 			</button>
-			<audio id="ambient" src="/ambient.mp3" loop preload="none"></audio>
+			<audio id="ambient" src="/ambient.m4a" loop preload="none"></audio>
 		</div>
 	</header>
 
 	<div class="hero-left">
-		<p class="lead">
-			Diseñamos y creamos soluciones digitales, desde el prototipo hasta el lanzamiento y el soporte.
+		<p class="lead" data-enter style="--ed: 640ms">
+			Tú diriges tu negocio; nosotros te guiamos del primer boceto al lanzamiento, y seguimos contigo después.
 		</p>
 		<div class="tags" role="tablist" aria-label="Servicios">
 			{tabs.map((t, i) => (
-				<button role="tab" type="button" class:list={['pill tab', i === 0 ? 'pill-active' : 'pill-dark']} aria-selected={i === 0} data-i={i}>{t.label}</button>
+				<button role="tab" type="button" class:list={['pill tab', i === 0 ? 'pill-active' : 'pill-dark']} aria-selected={i === 0} data-i={i} data-enter style={`--ed: ${760 + i * 70}ms`}>{t.label}</button>
 			))}
+			<!-- copia «activa» de las pestañas, recortada a la seleccionada: el recorte se desliza al cambiar -->
+			<div class="tags-on" aria-hidden="true" data-enter style="--ed: 760ms">
+				{tabs.map((t) => <span class="pill pill-active">{t.label}</span>)}
+			</div>
 		</div>
 	</div>
 
 	<div class="hero-right">
-		<a class="quote" href="#g-plans">
+		<a class="quote" href="#g-final" data-enter style="--ed: 560ms">
 			<span>Conseguir mi hoja de ruta gratis</span>
 			<span class="quote-plus" aria-hidden="true">+</span>
 		</a>
@@ -58,9 +62,11 @@ const tabs = [
 		height: 100svh;
 		min-height: 620px;
 		overflow: hidden;
-		background: radial-gradient(ellipse at 50% 45%, #06101a 0%, #03060b 70%);
+		background:
+			linear-gradient(to bottom, transparent 70%, var(--bg)),
+			radial-gradient(ellipse at 50% 45%, #06101a 0%, var(--bg) 70%);
 		color: var(--cream);
-		font-family: 'Sora', system-ui, sans-serif;
+		font-family: var(--sans);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
 		grid-template-rows: auto 1fr auto;
@@ -97,7 +103,7 @@ const tabs = [
 		border-radius: 12px;
 		border: 0;
 		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28);
-		font: 500 14px/1 'Sora', system-ui, sans-serif;
+		font: 500 14px/1 var(--sans);
 		text-decoration: none;
 		cursor: pointer;
 		transition-property: translate, scale, background-color, color, box-shadow;
@@ -182,21 +188,70 @@ const tabs = [
 		overflow: hidden;
 		white-space: pre-line;
 	}
-	h1 { transition: opacity 180ms ease-out, translate 180ms ease-out; }
-	h1.swap { opacity: 0; translate: 0 8px; }
 	h1 em { font-style: normal; color: inherit; }
 
+	/* Cambio de texto palabra a palabra (las palabras las crea el script) */
+	h1 :global(.hw) {
+		display: inline-block;
+		animation: hw-in 700ms var(--ease-out) both;
+		animation-delay: calc(var(--d, 0ms) + var(--i) * 28ms);
+	}
+	h1.swap :global(.hw) {
+		animation: hw-out 180ms ease-in both;
+		animation-delay: calc(min(var(--i), 8) * 10ms);
+	}
+	@keyframes hw-in { from { opacity: 0; translate: 0 0.45em; filter: blur(8px); } }
+	@keyframes hw-out { to { opacity: 0; translate: 0 -0.3em; filter: blur(6px); } }
+
+	/* Pestañas: la copia activa se recorta a la pestaña seleccionada y el recorte se desliza */
+	.tags { position: relative; }
+	.tags-on {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-wrap: inherit;
+		gap: inherit;
+		pointer-events: none;
+		visibility: hidden;
+		transition: clip-path 520ms cubic-bezier(0.3, 0.9, 0.25, 1);
+	}
+	.tags.is-live .tags-on { visibility: visible; }
+	/* la pestaña activa no se mueve ni encoge: la copia de encima no lo haría */
+	.tags.is-live .tab[aria-selected='true']:hover, .tags.is-live .tab:active { translate: none; scale: none; }
+
+	/* Entrada tras el loader (Loader.astro pone y quita estas clases en <html>) */
+	:global(html.intro-pending) .hero [data-enter] { opacity: 0; translate: 0 18px; filter: blur(6px); }
+	:global(html.intro-pending) h1 { opacity: 0; }
+	:global(html.hero-entering) .hero [data-enter] {
+		transition: opacity 900ms ease-out, translate 1000ms var(--ease-out), filter 900ms var(--ease-out);
+		transition-delay: var(--ed, 0ms);
+	}
+	.brand img { transition: opacity 260ms ease-out; }
+	:global(html.logo-pending) .brand img { opacity: 0; }
+
 	@media (prefers-reduced-motion: reduce) {
-		.pill:hover, .quote:hover, h1.swap { translate: none; }
+		.pill:hover, .quote:hover { translate: none; }
+		h1 :global(.hw), h1.swap :global(.hw) { animation: none; }
+		.tags-on { transition: none; }
 	}
 
 	/* 820px y no 760: entre 761 y 789px el texto de la pestaña 2 ocupaba 4 líneas y se cortaba */
 	@media (max-width: 820px) {
-		.hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; }
+		/* minmax(0, 1fr): sin él, la cabecera (logo + botones) ensanchaba la columna y el contenido se salía por la derecha */
+		.hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; }
 		.hero-left, .hero-right { grid-column: 1; justify-self: start; text-align: left; align-items: flex-start; }
 		.hero-right { grid-row: 3; }
 		.hero-left { grid-row: 4; }
 		h1 { font-size: clamp(22px, 6vw, 32px); height: auto; min-height: calc(3 * 1.12em); }
+	}
+	@media (max-width: 420px) {
+		.brand { gap: 10px; font-size: 15px; }
+		.brand img { width: 44px; height: auto; }
+		.top-actions { gap: 8px; }
+		.top-actions .pill { height: 44px; }
+		.top-actions .pill:not(.pill-icon) { padding: 0 16px; }
+		.pill-icon { width: 44px; }
+		.tags { gap: 8px; }
 	}
 </style>
 
@@ -233,20 +288,70 @@ const tabs = [
 		}
 	});
 
-	const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab')];
+	const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const tagList = document.querySelector<HTMLElement>('.tags')!;
+	const tabsOn = tagList.querySelector<HTMLElement>('.tags-on')!;
+	const tabs = [...tagList.querySelectorAll<HTMLButtonElement>('.tab')];
 	const title = document.getElementById('hero-title')!;
 	const texts = JSON.parse(title.dataset.texts || '[]') as string[];
+
+	// Pinta el texto palabra a palabra (cada palabra entra con su retardo; ver .hw en el CSS).
+	function render(text: string, delay = 0) {
+		let i = 0;
+		const nodes: Node[] = [];
+		text.split('\n').forEach((line, li) => {
+			if (li) nodes.push(document.createTextNode('\n'));
+			line.split(' ').forEach((word, wi) => {
+				if (wi) nodes.push(document.createTextNode(' '));
+				const w = document.createElement('span');
+				w.className = 'hw';
+				w.textContent = word;
+				w.style.setProperty('--i', String(i++));
+				nodes.push(w);
+			});
+		});
+		title.style.setProperty('--d', `${delay}ms`);
+		title.replaceChildren(...nodes);
+	}
+	if (document.documentElement.classList.contains('intro-pending')) {
+		addEventListener('intro:handoff', () => {
+			// mismo texto que ya había: que el lector de pantalla no lo anuncie
+			title.removeAttribute('aria-live');
+			render(texts[0], 480);
+			setTimeout(() => title.setAttribute('aria-live', 'polite'));
+		}, { once: true });
+	}
+
+	// Recorta la copia activa a la pestaña seleccionada.
+	const current = () => tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
+	function place(tab: HTMLElement) {
+		const right = tagList.clientWidth - tab.offsetLeft - tab.offsetWidth;
+		const bottom = tagList.clientHeight - tab.offsetTop - tab.offsetHeight;
+		tabsOn.style.clipPath = `inset(${tab.offsetTop}px ${right}px ${bottom}px ${tab.offsetLeft}px round 12px)`;
+	}
+	tabs.forEach((t) => t.classList.replace('pill-active', 'pill-dark'));
+	place(current());
+	tagList.classList.add('is-live');
+	const ro = new ResizeObserver(() => {
+		tabsOn.style.transition = 'none';
+		place(current());
+		tabsOn.offsetWidth; // aplicar sin animar
+		tabsOn.style.transition = '';
+	});
+	tabs.forEach((t) => ro.observe(t));
+	ro.observe(tagList);
+
 	let swapTimer = 0;
 	tabs.forEach((tab) => tab.addEventListener('click', () => {
 		if (tab.getAttribute('aria-selected') === 'true') return;
-		tabs.forEach((t) => {
-			const on = t === tab;
-			t.setAttribute('aria-selected', String(on));
-			t.classList.toggle('pill-active', on);
-			t.classList.toggle('pill-dark', !on);
-		});
+		tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+		place(tab);
 		clearTimeout(swapTimer);
+		const next = texts[Number(tab.dataset.i)];
+		if (reduceMotion) { title.textContent = next; return; }
+		// salida palabra a palabra y entrada del texto nuevo
+		if (!title.querySelector('.hw')) return render(next); // texto sin partir (sin loader): entra directamente
 		title.classList.add('swap');
-		swapTimer = window.setTimeout(() => { title.textContent = texts[Number(tab.dataset.i)]; title.classList.remove('swap'); }, 180);
+		swapTimer = window.setTimeout(() => { title.classList.remove('swap'); render(next); }, 240);
 	}));
 </script>
