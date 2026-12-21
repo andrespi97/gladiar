@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { Font } from 'astro:assets';
-import { SITE } from '../site';
+import { SITE, url } from '../site';
 
 interface Props {
 	title?: string;
@@ -13,17 +13,17 @@ interface Props {
 const { title = SITE.title, description = SITE.description, jsonLd = [] } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL('/og.png', site).href;
+const ogImage = new URL(url('/og.png'), site).href;
 
 const business = {
 	'@context': 'https://schema.org',
 	'@type': 'ProfessionalService',
 	name: SITE.name,
 	description: SITE.description,
-	url: site.href,
+	url: new URL(url('/'), site).href,
 	email: SITE.email,
 	image: ogImage,
-	logo: new URL('/favicon.svg', site).href,
+	logo: new URL(url('/favicon.svg'), site).href,
 	address: {
 		'@type': 'PostalAddress',
 		addressLocality: SITE.city,
@@ -45,9 +45,9 @@ const business = {
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
 		<meta name="theme-color" content="#03060b" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" sizes="32x32" />
-		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+		<link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
+		<link rel="sitemap" href={url('/sitemap-index.xml')} />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="es_ES" />

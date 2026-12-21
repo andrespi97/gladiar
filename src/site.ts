@@ -19,6 +19,11 @@ export const SITE = {
 	},
 };
 
+// Rutas internas con el prefijo `base` de astro.config (en GitHub Pages la web vive en /gladiar/).
+// Úsalo para todo enlace o recurso que empiece por «/».
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const url = (path: string) => `${BASE}${path}`;
+
 // Access key de Web3Forms (https://web3forms.com): gratis, se obtiene con el email de destino.
 // Ponla en .env como PUBLIC_WEB3FORMS_KEY=... (es pública por diseño: solo permite enviar a ese email).
 export const WEB3FORMS_KEY: string = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';

@@ -1,4 +1,5 @@
 ---
+import { url } from '../site';
 // Barra fija que aparece al salir del hero (el hero ya tiene su propia cabecera).
 // Marca con aria-current el enlace de la sección que se está viendo.
 const links = [
@@ -12,7 +13,7 @@ const links = [
 <nav class="nav is-hidden" aria-label="Principal" inert>
 	<div class="bar">
 		<a class="brand" href="#inicio" aria-label="Gladiar, ir al inicio">
-			<img src="/gladiar-blanco.svg" alt="" width="33" height="28" />
+			<img src={url('/gladiar-blanco.svg')} alt="" width="33" height="28" />
 			<span>GLADIAR</span>
 		</a>
 		<span class="ind" aria-hidden="true"></span>

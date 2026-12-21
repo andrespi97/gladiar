@@ -4,11 +4,14 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 // TODO: confirmar el dominio definitivo (sale del email hola@gladiar.com del borrador).
-const SITE_URL = 'https://gladiar.com';
+// En GitHub Pages el workflow sobrescribe SITE_URL y BASE_PATH (andrespi97.github.io/gladiar/).
+const SITE_URL = process.env.SITE_URL ?? 'https://gladiar.com';
+const BASE_PATH = process.env.BASE_PATH ?? '/';
 
 // https://astro.build/config
 export default defineConfig({
 	site: SITE_URL,
+	base: BASE_PATH,
 	integrations: [react(), sitemap()],
 	// Fuentes autoalojadas: se descargan en el build y se sirven desde el propio dominio (sin llamadas a Google).
 	fonts: [

@@ -1,5 +1,6 @@
 ---
 import GradientASCII from './GradientASCII.astro';
+import { url } from '../site';
 const tabs = [
 	{ label: 'SOFTWARE A MEDIDA', text: 'Deja de perder horas en tareas manuales y haz crecer tu negocio sin que tus herramientas te frenen.' },
 	{ label: 'AUTOMATIZACIÓN', text: 'Conectamos tus herramientas y eliminamos tareas repetitivas: tú y tu equipo producís más sin contratar a nadie.' },
@@ -12,7 +13,7 @@ const tabs = [
 
 	<header class="hero-top">
 		<a class="brand" href="#inicio" aria-label="Gladiar">
-			<img src="/gladiar-blanco.svg" alt="" width="61" height="52" />
+			<img src={url('/gladiar-blanco.svg')} alt="" width="61" height="52" />
 			<span data-enter style="--ed: 260ms">GLADIAR<sup>®</sup></span>
 		</a>
 
@@ -25,7 +26,7 @@ const tabs = [
 					<path class="muted" d="M15.5 9.5l5 5M20.5 9.5l-5 5" />
 				</svg>
 			</button>
-			<audio id="ambient" src="/ambient.m4a" loop preload="none"></audio>
+			<audio id="ambient" src={url('/ambient.m4a')} loop preload="none"></audio>
 		</div>
 	</header>
 

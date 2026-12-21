@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../site';
+import { SITE, url } from '../site';
 
 interface Props {
 	/** En las páginas legales los enlaces a secciones apuntan a la home. */
@@ -15,9 +15,9 @@ const explore = [
 	{ href: `${home}#g-faq`, label: 'Preguntas' },
 ];
 const legal = [
-	{ href: '/aviso-legal', label: 'Aviso legal' },
-	{ href: '/privacidad', label: 'Privacidad' },
-	{ href: '/cookies', label: 'Cookies' },
+	{ href: url('/aviso-legal'), label: 'Aviso legal' },
+	{ href: url('/privacidad'), label: 'Privacidad' },
+	{ href: url('/cookies'), label: 'Cookies' },
 ];
 ---
 
@@ -26,7 +26,7 @@ const legal = [
 		<div class="top">
 			<div class="brand-col">
 				<a class="brand" href={home || '#inicio'}>
-					<img src="/gladiar-blanco.svg" alt="" width="47" height="40" />
+					<img src={url('/gladiar-blanco.svg')} alt="" width="47" height="40" />
 					<span>GLADIAR<sup>®</sup></span>
 				</a>
 				<p>Software a medida que entrega resultados. Para autónomos y PYMES que quieren dejar de perder horas.</p>

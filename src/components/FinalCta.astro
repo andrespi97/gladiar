@@ -1,5 +1,5 @@
 ---
-import { SITE, WEB3FORMS_KEY, PLANS } from '../site';
+import { SITE, WEB3FORMS_KEY, PLANS, url } from '../site';
 const plans = PLANS.map((p) => p.name);
 ---
 
@@ -50,7 +50,7 @@ const plans = PLANS.map((p) => p.name);
 				</div>
 				<label class="check">
 					<input type="checkbox" name="privacy" value="Aceptada" required />
-					<span>He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
+					<span>He leído y acepto la <a href={url('/privacidad')} target="_blank" rel="noopener">política de privacidad</a>.</span>
 				</label>
 
 				<button class="cta submit" type="submit">

@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro';
 import Footer from '../components/Footer.astro';
+import { url } from '../site';
 
 interface Props {
 	title: string;
@@ -12,11 +13,11 @@ const { title, description, updated } = Astro.props;
 
 <Layout title={`${title} — Gladiar`} description={description}>
 	<header class="legal-top">
-		<a class="brand" href="/">
-			<img src="/gladiar-blanco.svg" alt="" width="40" height="34" />
+		<a class="brand" href={url('/')}>
+			<img src={url('/gladiar-blanco.svg')} alt="" width="40" height="34" />
 			<span>GLADIAR</span>
 		</a>
-		<a class="back" href="/">← Volver a la web</a>
+		<a class="back" href={url('/')}>← Volver a la web</a>
 	</header>
 	<main id="main" class="legal" tabindex="-1">
 		<p class="kicker">INFORMACIÓN LEGAL</p>
@@ -24,7 +25,7 @@ const { title, description, updated } = Astro.props;
 		<p class="updated">Última actualización: {updated}</p>
 		<div class="prose"><slot /></div>
 	</main>
-	<Footer home="/" />
+	<Footer home={url('/')} />
 </Layout>
 
 <style>
