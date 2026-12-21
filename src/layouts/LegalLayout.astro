@@ -20,7 +20,6 @@ const { title, description, updated } = Astro.props;
 		<a class="back" href={url('/')}>← Volver a la web</a>
 	</header>
 	<main id="main" class="legal" tabindex="-1">
-		<p class="kicker">INFORMACIÓN LEGAL</p>
 		<h1>{title}</h1>
 		<p class="updated">Última actualización: {updated}</p>
 		<div class="prose"><slot /></div>
