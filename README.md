@@ -10,7 +10,7 @@ La landing está en [`recursos/landing-kimi.html`](recursos/landing-kimi.html). 
 
 Título de la página: «Gladiar — Software que entrega resultados».
 
-Recorre, en este orden: el problema, qué obtienes, el proceso, resultados, una calculadora de horas perdidas, precios, garantía y preguntas frecuentes.
+Recorre, en este orden: el problema, qué obtienes, el proceso, resultados, una calculadora de horas perdidas, garantía y preguntas frecuentes.
 
 ## Referencias de la landing
 

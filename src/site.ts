@@ -28,38 +28,6 @@ export const url = (path: string) => `${BASE}${path}`;
 // Ponla en .env como PUBLIC_WEB3FORMS_KEY=... (es pública por diseño: solo permite enviar a ese email).
 export const WEB3FORMS_KEY: string = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 
-// Planes: los usa Pricing.astro y la pregunta de precio de la FAQ (también va al JSON-LD).
-// TODO: confirmar precios antes de publicar.
-export const PLANS = [
-	{
-		name: 'Esencial',
-		price: '1.900 €',
-		unit: ' / proyecto',
-		desc: 'Para validar tu primera idea sin arriesgar el presupuesto.',
-		items: ['Prototipo funcional en 2 semanas', 'Diseño listo para mostrar a clientes o inversores', '1 ronda de cambios incluida', 'Código 100 % tuyo'],
-		cta: 'Empezar con Esencial',
-		hot: false,
-	},
-	{
-		name: 'Pro',
-		price: '4.900 €',
-		unit: ' / proyecto',
-		desc: 'Para negocios que quieren un producto real, en producción, vendiendo.',
-		items: ['Todo lo del plan Esencial', 'Producto completo lanzado en 4–8 semanas', 'Automatizaciones y panel de control', 'Formación de tu equipo incluida', '30 días de soporte prioritario'],
-		cta: 'Quiero el plan Pro',
-		hot: true,
-	},
-	{
-		name: 'A medida',
-		price: 'Hablemos',
-		unit: '',
-		desc: 'Para productos serios: SaaS, plataformas con usuarios, integraciones complejas.',
-		items: ['Equipo dedicado a tu producto', 'Roadmap y evolución continua', 'SLA de soporte con tiempos garantizados', 'Escala ilimitada, sin sorpresas'],
-		cta: 'Contarnos tu proyecto',
-		hot: false,
-	},
-];
-
 export const FAQ = [
 	{
 		q: '¿Cuánto tarda el desarrollo?',
@@ -67,7 +35,7 @@ export const FAQ = [
 	},
 	{
 		q: '¿Cuánto cuesta?',
-		a: `Un prototipo funcional (plan ${PLANS[0].name}) cuesta ${PLANS[0].price} y un producto completo en producción (plan ${PLANS[1].name}), ${PLANS[1].price}. Precio cerrado por proyecto: sabes lo que pagas antes de empezar, sin cuotas ni permanencias.`,
+		a: 'Depende del alcance, así que te lo concretamos en tu hoja de ruta gratuita. Siempre con precio cerrado por proyecto: sabes lo que pagas antes de empezar, sin cuotas ni permanencias.',
 	},
 	{
 		q: '¿Y si el resultado no me convence?',
@@ -83,6 +51,6 @@ export const FAQ = [
 	},
 	{
 		q: '¿Puedo empezar pequeño y escalar después?',
-		a: 'Es la forma habitual de trabajar con nosotros. Empiezas con el plan Esencial para validar, pasas a Pro cuando ves que funciona y escalas a A medida cuando el crecimiento lo pide.',
+		a: 'Es la forma habitual de trabajar con nosotros. Empezamos por un prototipo para validar la idea, lo ampliamos cuando ves que funciona y seguimos evolucionándolo a medida que tu negocio crece.',
 	},
 ];
