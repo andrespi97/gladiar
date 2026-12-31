@@ -1,20 +1,17 @@
 ---
-// Texto del proceso tomado del borrador (recursos/landing-kimi.html), ajustado a los plazos del resto de la web.
+// Texto del proceso tomado del borrador (recursos/landing-kimi.html) y sin plazos: cada proyecto es distinto.
 const steps = [
 	{
 		t: 'Cuéntanos el problema',
 		d: 'Una llamada sin tecnicismos. Entendemos qué te frena y te llevas tu hoja de ruta gratis, decidas lo que decidas.',
-		w: 'Día 1',
 	},
 	{
 		t: 'Construimos rápido',
-		d: 'Prototipo funcional en 2 semanas y producto completo en 4–8. Ves avances reales cada semana, no una gran revelación al final.',
-		w: 'Semanas 1–8',
+		d: 'Empezamos por un prototipo que puedes probar y lo convertimos en el producto completo. Ves avances reales por el camino, no una gran revelación al final.',
 	},
 	{
 		t: 'Lanzas y escalas',
 		d: 'Ponemos el software en marcha, formamos a tu equipo, medimos y mejoramos. Tu software empieza a pagarse solo.',
-		w: 'Desde el lanzamiento',
 	},
 ];
 ---
@@ -27,7 +24,6 @@ const steps = [
 			{steps.map((s, i) => (
 				<li class="step">
 					<span class="dot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-					<span class="when">{s.w}</span>
 					<h3>{s.t}</h3>
 					<p>{s.d}</p>
 				</li>
@@ -76,8 +72,7 @@ const steps = [
 		font-size: 13px;
 		color: var(--accent);
 	}
-	.when { display: block; padding-top: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(10 15 20 / 0.62); }
-	h3 { margin: 10px 0 0; font-size: clamp(20px, 2vw, 24px); font-weight: 500; letter-spacing: -0.01em; }
+	h3 { margin: 9px 0 0; font-size: clamp(20px, 2vw, 24px); font-weight: 500; letter-spacing: -0.01em; }
 	.step p { margin: 10px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.6; color: rgb(10 15 20 / 0.72); text-wrap: pretty; }
 
 	@media (min-width: 860px) {
@@ -93,7 +88,7 @@ const steps = [
 			transform-origin: left;
 		}
 		.step { padding-left: 0; padding-top: 76px; }
-		.when { padding-top: 0; }
+		h3 { margin-top: 0; }
 	}
 
 	:global(.reveal-ready) .steps::before { scale: 1 0; }

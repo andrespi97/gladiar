@@ -5,7 +5,7 @@ export const SITE = {
 	name: 'Gladiar',
 	title: 'Gladiar — Software que entrega resultados',
 	description:
-		'Webs que venden y software a medida para autónomos y PYMES. Del boceto al primer prototipo en 2 semanas, código 100 % tuyo y 30 días de garantía. Desde Redondela (Galicia).',
+		'Webs que venden y software a medida para autónomos y PYMES. Precio cerrado, código 100 % tuyo y 30 días de garantía. Desde Redondela (Galicia).',
 	// TODO: confirmar el email de contacto (sale del borrador de la landing).
 	email: 'hola@gladiar.com',
 	city: 'Redondela',
@@ -32,7 +32,7 @@ export const WEB3FORMS_KEY: string = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 export const FAQ = [
 	{
 		q: '¿Cuánto tarda el desarrollo?',
-		a: 'El prototipo lo tienes en 2 semanas. Un producto completo, listo para producción, tarda entre 4 y 8 semanas según el alcance. Verás avances cada semana, no una gran revelación al final.',
+		a: 'Depende de lo que necesites. Te damos una fecha concreta en tu hoja de ruta gratuita, antes de empezar. Y verás avances reales por el camino, no una gran revelación al final.',
 	},
 	{
 		q: '¿Cuánto cuesta?',
