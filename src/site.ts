@@ -6,8 +6,7 @@ export const SITE = {
 	title: 'Gladiar — Software que entrega resultados',
 	description:
 		'Webs que venden y software a medida para autónomos y PYMES. Precio cerrado, código 100 % tuyo y 30 días de garantía. Desde Redondela (Galicia).',
-	// TODO: confirmar el email de contacto (sale del borrador de la landing).
-	email: 'hola@gladiar.com',
+	email: 'andreslage97@gmail.com',
 	city: 'Redondela',
 	region: 'Pontevedra',
 	country: 'ES',
@@ -16,7 +15,6 @@ export const SITE = {
 		owner: 'Andrés Piñeiro Lage',
 		taxId: '77015556X',
 		address: '36800 Redondela (Pontevedra)', // TODO: falta la calle y el número
-		email: 'andreslage97@gmail.com',
 	},
 };
 

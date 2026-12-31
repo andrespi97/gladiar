@@ -3,7 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
-// TODO: confirmar el dominio definitivo (sale del email hola@gladiar.com del borrador).
+// TODO: confirmar el dominio definitivo.
 // En GitHub Pages el workflow sobrescribe SITE_URL y BASE_PATH (andrespi97.github.io/gladiar/).
 const SITE_URL = process.env.SITE_URL ?? 'https://gladiar.com';
 const BASE_PATH = process.env.BASE_PATH ?? '/';
