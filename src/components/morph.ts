@@ -45,6 +45,10 @@ function reveal(el: Element) {
 	for (const x of [el.closest(sel), ...(el.matches(sel) ? [el] : []), ...el.querySelectorAll(sel)]) x?.classList.add('is-in');
 }
 
+let active: ViewTransition | null = null;
+/** Termina de golpe la transformación en marcha: la página ya está en la sección de llegada. */
+export const skipMorph = () => active?.skipTransition();
+
 /** ¿Hay transformación entre estas dos secciones (en cualquier sentido)? Si no, la página solo se desliza. */
 export const hasMorph = (a: string, b: string) =>
 	'startViewTransition' in document && (`${a}>${b}` in PAIRS || `${b}>${a}` in PAIRS);
@@ -80,7 +84,7 @@ export async function morph(A: HTMLElement, B: HTMLElement, swap: () => void) {
 	let iris = irisSel && !back ? centre(lastVisible(A, irisSel)) : null;
 
 	html.classList.add('is-morph');
-	const vt = document.startViewTransition(() => {
+	const vt = active = document.startViewTransition(() => {
 		unname();
 		swap();
 		groups.forEach((g, gi) => {
@@ -105,6 +109,7 @@ export async function morph(A: HTMLElement, B: HTMLElement, swap: () => void) {
 	} catch { /* el navegador ha descartado la animación (p. ej. pestaña oculta): la página ya está en su sitio */ }
 	try { await vt.finished; } catch { /* igual */ }
 	// sin cancelarlas, el estado final de cada pieza se aplicaría a la que lleve su nombre en la transición siguiente
+	active = null;
 	running.forEach((x) => x.cancel());
 	unname();
 	html.classList.remove('is-morph');

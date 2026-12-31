@@ -26,11 +26,12 @@
 </style>
 
 <script>
-	import { morph, hasMorph } from './morph';
+	import { morph, hasMorph, skipMorph } from './morph';
 
 	const SNAP_DELAY = 1200; // ms quieto entre dos secciones antes de encajar
 	const SLIDE = 700; // ms de los deslizamientos dentro de la página
 	const GAP = 140; // ms sin eventos de rueda para considerar que empieza un gesto nuevo
+	const UNLOCK = 450; // ms de un cambio de sección a partir de los que un gesto nuevo lo interrumpe
 	const SLACK = 60; // px que puede sobresalir una sección sin que haya que recorrerla
 
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,17 +68,51 @@
 	}
 
 	// --- Transición -------------------------------------------------------------
-	async function travel(to: number, land: 'top' | 'end') {
-		const from = current();
+	// Adónde va el cambio en marcha y cuándo empezó: un gesto nuevo sigue desde ahí sin esperar a que acabe.
+	let goal: { i: number; y: number } | null = null;
+	let goalAt = 0, morphing: Promise<void> | null = null, pendingDone: (() => void) | undefined;
+
+	async function travel(to: number, land: 'top' | 'end', from = current()) {
 		if (to === from || !sections[to]) return;
 		const place = () => { const r = range(to); return land === 'end' ? r.end : r.top; };
 		const done = () => { mode = 'idle'; settledAt = performance.now(); };
-		if (!hasMorph(sections[from].id, sections[to].id)) return slide(place(), 1000, done, true);
+		goal = { i: to, y: place() };
+		goalAt = performance.now();
+		again = false;
+		steady = heading = 0;
+		low = Infinity;
+		if (!hasMorph(sections[from].id, sections[to].id)) return slide(goal.y, 1000, done, true);
 		cancelAnimationFrame(raf);
 		following = false;
 		mode = 'travel';
-		await morph(sections[from], sections[to], () => jump(place()));
+		morphing = morph(sections[from], sections[to], () => jump(place()));
+		await morphing;
+		morphing = null;
 		done();
+	}
+
+	const canInterrupt = () => mode === 'travel' && !!goal && !blocked() && performance.now() - goalAt > UNLOCK;
+
+	/** Un gesto nuevo corta el cambio en marcha: pasa a la sección siguiente (o vuelve) o recorre la de llegada. */
+	async function takeOver(dy: number) {
+		const g = goal;
+		if (!g) return;
+		const dir = dy > 0 ? 1 : -1, r = range(g.i);
+		const edge = dir > 0 ? g.y >= r.end - 2 : g.y <= r.top + 2;
+		if (edge && !sections[g.i + dir]) return; // no hay más: que termine
+		goal = null; // un solo relevo por cambio
+		if (morphing) {
+			skipMorph();
+			await morphing;
+		} else {
+			cancelAnimationFrame(raf);
+			pendingDone?.();
+		}
+		if (edge) return travel(g.i + dir, dir > 0 ? 'top' : 'end', g.i);
+		mode = 'idle';
+		fresh = tail = false;
+		wheelTo = Math.min(r.end, Math.max(r.top, g.y + dy));
+		follow();
 	}
 
 	/** Avanza o retrocede una sección si la página está en el borde de la actual. */
@@ -95,7 +130,8 @@
 		cancelAnimationFrame(raf);
 		following = false;
 		const from = scrollY, dist = Math.min(maxScroll(), Math.max(0, to)) - from, t0 = performance.now();
-		mode = lock ? 'travel' : 'slide'; // lock: paso de sección, no se interrumpe
+		mode = lock ? 'travel' : 'slide'; // lock: paso de sección, solo lo corta un gesto nuevo (takeOver)
+		pendingDone = onDone;
 		const f = (now: number) => {
 			const p = clamp01((now - t0) / ms);
 			jump(from + dist * (1 - Math.pow(1 - p, 4)));
@@ -111,6 +147,8 @@
 	let settledAt = 0, lastWheel = 0, lastDelta = 0, runStart = 0, fresh = false, push = 0;
 	let tail = false; // inercia que queda del gesto que ha cambiado de sección: no debe mover la nueva
 	let wheelTo = 0, following = false;
+	// Durante un cambio de sección: ¿ha empezado otro gesto?, pasos seguidos sin perder fuerza, mínimo de la inercia y sentido.
+	let again = false, steady = 0, low = Infinity, heading = 0;
 
 	/** Lleva la página hacia wheelTo repartiendo cada paso de rueda en unos pocos fotogramas. */
 	function follow() {
@@ -142,11 +180,19 @@
 	addEventListener('wheel', (e) => {
 		if (blocked() || mode === 'travel') {
 			if (!e.ctrlKey) e.preventDefault();
-			lastWheel = performance.now();
-			lastDelta = Math.abs(e.deltaY);
+			const t = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1), a = Math.abs(d);
+			// la inercia siempre pierde fuerza: una pausa, un acelerón o una rueda constante son de la persona
+			steady = a >= 40 && a >= lastDelta ? steady + 1 : 0;
+			const age = t - goalAt; // los primeros 250 ms son todavía el arranque del gesto anterior
+			if (t - lastWheel > GAP || (age > 250 && a > low * 2 + 10) || (steady >= 3 && age > UNLOCK) || (a > 3 && d * heading < 0)) again = true;
+			if (age > 250) low = Math.min(low, a);
+			if (a > 3) heading = Math.sign(d);
+			lastWheel = t;
+			lastDelta = a;
 			fresh = false;
 			tail = true;
 			runStart = lastWheel;
+			if (again && a > 3 && !e.ctrlKey && canInterrupt()) takeOver(d);
 			return;
 		}
 		if (reduce.matches || e.ctrlKey || e.defaultPrevented) return; // ctrl = zoom con pellizco
@@ -183,17 +229,24 @@
 
 	// --- Táctil ------------------------------------------------------------------------
 	let tx = 0, ty = 0, gesture: 'none' | 'native' | 'page' = 'none', touching = false, touchedAt = -Infinity;
-	let touchRange = { top: 0, end: 0 };
+	let touchRange = { top: 0, end: 0 }, cuts = false;
 	addEventListener('touchstart', (e) => {
 		touching = true;
 		if (mode === 'slide') { cancelAnimationFrame(raf); following = false; mode = 'idle'; }
+		cuts = mode === 'travel' && e.touches.length === 1; // dedo nuevo con un cambio en marcha
 		tx = e.touches[0].clientX;
 		ty = e.touches[0].clientY;
 		gesture = e.touches.length > 1 || reduce.matches || (visualViewport?.scale ?? 1) > 1.01 ? 'native' : 'none';
 		if (gesture === 'none') touchRange = range(current());
 	}, { passive: true });
 	addEventListener('touchmove', (e) => {
-		if (mode === 'travel' || blocked()) { if (e.cancelable) e.preventDefault(); gesture = 'native'; return; }
+		if (mode === 'travel' || blocked()) {
+			if (e.cancelable) e.preventDefault();
+			const dy = ty - e.touches[0].clientY;
+			if (cuts && Math.abs(dy) > 36 && canInterrupt()) { cuts = false; takeOver(Math.sign(dy) * innerHeight * 0.6); }
+			gesture = 'native';
+			return;
+		}
 		if (gesture === 'native' || e.touches.length > 1) return;
 		const dx = tx - e.touches[0].clientX, dy = ty - e.touches[0].clientY;
 		if (gesture === 'none') {
@@ -224,8 +277,9 @@
 		const el = e.target as HTMLElement;
 		if (el.closest('input, textarea, select, [contenteditable]') || (k === ' ' && el.closest('button, a, summary'))) return;
 		e.preventDefault();
-		if (mode === 'travel' || blocked()) return;
+		if (blocked()) return;
 		const dir = k === 'PageUp' || k === 'ArrowUp' || (k === ' ' && e.shiftKey) ? -1 : 1;
+		if (mode === 'travel') { if (!e.repeat && canInterrupt()) takeOver(dir * (page ? innerHeight * 0.85 : 120)); return; }
 		if (atEdge(dir)) { if (!e.repeat) step(dir); return; }
 		const r = range(current());
 		slide(Math.min(r.end, Math.max(r.top, scrollY + dir * (page ? innerHeight * 0.85 : 120))), 420);
@@ -241,6 +295,12 @@
 		if (mode === 'travel') return;
 		history.pushState(null, '', a.hash);
 		const focus = () => el.focus({ preventScroll: true });
+		const i = sections.indexOf(el);
+		goal = i < 0 ? null : { i, y: range(i).top };
+		goalAt = performance.now();
+		again = false;
+		steady = heading = 0;
+		low = Infinity;
 		slide(el.getBoundingClientRect().top + scrollY, 1000, focus, true);
 	});
 
