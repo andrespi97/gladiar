@@ -415,16 +415,16 @@
     </svg>`;
 
     // ---------- Datos de ejemplo (todo inventado) ----------
-    const BUYER = { name: 'Alborada Servicios Integrales S.L.', cif: 'B-36912874', addr: 'Rúa do Progreso 41, 36202 Vigo' };
+    const BUYER = { name: 'Tu empresa', cif: 'B-00000001', addr: 'Calle de tu empresa, 1' };
     const SAMPLES = () => [
       {
         file: 'FAC-2026-0418.pdf', kind: 'factura', color: '#0F766E', outcomes: ['ok'],
         data: {
           number: 'FAC-2026-0418', date: '2026-10-14', due: '2026-11-13', pay: 'transferencia',
-          supplier: 'Papelería Ribera S.L.', cif: 'B-27493816', addr: 'Av. de Castelao 12, 27001 Lugo', detected: true,
+          supplier: 'Papelería', cif: 'B-00000002', addr: 'Calle Mayor, 12', detected: true,
           lines: [
             { c: 'Papel A4 80 g (caja 5 paquetes)', q: 4, p: 18.5, v: 21 },
-            { c: 'Tóner láser negro TN-2420', q: 2, p: 42.9, v: 21 },
+            { c: 'Tóner láser negro', q: 2, p: 42.9, v: 21 },
             { c: 'Archivador de palanca lomo ancho', q: 12, p: 2.4167, v: 21, pp: 2.42, lt: 29.0 },
           ],
           avisos: ['Línea 3: precio unitario ajustado de €2,42 a €2,4167 para cuadrar con el importe de línea (€29,00). El documento muestra menos decimales.'],
@@ -434,18 +434,18 @@
         file: 'ticket_gasolinera.jpg', kind: 'ticket', outcomes: ['ok'],
         data: {
           concept: 'Gasóleo A (38,42 L)', number: 'T-0091-552817', date: '2026-10-16', time: '08:47', pay: 'tarjeta',
-          supplier: 'Estación de Servicio Monteluz', cif: 'B-15820463', addr: 'N-550 km 62, 15890 Santiago', detected: true,
+          supplier: 'Estación de servicio', cif: 'B-00000003', addr: 'Carretera nacional, km 62', detected: true,
           lines: [{ c: 'Gasóleo A 38,42 L × 1,314 €/L', q: 1, p: 50.48, v: 21 }],
         },
       },
       {
         file: 'factura_hosting_oct.pdf', kind: 'factura', color: '#6D28D9', outcomes: ['ok'],
         data: {
-          number: 'NB-26-10087', date: '2026-10-01', due: '2026-10-31', pay: 'domiciliacion',
-          supplier: 'Nubaria Cloud S.L.', cif: '', paperCif: 'B-70214583', addr: 'C/ Velázquez 88, 28006 Madrid', detected: false, stamp: true,
+          number: 'F-26-10087', date: '2026-10-01', due: '2026-10-31', pay: 'domiciliacion',
+          supplier: 'Empresa de hosting', cif: '', paperCif: 'B-00000004', addr: 'Calle Nueva, 88', detected: false, stamp: true,
           headerTotal: 1542.0,
           lines: [
-            { c: 'Servidor dedicado NB-X4 (octubre)', q: 1, p: 890, v: 21 },
+            { c: 'Servidor dedicado (octubre)', q: 1, p: 890, v: 21 },
             { c: 'Copias de seguridad 500 GB', q: 1, p: 110, v: 21 },
             { c: 'Soporte técnico 24/7', q: 1, p: 200, v: 21 },
           ],
@@ -455,7 +455,7 @@
         file: 'escaneo_movil_003.png', kind: 'ticket', outcomes: ['noData', 'ok'],
         data: {
           concept: 'Cambio de aceite y filtro', number: 'TK-4471', date: '2026-10-09', time: '17:20', pay: 'tarjeta',
-          supplier: 'Talleres Fonteboa', cif: 'B-32605179', addr: 'Estrada de Ourense 3, 32900 Barbadás', detected: true,
+          supplier: 'Taller mecánico', cif: 'B-00000005', addr: 'Avenida del Puerto, 3', detected: true,
           lines: [{ c: 'Cambio de aceite 5W30 + filtro', q: 1, p: 74, v: 21 }],
         },
       },
@@ -596,7 +596,7 @@
         objectUrl: okType ? URL.createObjectURL(file) : null, errorKind: okType ? null : 'upload',
         data: {
           number: `DEMO-${String(100 + userDocN).padStart(4, '0')}`, concept: 'Compra de material', date: '2026-10-20', due: '2026-11-19', pay: 'transferencia',
-          supplier: 'Proveedor simulado S.L.', cif: 'B-00000000', addr: '—', detected: true,
+          supplier: 'Proveedor de ejemplo', cif: 'B-00000000', addr: '—', detected: true,
           lines: [{ c: 'Concepto simulado (la demo no lee tu archivo)', q: 1, p: 100, v: 21 }],
         },
       };

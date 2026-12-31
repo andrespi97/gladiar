@@ -1,5 +1,5 @@
 ---
-// PLANTILLA: revisar con un profesional antes de publicar. Los datos marcados en amarillo están pendientes (src/site.ts).
+// PLANTILLA: revisar con un profesional antes de publicar. Los datos del titular están en src/site.ts.
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { SITE } from '../site';
 const L = SITE.legal;
@@ -8,10 +8,10 @@ const L = SITE.legal;
 <LegalLayout title="Política de privacidad" description="Cómo trata Gladiar los datos personales que recibe a través de su web." updated="diciembre de 2026">
 	<h2>1. Responsable del tratamiento</h2>
 	<ul>
-		<li>Responsable: <span class="todo">{L.owner}</span> (Gladiar)</li>
-		<li>NIF: <span class="todo">{L.taxId}</span></li>
-		<li>Domicilio: <span class="todo">{L.address}</span></li>
-		<li>Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+		<li>Responsable: {L.owner} (Gladiar)</li>
+		<li>NIF: {L.taxId}</li>
+		<li>Domicilio: {L.address}</li>
+		<li>Contacto: <a href={`mailto:${SITE.legal.email}`}>{SITE.legal.email}</a></li>
 	</ul>
 
 	<h2>2. Qué datos tratamos</h2>
@@ -30,5 +30,5 @@ const L = SITE.legal;
 	<p>No cedemos tus datos a terceros salvo obligación legal. Para recibir los mensajes del formulario usamos Web3Forms, que actúa como encargado del tratamiento y solo reenvía el mensaje a nuestro email.</p>
 
 	<h2>7. Tus derechos</h2>
-	<p>Puedes acceder, rectificar, suprimir, oponerte, limitar el tratamiento o pedir la portabilidad de tus datos escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. También puedes retirar tu consentimiento en cualquier momento y presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+	<p>Puedes acceder, rectificar, suprimir, oponerte, limitar el tratamiento o pedir la portabilidad de tus datos escribiendo a <a href={`mailto:${SITE.legal.email}`}>{SITE.legal.email}</a>. También puedes retirar tu consentimiento en cualquier momento y presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
 </LegalLayout>

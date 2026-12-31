@@ -11,11 +11,12 @@ export const SITE = {
 	city: 'Redondela',
 	region: 'Pontevedra',
 	country: 'ES',
-	// TODO: datos legales para aviso legal y privacidad.
+	// Datos del titular para aviso legal, privacidad y cookies.
 	legal: {
-		owner: 'Andrés Piñeiro', // TODO: razón social o nombre completo del titular
-		taxId: '[NIF pendiente]', // TODO
-		address: '[Dirección pendiente], 36800 Redondela (Pontevedra)', // TODO
+		owner: 'Andrés Piñeiro Lage',
+		taxId: '77015556X',
+		address: '36800 Redondela (Pontevedra)', // TODO: falta la calle y el número
+		email: 'andreslage97@gmail.com',
 	},
 };
 

@@ -1,5 +1,5 @@
 ---
-// PLANTILLA: revisar con un profesional antes de publicar. Los datos marcados en amarillo están pendientes (src/site.ts).
+// PLANTILLA: revisar con un profesional antes de publicar. Los datos del titular están en src/site.ts.
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { SITE } from '../site';
 const L = SITE.legal;
@@ -10,10 +10,10 @@ const domain = Astro.site?.host ?? 'este sitio web';
 	<h2>1. Datos del titular</h2>
 	<p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos del titular de {domain}:</p>
 	<ul>
-		<li>Titular: <span class="todo">{L.owner}</span>, que opera con el nombre comercial Gladiar.</li>
-		<li>NIF: <span class="todo">{L.taxId}</span></li>
-		<li>Domicilio: <span class="todo">{L.address}</span></li>
-		<li>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+		<li>Titular: {L.owner}, que opera con el nombre comercial Gladiar.</li>
+		<li>NIF: {L.taxId}</li>
+		<li>Domicilio: {L.address}</li>
+		<li>Email: <a href={`mailto:${SITE.legal.email}`}>{SITE.legal.email}</a></li>
 	</ul>
 
 	<h2>2. Objeto</h2>

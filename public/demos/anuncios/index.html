@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../shared/fonts.css">
   <link rel="stylesheet" href="../shared/frame.css">
   <style>
-    /* ───────── Anuncios · "The Daylight Blueprint" (tokens de DESIGN.md) ───────── */
+    /* ───────── Anuncios ───────── */
     #stage {
       --iris: #3161df; --cobalt: #3e79ea; --midnight: #2c65d3;
       --h-from: #5897f7; --h-to: #3872e6; --aurora: #0059ff; --aurora-v: #8176ff;
@@ -105,6 +105,7 @@
     #stage .pill-blue { background: var(--lav); color: var(--iris); }
     #stage .plat { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--iron); font-weight: 500; white-space: nowrap; }
     #stage .plat i { width: 14px; height: 14px; border-radius: 4px; display: inline-grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 700; color: #fff; }
+    #stage .plat i { flex: none; }
     #stage .plat-g i { background: var(--iris); }
     #stage .plat-m i { background: var(--ink); }
     #stage .num { font-variant-numeric: tabular-nums; }
@@ -126,7 +127,7 @@
     #stage .spend { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
     #stage .spark { width: 56px; height: 24px; }
     #stage .plat-mini { display: flex; flex-direction: column; gap: 4px; }
-    #stage .plat-mini > div { display: grid; grid-template-columns: 62px repeat(3, minmax(52px, auto)); align-items: center; gap: 10px; font-size: 11px; color: var(--graphite); }
+    #stage .plat-mini > div { display: grid; grid-template-columns: 80px repeat(3, minmax(52px, auto)); align-items: center; gap: 10px; font-size: 11px; color: var(--graphite); }
     #stage .plat-mini span.m { display: flex; flex-direction: column; line-height: 1.3; white-space: nowrap; }
     #stage .plat-mini b { font-weight: 500; color: var(--ink); font-size: 12px; }
     #stage .pend-chip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--lav); color: var(--iris); font-size: 12px; font-weight: 500; white-space: nowrap; }
@@ -364,7 +365,7 @@
       #stage .tbl-panel tr:last-child { border-bottom: 0; }
       #stage .tbl-panel td { padding: 0; border: 0; }
       #stage .tbl-panel td.c-plat, #stage .tbl-panel td.c-pend { grid-column: 1 / -1; }
-      #stage .plat-mini > div { grid-template-columns: 62px repeat(3, minmax(0, 1fr)); }
+      #stage .plat-mini > div { grid-template-columns: 80px repeat(3, minmax(0, 1fr)); }
     }
     @container view (max-width: 520px) {
       #stage .tool-h .st { margin-left: 20px; flex-basis: 100%; }
@@ -408,15 +409,15 @@
       <div class="pf-stage" id="stage">
         <div class="aa" id="aa">
           <aside class="aa-side" id="aa-side" aria-label="Navegación">
-            <div class="aa-lockup"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="aa-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5897f7"/><stop offset="1" stop-color="#3161df"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="url(#aa-g)"/><path d="M9 22.5 15 9.5h2l6 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.5" r="2" fill="#89ecb0"/></svg>Anuncios</div>
+            <div class="aa-lockup"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="aa-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5897f7"/><stop offset="1" stop-color="#3161df"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="url(#aa-g)"/><path d="M8 13.5v5h3.5l8.5 4.5V9l-8.5 4.500zM12 18.500l1.500 5M23.500 13.500v5" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Anuncios</div>
             <nav class="aa-nav" id="aa-nav"></nav>
-            <div class="aa-user"><span class="aa-avatar">LF</span><div><strong>lucia.ferro@estudio-demo.es</strong><span>Especialista paid</span></div></div>
+            <div class="aa-user"><span class="aa-avatar">LF</span><div><strong>Lucía F.</strong><span>Especialista paid</span></div></div>
           </aside>
           <div class="aa-scrim" id="aa-scrim"></div>
           <div class="aa-main">
             <div class="aa-mtop">
               <button class="aa-icon-btn" id="aa-burger" aria-label="Abrir menú"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-              <div class="aa-lockup"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="url(#aa-g)"/><path d="M9 22.5 15 9.5h2l6 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.5" r="2" fill="#89ecb0"/></svg>Anuncios</div>
+              <div class="aa-lockup"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="url(#aa-g)"/><path d="M8 13.5v5h3.5l8.5 4.5V9l-8.5 4.500zM12 18.500l1.500 5M23.500 13.500v5" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Anuncios</div>
             </div>
             <section class="aa-view" data-view="chat" hidden></section>
             <section class="aa-view" data-view="panel" hidden></section>
@@ -464,21 +465,21 @@
 
     // ───────── Datos ficticios ─────────
     const CLIENTS = [
-      { slug: 'mareira', name: 'Clínica Dental Mareira', status: 'active', spend: [61, 58, 72, 66, 70, 81, 74],
+      { slug: 'dental', name: 'Clínica dental', status: 'active', spend: [61, 58, 72, 66, 70, 81, 74],
         plats: [{ p: 'g', spend: 352, cpl: 23.4, cpc: 1.12 }, { p: 'm', spend: 130, cpl: 14.4, cpc: .48 }] },
-      { slug: 'altosil', name: 'Bodegas Alto Sil', status: 'active', spend: [38, 41, 36, 44, 40, 52, 49],
+      { slug: 'bodega', name: 'Bodega', status: 'active', spend: [38, 41, 36, 44, 40, 52, 49],
         plats: [{ p: 'g', spend: 300, cpl: 9.8, cpc: .41 }] },
-      { slug: 'nortia', name: 'Academia Nortia', status: 'active', spend: [29, 33, 31, 26, 22, 21, 24],
+      { slug: 'academia', name: 'Academia', status: 'active', spend: [29, 33, 31, 26, 22, 21, 24],
         plats: [{ p: 'm', spend: 186, cpl: 6.2, cpc: .33 }] },
-      { slug: 'kora', name: 'Gimnasio Kora', status: 'ready', spend: [0, 0, 4, 12, 18, 21, 19],
+      { slug: 'gimnasio', name: 'Gimnasio', status: 'ready', spend: [0, 0, 4, 12, 18, 21, 19],
         plats: [{ p: 'g', spend: 48, cpl: 16, cpc: .9 }, { p: 'm', spend: 26, cpl: 8.7, cpc: .37 }] },
-      { slug: 'bretema', name: 'Reformas Brétema', status: 'draft', spend: null, plats: [] },
+      { slug: 'reformas', name: 'Reformas', status: 'draft', spend: null, plats: [] },
     ];
     const STATUS = { active: ['Activo', 'pill-ok'], ready: ['Listo', 'pill-blue'], paused: ['Pausado', 'pill-neutral'], draft: ['Borrador', 'pill-neutral'] };
     const clientBy = (slug) => CLIENTS.find((c) => c.slug === slug);
 
     const LABELS = {
-      pause_campaign: 'Pausar campaña', increase_budget: 'Subir presupuesto', budget_reallocation: 'Reasignar presupuesto Google↔Meta',
+      pause_campaign: 'Pausar campaña', increase_budget: 'Subir presupuesto', budget_reallocation: 'Reasignar presupuesto buscador ↔ redes',
       add_keyword: 'Añadir palabra clave', pause_keyword: 'Pausar palabra clave', creative_upload: 'Revisar creativo generado',
       adjust_bid_strategy: 'Cambiar estrategia de puja',
     };
@@ -486,42 +487,42 @@
     const MOVES_MONEY = new Set(['pause_campaign', 'increase_budget', 'budget_reallocation', 'adjust_budget', 'create_campaign']);
     const PRIORITY_HINTS = { P1: 'Crítica · decidir en 4 h laborables', P2: 'Alta · 24 h laborables', P3: 'Media · 48 h laborables', P4: 'Baja · 7 días' };
     const CADENCE = { daily: 'Diario', weekly: 'Semanal', monthly: 'Mensual', chat: 'Chat' };
-    const APPROVE_DEFAULT_HINT = 'Ejecuta la propuesta en Ads.';
+    const APPROVE_DEFAULT_HINT = 'Aplica la propuesta en tus anuncios.';
     const REJECT_HINT = 'No ejecutar. El motivo queda en el historial.';
     const DISCARD_HINT = 'Quita de la cola sin ejecutar. No cuenta como rechazo.';
     function reviewLabels(type) {
-      if (type === 'budget_reallocation') return { approve: 'Aceptar', hint: 'Acción manual: al aceptar no se mueven presupuestos en Ads automáticamente.' };
+      if (type === 'budget_reallocation') return { approve: 'Aceptar', hint: 'Acción manual: al aceptar no se mueven presupuestos automáticamente.' };
       if (type === 'creative_upload') return { approve: 'Aprobar creativo', hint: 'Marca el creativo como aprobado — no se sube a ninguna plataforma.' };
       return { approve: 'Aprobar', hint: APPROVE_DEFAULT_HINT };
     }
 
     const seedIntents = () => [
-      { id: 'ai_7f3a', type: 'pause_campaign', prio: 'P1', client: 'mareira', plat: 'g', cadence: 'daily', created: 'hace 2 h', due: 'Vence en 2 h',
+      { id: 'ai_7f3a', type: 'pause_campaign', prio: 'P1', client: 'dental', plat: 'g', cadence: 'daily', created: 'hace 2 h', due: 'Vence en 2 h',
         what: 'Pausar «Implantes · Búsqueda genérica»: 212 € en 7 d sin un solo lead',
         before: ['Estado', 'Activa · 30 €/día'], after: ['Estado', 'Pausada'],
         why: 'La campaña ha gastado 212 € en los últimos 7 días con 188 clics y 0 conversiones. El resto de la cuenta convierte a 23 € por lead. Los términos de búsqueda que entran son informativos («implantes dentales qué son», «implantes duele»), no de intención de compra.',
         bullets: ['CTR 3,1 % (cuenta: 5,8 %)', 'Cuota de impresiones perdida por ranking: 41 %', 'Sin conversiones en 21 días'] },
-      { id: 'ai_81c0', type: 'increase_budget', prio: 'P2', client: 'altosil', plat: 'g', cadence: 'daily', created: 'hace 5 h', due: 'Vence en 19 h',
+      { id: 'ai_81c0', type: 'increase_budget', prio: 'P2', client: 'bodega', plat: 'g', cadence: 'daily', created: 'hace 5 h', due: 'Vence en 19 h',
         what: '«Marca · Exacta» de 15 € a 22 €/día: limitada por presupuesto con CPA por debajo del objetivo',
         before: ['Presupuesto diario', '15 €'], after: ['Presupuesto diario', '22 €'],
         why: 'La campaña de marca agota el presupuesto antes de las 17:00 cuatro de los últimos siete días. Su CPA es 9,80 € frente a un objetivo de 14 €. Subir 7 €/día recupera la cuota perdida por presupuesto (23 %) sin salir del tope mensual del cliente.',
         bullets: ['Cuota perdida por presupuesto: 23 %', 'CPA 7 d: 9,80 € · objetivo 14 €', 'Margen hasta tope mensual: 310 €'] },
-      { id: 'ai_8d12', type: 'budget_reallocation', prio: 'P2', client: 'nortia', plat: 'gm', cadence: 'weekly', created: 'ayer', due: 'Vence en 22 h',
-        what: 'Mover 120 €/semana de Meta a Google: búsqueda convierte a la mitad de coste',
-        before: ['Reparto semanal', 'Meta 100 % · Google 0 %'], after: ['Reparto semanal', 'Meta 65 % · Google 35 %'],
-        why: 'En el análisis de deriva de 14 días, el coste por lead de Meta ha subido un 38 % (de 4,50 € a 6,20 €) por fatiga creativa. Las búsquedas de marca y de «curso oposiciones» crecen y no se están cubriendo. Es un tipo de acción manual: la especialista la aplica en las plataformas.',
-        bullets: ['CPL Meta: +38 % en 14 d', 'Frecuencia media: 4,1', 'Volumen de búsqueda de marca: +22 %'] },
-      { id: 'ai_92b4', type: 'add_keyword', prio: 'P3', client: 'mareira', plat: 'g', cadence: 'daily', created: 'hace 5 h', due: 'Vence en 2 d',
+      { id: 'ai_8d12', type: 'budget_reallocation', prio: 'P2', client: 'academia', plat: 'gm', cadence: 'weekly', created: 'ayer', due: 'Vence en 22 h',
+        what: 'Mover 120 €/semana de redes al buscador: búsqueda convierte a la mitad de coste',
+        before: ['Reparto semanal', 'Redes 100 % · Buscador 0 %'], after: ['Reparto semanal', 'Redes 65 % · Buscador 35 %'],
+        why: 'En el análisis de deriva de 14 días, el coste por lead de redes ha subido un 38 % (de 4,50 € a 6,20 €) por fatiga creativa. Las búsquedas de marca y de «curso oposiciones» crecen y no se están cubriendo. Es un tipo de acción manual: la especialista la aplica en las plataformas.',
+        bullets: ['CPL redes: +38 % en 14 d', 'Frecuencia media: 4,1', 'Volumen de búsqueda de marca: +22 %'] },
+      { id: 'ai_92b4', type: 'add_keyword', prio: 'P3', client: 'dental', plat: 'g', cadence: 'daily', created: 'hace 5 h', due: 'Vence en 2 d',
         what: 'Añadir «ortodoncia invisible precio» (frase) en Ortodoncia · Búsqueda',
         before: ['Palabras clave', '14 activas'], after: ['Palabras clave', '15 activas · +1 frase'],
         why: 'El término aparece 23 veces en el informe de búsquedas con 4 conversiones a través de una concordancia amplia. Añadirlo como frase da control de puja y de anuncio sobre una consulta que ya convierte.',
         bullets: ['23 impresiones-búsqueda · 4 conversiones', 'CPA del término: 11,20 €'] },
-      { id: 'ai_93e8', type: 'pause_keyword', prio: 'P3', client: 'altosil', plat: 'g', cadence: 'daily', created: 'hace 5 h', due: 'Vence en 2 d',
+      { id: 'ai_93e8', type: 'pause_keyword', prio: 'P3', client: 'bodega', plat: 'g', cadence: 'daily', created: 'hace 5 h', due: 'Vence en 2 d',
         what: 'Pausar «vino barato»: 38 clics, 0 conversiones en 30 días',
         before: ['Estado', 'Activa'], after: ['Estado', 'Pausada'],
         why: 'La palabra clave atrae búsquedas de supermercado que no encajan con un ticket medio de 42 €. Lleva 30 días sin conversiones y su coste equivale al 11 % del grupo.',
         bullets: ['38 clics · 0 conversiones', 'Coste 30 d: 31,40 €'] },
-      { id: 'ai_a01f', type: 'creative_upload', prio: 'P4', client: 'nortia', plat: 'm', cadence: 'weekly', created: 'ayer', due: 'Vence en 6 d',
+      { id: 'ai_a01f', type: 'creative_upload', prio: 'P4', client: 'academia', plat: 'm', cadence: 'weekly', created: 'ayer', due: 'Vence en 6 d',
         what: 'Nuevo creativo «Tu plaza empieza hoy» · 1080×1350 para renovar el conjunto con fatiga',
         before: ['Creativos activos', '3 (frecuencia 4,1)'], after: ['Creativos activos', '4 · 1 nuevo'],
         why: 'La renovación del brief creativo detectó fatiga en el conjunto principal. El creativo usa el ángulo «fecha de examen» con la paleta de marca. No se sube a ninguna plataforma al aprobar.',
@@ -529,14 +530,14 @@
     ];
 
     const POLICIES_SEED = () => ({
-      google_ads: [
+      search_ads: [
         { type: 'pause_keyword', mode: 'auto_with_veto', veto: 24, rate: .99 },
         { type: 'add_keyword', mode: 'manual', veto: null, rate: .99, reco: { mode: 'auto_with_veto', count: 100, why: 'Las últimas 100 propuestas de añadir palabra clave se aprobaron sin cambios salvo una. Ninguna movía presupuesto.' } },
         { type: 'increase_budget', mode: 'manual', veto: null, rate: .91 },
         { type: 'pause_campaign', mode: 'manual', veto: null, rate: .96 },
         { type: 'budget_reallocation', mode: 'manual', veto: null, rate: .88, forever: true },
       ],
-      meta_ads: [
+      social_ads: [
         { type: 'pause_ad_set', label: 'Pausar conjunto de anuncios', mode: 'auto_with_veto', veto: 12, rate: 1 },
         { type: 'increase_budget', mode: 'manual', veto: null, rate: .9 },
         { type: 'creative_upload', mode: 'manual', veto: null, rate: .84, forever: true },
@@ -551,7 +552,7 @@
       timers.forEach(clearTimeout); timers = [];
       S = { view: 'panel', client: null, intents: seedIntents(), history: [], tab: 'pending', group: false,
         filters: { client: '', type: '', cadence: '', prio: '' }, open: null, rejecting: null, menu: null, executing: new Set(),
-        policies: POLICIES_SEED(), chat: { client: 'mareira', msgs: [], busy: false, proposed: false }, navOpen: false, planDone: false };
+        policies: POLICIES_SEED(), chat: { client: 'dental', msgs: [], busy: false, proposed: false }, navOpen: false, planDone: false };
     }
 
     const pendingCount = () => S.intents.length + (S.planDone ? 0 : 1);
@@ -588,20 +589,20 @@
       const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
       return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d} L${w - 1} ${h} L1 ${h}Z" fill="rgba(49,97,223,.08)"/><path d="${d}" fill="none" stroke="#3161df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
     }
-    const platBadge = (p) => p === 'g' ? '<span class="plat plat-g"><i>G</i>Google Ads</span>' : p === 'm' ? '<span class="plat plat-m"><i>M</i>Meta Ads</span>' : '<span class="plat plat-g"><i>G</i>Google</span> <span class="plat plat-m"><i>M</i>Meta</span>';
+    const platBadge = (p) => p === 'g' ? '<span class="plat plat-g"><i>B</i>Buscador</span>' : p === 'm' ? '<span class="plat plat-m"><i>R</i>Redes</span>' : '<span class="plat plat-g"><i>B</i>Buscador</span> <span class="plat plat-m"><i>R</i>Redes</span>';
     function renderPanel() {
       const total = CLIENTS.reduce((a, c) => a + (c.spend ? c.spend.reduce((x, y) => x + y, 0) : 0), 0);
       const withData = CLIENTS.filter((c) => c.spend).length;
       const pend = pendingCount();
       const rows = CLIENTS.map((c) => {
-        const n = S.intents.filter((i) => i.client === c.slug).length + (c.slug === 'kora' && !S.planDone ? 1 : 0);
+        const n = S.intents.filter((i) => i.client === c.slug).length + (c.slug === 'gimnasio' && !S.planDone ? 1 : 0);
         const st = STATUS[c.status];
         const sum = c.spend ? c.spend.reduce((x, y) => x + y, 0) : 0;
         return `<tr>
           <td><div class="cl-name">${esc(c.name)} <span class="pill ${st[1]}">${st[0]}</span></div>
             <div class="cl-links">${['Campañas', 'Leads', 'Chat', 'Paquete', 'Landing'].map((l) => `<a data-link="${l}" data-slug="${c.slug}">${l}</a>`).join(' · ')}</div></td>
           <td class="num">${c.spend ? `<div class="spend"><span>${eur(sum)}</span>${spark(c.spend)}</div>` : '<span class="pend-none">Sin datos aún</span>'}</td>
-          <td class="c-plat">${c.plats.length ? `<div class="plat-mini">${c.plats.map((p) => `<div>${p.p === 'g' ? '<span class="plat plat-g"><i>G</i>Google</span>' : '<span class="plat plat-m"><i>M</i>Meta</span>'}<span class="m">Gasto<b class="num">${eur(p.spend)}</b></span><span class="m">Por lead<b class="num">${eur(p.cpl, 2)}</b></span><span class="m">Por clic<b class="num">${eur(p.cpc, 2)}</b></span></div>`).join('')}</div>` : '<span class="pend-none">Sin cuentas conectadas</span>'}</td>
+          <td class="c-plat">${c.plats.length ? `<div class="plat-mini">${c.plats.map((p) => `<div>${p.p === 'g' ? '<span class="plat plat-g"><i>B</i>Buscador</span>' : '<span class="plat plat-m"><i>R</i>Redes</span>'}<span class="m">Gasto<b class="num">${eur(p.spend)}</b></span><span class="m">Por lead<b class="num">${eur(p.cpl, 2)}</b></span><span class="m">Por clic<b class="num">${eur(p.cpc, 2)}</b></span></div>`).join('')}</div>` : '<span class="pend-none">Sin cuentas conectadas</span>'}</td>
           <td class="c-pend">${n ? `<button class="pend-chip" data-pend="${c.slug}">${n} pendiente${n > 1 ? 's' : ''} ${icon('upright')}</button>` : '<span class="pend-none">Nada pendiente</span>'}</td>
         </tr>`;
       }).join('');
@@ -626,7 +627,7 @@
     }
     function intentRow(i) {
       const c = clientBy(i.client), lbl = reviewLabels(i.type);
-      const chips = (MANUAL.has(i.type) ? '<span class="pill pill-neutral" title="Acción manual: aprobar no escribe en Google/Meta. El especialista lo produce fuera.">Manual</span> ' : '')
+      const chips = (MANUAL.has(i.type) ? '<span class="pill pill-neutral" title="Acción manual: aprobar no cambia nada en las plataformas. El especialista lo produce fuera.">Manual</span> ' : '')
         + (MOVES_MONEY.has(i.type) ? '<span class="pill pill-caution" title="Mueve dinero: presupuesto, pausa o creación de campaña. En la cola va por delante de la estructura y del volumen.">Mueve dinero</span> ' : '');
       const exec = S.executing.has(i.id);
       return `<div class="q-card ${i.prio.toLowerCase()} ${S.open === i.id ? 'sel' : ''} ${i.fresh ? 'entering' : ''}" data-id="${i.id}">
@@ -644,7 +645,7 @@
             ${S.menu === i.id ? `<div class="menu" role="menu"><button role="menuitem" data-discard="${i.id}">Descartar<small>${DISCARD_HINT}</small></button></div>` : ''}
           </div>
         </div>
-        ${exec ? `<div class="q-status"><span class="spin"></span>${MANUAL.has(i.type) ? 'Registrando decisión…' : `Ejecutando en ${i.plat === 'm' ? 'Meta Ads' : 'Google Ads'}…`}</div>` : ''}
+        ${exec ? `<div class="q-status"><span class="spin"></span>${MANUAL.has(i.type) ? 'Registrando decisión…' : `Ejecutando en ${i.plat === 'm' ? 'Redes' : 'Buscador'}…`}</div>` : ''}
         ${S.rejecting === i.id ? `<form class="q-reject" data-rejectform="${i.id}"><input name="reason" placeholder="Motivo del rechazo (opcional)" aria-label="Motivo del rechazo (opcional)"><button class="btn" type="button" data-cancelreject>Cancelar</button><button class="btn" type="submit" style="border-color:rgba(180,35,24,.4);color:var(--reject)">Confirmar rechazo</button></form>` : ''}
       </div>`;
     }
@@ -652,9 +653,9 @@
       return `<div class="q-card" data-plan>
         <button class="q-hit" data-openplan aria-label="Revisar plan semanal"></button>
         <div class="q-row">
-          <div class="act">Plan semanal de estructura<small><span class="cli-sub">Gimnasio Kora</span>${platBadge('g')} · Semanal</small></div>
+          <div class="act">Plan semanal de estructura<small><span class="cli-sub">Gimnasio</span>${platBadge('g')} · Semanal</small></div>
           <div class="prio-cell"><span class="prio prio-P3">P3</span></div>
-          <div class="cli">Gimnasio Kora</div>
+          <div class="cli">Gimnasio</div>
           <div class="what">Reestructurar campaña «Captación · Búsqueda»: separar marca y genérica, 3 grupos → 5</div>
           <div class="when">hace 1 d<em>Vence en 1 d</em></div>
           <div class="q-actions"><button class="btn" data-openplan>Revisar</button></div>
@@ -677,12 +678,12 @@
       const opt = (val, cur, label) => `<option value="${val}" ${val === cur ? 'selected' : ''}>${label}</option>`;
       const types = [...new Set(S.intents.map((i) => i.type))];
       let body;
-      if (!list.length && (S.planDone || (f.client && f.client !== 'kora'))) body = '<div class="card" style="padding:24px;text-align:center;color:var(--graphite)">Nada coincide con estos filtros.</div>';
+      if (!list.length && (S.planDone || (f.client && f.client !== 'gimnasio'))) body = '<div class="card" style="padding:24px;text-align:center;color:var(--graphite)">Nada coincide con estos filtros.</div>';
       else if (S.group) {
         const by = {}; list.forEach((i) => (by[i.client] = by[i.client] || []).push(i));
-        body = Object.entries(by).map(([slug, arr]) => `<div class="q-group">${esc(clientBy(slug).name)} <span>${arr.length}</span></div><div class="q-list">${arr.map(intentRow).join('')}${slug === 'kora' && !S.planDone ? planRow() : ''}</div>`).join('')
-          + (!S.planDone && !by.kora && (!f.client || f.client === 'kora') ? `<div class="q-group">Gimnasio Kora <span>1</span></div><div class="q-list">${planRow()}</div>` : '');
-      } else body = `<div class="q-list">${list.map(intentRow).join('')}${!S.planDone && (!f.client || f.client === 'kora') ? planRow() : ''}</div>`;
+        body = Object.entries(by).map(([slug, arr]) => `<div class="q-group">${esc(clientBy(slug).name)} <span>${arr.length}</span></div><div class="q-list">${arr.map(intentRow).join('')}${slug === 'gimnasio' && !S.planDone ? planRow() : ''}</div>`).join('')
+          + (!S.planDone && !by.gimnasio && (!f.client || f.client === 'gimnasio') ? `<div class="q-group">Gimnasio <span>1</span></div><div class="q-list">${planRow()}</div>` : '');
+      } else body = `<div class="q-list">${list.map(intentRow).join('')}${!S.planDone && (!f.client || f.client === 'gimnasio') ? planRow() : ''}</div>`;
       v.innerHTML = head + `
         <div class="filters">
           <select data-filter="client" aria-label="Filtrar por cliente">${opt('', f.client, 'Todos los clientes')}${CLIENTS.filter((c) => c.spend).map((c) => opt(c.slug, f.client, esc(c.name))).join('')}</select>
@@ -696,9 +697,9 @@
       S.intents.forEach((i) => delete i.fresh);
     }
     const HIST_SEED = [
-      { verdict: 'Aprobada', tone: 'pill-ok', label: 'Pausar palabra clave', client: 'Clínica Dental Mareira', who: 'Lucía F.', when: 'ayer' },
-      { verdict: 'Auto', tone: 'pill-blue', label: 'Pausar conjunto de anuncios', client: 'Academia Nortia', who: 'Auto con veto (12 h)', when: 'ayer' },
-      { verdict: 'Rechazada', tone: 'pill-neutral', label: 'Subir presupuesto', client: 'Bodegas Alto Sil', who: 'Lucía F.', when: 'hace 3 d', reason: 'Esperar a que acabe la promo de vendimia' },
+      { verdict: 'Aprobada', tone: 'pill-ok', label: 'Pausar palabra clave', client: 'Clínica dental', who: 'Lucía F.', when: 'ayer' },
+      { verdict: 'Auto', tone: 'pill-blue', label: 'Pausar conjunto de anuncios', client: 'Academia', who: 'Auto con veto (12 h)', when: 'ayer' },
+      { verdict: 'Rechazada', tone: 'pill-neutral', label: 'Subir presupuesto', client: 'Bodega', who: 'Lucía F.', when: 'hace 3 d', reason: 'Esperar a que acabe la promo de vendimia' },
     ];
     function decide(id, verdict, reason) {
       const i = S.intents.find((x) => x.id === id); if (!i) return;
@@ -718,7 +719,7 @@
       if (verdict === 'approve') {
         S.executing.add(id); render();
         if (S.open === id) renderDrawer();
-        later(() => finish(MANUAL.has(i.type) ? `Aceptada · ${LABELS[i.type]}. La aplica la especialista.` : `Ejecutada en ${i.plat === 'm' ? 'Meta Ads' : 'Google Ads'} · ${LABELS[i.type]}`), 1100);
+        later(() => finish(MANUAL.has(i.type) ? `Aceptada · ${LABELS[i.type]}. La aplica la especialista.` : `Ejecutada en ${i.plat === 'm' ? 'Redes' : 'Buscador'} · ${LABELS[i.type]}`), 1100);
       } else finish(verdict === 'reject' ? 'Rechazada. El motivo queda en el historial.' : 'Descartada. No cuenta como rechazo.');
     }
 
@@ -726,7 +727,7 @@
     function renderDrawer() {
       const d = $('#drawer');
       if (S.open === 'plan') {
-        d.innerHTML = `<div class="d-head"><div><span class="eyebrow">Semanal · Gimnasio Kora</span><h3>Plan semanal de estructura</h3><p>Reestructurar campaña «Captación · Búsqueda»</p></div><button class="aa-icon-btn" data-close aria-label="Cerrar detalle">${icon('x')}</button></div>
+        d.innerHTML = `<div class="d-head"><div><span class="eyebrow">Semanal · Gimnasio</span><h3>Plan semanal de estructura</h3><p>Reestructurar campaña «Captación · Búsqueda»</p></div><button class="aa-icon-btn" data-close aria-label="Cerrar detalle">${icon('x')}</button></div>
           <div class="d-body">
             <div class="d-sec"><h4>Plan de campaña</h4><ul class="tree"><li><b>Captación · Búsqueda</b><ul class="tree"><li><b>Marca</b> · exacta · 3 palabras</li><li><b>Gimnasio + barrio</b> · frase · 6</li><li><b>Clases dirigidas</b> · frase · 5</li><li><b>Entrenador personal</b> · frase · 4</li><li><b>Matrícula gratis</b> · amplia + negativas · 3</li></ul></li></ul></div>
             <div class="d-sec"><h4>Justificación</h4><p>Marca y genérica comparten grupo y presupuesto: la marca (CPA 4 €) subvenciona a la genérica (CPA 31 €) y oculta el problema. Separar permite pujar distinto y medir cada intención por su lado.</p></div>
@@ -771,7 +772,7 @@
 
     // ───────── Chat ─────────
     const STARTERS = [
-      { key: 'campaign', title: 'Monta una campaña', desc: 'Google o Meta, te las dejo para publicar', prompt: 'Genera una campaña para este cliente' },
+      { key: 'campaign', title: 'Monta una campaña', desc: 'Buscador o redes, te las dejo para publicar', prompt: 'Genera una campaña para este cliente' },
       { key: 'failing', title: 'Qué está fallando', desc: 'Números de los últimos días', prompt: 'Resume el rendimiento reciente' },
       { key: 'cut', title: 'Si fueras tú, ¿qué cortas?', desc: 'Pausas, presupuesto, pujas', prompt: '¿Qué decisiones recomiendas?' },
       { key: 'creative', title: 'Tira creativos', desc: 'Foto, vídeo, un ángulo nuevo', prompt: 'Propón ideas de creativos' },
@@ -784,7 +785,7 @@
       <tr><td>Ortodoncia · Búsqueda</td><td>96 €</td><td>6</td><td class="good">16,00 €</td></tr>
       <tr><td>Implantes · Búsqueda genérica</td><td>212 €</td><td>0</td><td class="bad">—</td></tr>
       <tr><td>Marca · Exacta</td><td>44 €</td><td>9</td><td class="good">4,90 €</td></tr>
-      <tr><td>Primera visita · Meta</td><td>130 €</td><td>9</td><td>14,40 €</td></tr></tbody></table>`;
+      <tr><td>Primera visita · Redes</td><td>130 €</td><td>9</td><td>14,40 €</td></tr></tbody></table>`;
     function script(key) {
       const cname = clientBy(S.chat.client).name;
       if (key === 'failing') return [
@@ -794,7 +795,7 @@
       if (key === 'cut') return [
         { tool: 'get_campaign_performance', label: 'Leyendo métricas · últimos 14 días', body: METRICS_TABLE },
         { text: `<p>Si fuera yo, no tocaría presupuesto: cambiaría la puja de <b>Ortodoncia · Búsqueda</b>. Lleva 14 días con 11 conversiones y CPA estable; con «Maximizar clics» está pagando clics informativos.</p><p>Te dejo la propuesta en la cola para que la decidas tú.</p>` },
-        { tool: 'google_ads_adjust_bid_strategy', label: 'Proponiendo cambio · CPA objetivo 18 €', body: `<div class="intent-out"><span class="pill pill-blue">Pendiente de revisión</span><span>Cambiar estrategia de puja · P3 · Ortodoncia · Búsqueda</span><button class="btn" data-goapprovals>Ver en Aprobaciones ${icon('arrow')}</button></div>`, onDone: proposeIntent },
+        { tool: 'search_ads_adjust_bid_strategy', label: 'Proponiendo cambio · CPA objetivo 18 €', body: `<div class="intent-out"><span class="pill pill-blue">Pendiente de revisión</span><span>Cambiar estrategia de puja · P3 · Ortodoncia · Búsqueda</span><button class="btn" data-goapprovals>Ver en Aprobaciones ${icon('arrow')}</button></div>`, onDone: proposeIntent },
       ];
       if (key === 'campaign') return [
         { tool: 'campaign_plan', label: 'Armando la campaña', body: `<ul class="tree"><li><b>Primera visita gratis · Búsqueda</b> · 25 €/día · CPA objetivo 22 €<ul class="tree"><li><b>Revisión dental</b> · 6 palabras clave · 2 anuncios</li><li><b>Limpieza</b> · 5 palabras clave · 2 anuncios</li><li><b>Urgencias</b> · 4 palabras clave · 2 anuncios</li><li>Extensiones: llamada, ubicación, 4 enlaces</li></ul></li></ul>` },
@@ -861,14 +862,14 @@
     // ───────── Cliente / Políticas / Configuración ─────────
     function renderClient() {
       const c = clientBy(S.client) || CLIENTS[0];
-      const camps = c.slug === 'mareira' ? [['Ortodoncia · Búsqueda', 'active', 96, 16, 88], ['Implantes · Búsqueda genérica', 'active', 212, null, 188], ['Marca · Exacta', 'active', 44, 4.9, 61], ['Primera visita · Meta', 'active', 130, 14.4, 270]]
+      const camps = c.slug === 'dental' ? [['Ortodoncia · Búsqueda', 'active', 96, 16, 88], ['Implantes · Búsqueda genérica', 'active', 212, null, 188], ['Marca · Exacta', 'active', 44, 4.9, 61], ['Primera visita · Redes', 'active', 130, 14.4, 270]]
         : c.spend ? [['Marca · Exacta', 'active', Math.round(c.spend.reduce((a, b) => a + b, 0) * .6), c.plats[0].cpl, 140], ['Genérica · Búsqueda', 'active', Math.round(c.spend.reduce((a, b) => a + b, 0) * .4), c.plats[0].cpl * 1.4, 96]] : [];
       const st = STATUS[c.status];
-      $('[data-view="client"]').innerHTML = `<div class="aa-ph"><div><h2>${esc(c.name)} <span class="pill ${st[1]}" style="vertical-align:middle">${st[0]}</span></h2><p>${c.plats.length ? c.plats.map((p) => (p.p === 'g' ? 'Google Ads' : 'Meta Ads')).join(' · ') : 'Sin cuentas conectadas'}</p></div></div>
-        <div class="ptabs"><span class="back" data-nav="panel">← Clientes</span>${['Campañas', 'Contexto', 'Leads', 'Creativos', 'Audiencias', 'Marca', 'Voz', 'Cuentas Ads', 'Revisiones', 'Actividad'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</div>
+      $('[data-view="client"]').innerHTML = `<div class="aa-ph"><div><h2>${esc(c.name)} <span class="pill ${st[1]}" style="vertical-align:middle">${st[0]}</span></h2><p>${c.plats.length ? c.plats.map((p) => (p.p === 'g' ? 'Buscador' : 'Redes')).join(' · ') : 'Sin cuentas conectadas'}</p></div></div>
+        <div class="ptabs"><span class="back" data-nav="panel">← Clientes</span>${['Campañas', 'Contexto', 'Leads', 'Creativos', 'Audiencias', 'Marca', 'Voz', 'Cuentas de anuncios', 'Revisiones', 'Actividad'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</div>
         ${camps.length ? `<div class="card tbl-wrap"><table class="tbl"><thead><tr><th>Campaña</th><th>Estado</th><th>Gasto 7d</th><th>CPL 7d</th><th>Clics 7d</th><th></th></tr></thead><tbody>
           ${camps.map((r, i) => `<tr><td style="font-weight:500">${esc(r[0])}</td><td><span class="pill ${r[1] === 'active' ? 'pill-ok' : 'pill-neutral'}" data-cstat="${i}">${r[1] === 'active' ? 'Activa' : 'Pausada'}</span></td><td class="num">${eur(r[2])}</td><td class="num">${r[3] ? eur(r[3], 2) : '—'}</td><td class="num">${r[4]}</td><td style="text-align:right"><button class="btn" data-ctoggle="${i}">Pausar</button></td></tr>`).join('')}
-        </tbody></table></div>` : `<div class="empty"><div class="roundel">${icon('clients')}</div><h3>Aún sin campañas</h3><p>Conecta Google o Meta Ads desde «Cuentas Ads» o pide en el chat que el agente monte la primera.</p></div>`}`;
+        </tbody></table></div>` : `<div class="empty"><div class="roundel">${icon('clients')}</div><h3>Aún sin campañas</h3><p>Conecta tus cuentas de anuncios desde «Cuentas de anuncios» o pide en el chat que el agente monte la primera.</p></div>`}`;
     }
     function renderPolicies() {
       const P = S.policies;
@@ -879,10 +880,10 @@
           ${p.reco ? `<div class="reco"><div>Recomendación: cambiar a <span class="pill pill-blue">${MODE_LABELS[p.reco.mode]}</span></div><p>${esc(p.reco.why)}</p><small>Basado en ${p.reco.count} decisiones · hoy, 07:12</small><div class="row"><button class="btn btn-primary" data-reco="${plat}:${idx}:apply">Aplicar</button><button class="btn" data-reco="${plat}:${idx}:dismiss">Descartar</button></div></div>` : ''}
         </div>`).join('')}</section>`;
       $('[data-view="policies"]').innerHTML = `<div class="aa-ph"><div><h2>Políticas</h2><p>Modo de aprobación por tipo de acción y plataforma</p></div></div>
-        ${sec('google_ads', 'Google Ads', '<span class="plat plat-g"><i>G</i></span>')}${sec('meta_ads', 'Meta Ads', '<span class="plat plat-m"><i>M</i></span>')}`;
+        ${sec('search_ads', 'Buscador', '<span class="plat plat-g"><i>B</i></span>')}${sec('social_ads', 'Redes', '<span class="plat plat-m"><i>R</i></span>')}`;
     }
     function renderSettings() {
-      const prov = [['Google Ads API', 'OK · 212 ms', 'pill-ok'], ['Meta Marketing API', 'OK · 340 ms', 'pill-ok'], ['Claude (Messages API)', 'OK · 1,1 s', 'pill-ok'], ['Generación de imagen', 'OK', 'pill-ok'], ['Vídeo', 'Cuota al 82 %', 'pill-caution'], ['Email de escalado', 'OK', 'pill-ok']];
+      const prov = [['Anuncios en buscador', 'OK · 212 ms', 'pill-ok'], ['Anuncios en redes', 'OK · 340 ms', 'pill-ok'], ['Asistente', 'OK · 1,1 s', 'pill-ok'], ['Generación de imagen', 'OK', 'pill-ok'], ['Vídeo', 'Cuota al 82 %', 'pill-caution'], ['Email de escalado', 'OK', 'pill-ok']];
       const jobs = [['Revisión diaria', 'Todos los días · 07:00 Madrid', 'daily'], ['Revisión semanal', 'Miércoles · 08:00 Madrid', 'weekly'], ['Reset estratégico mensual', 'Día 1 · 09:00 Madrid', 'monthly'], ['Tick de SLA', 'Cada 15 min', 'sla']];
       $('[data-view="settings"]').innerHTML = `<div class="aa-ph"><div><h2>Configuración</h2><p>Configuración global de la plataforma y preferencias del dashboard</p></div></div>
         <span class="eyebrow">Proveedores</span><div class="health" style="margin-top:8px">${prov.map((p) => `<div class="card"><div><b style="font-weight:500">${p[0]}</b></div><span class="pill ${p[2]}">${p[1]}</span></div>`).join('')}</div>
@@ -942,7 +943,7 @@
       if ((t = el('[data-ctoggle]'))) {
         const i = t.dataset.ctoggle, pill = $(`[data-cstat="${i}"]`); const on = pill.textContent === 'Activa';
         pill.textContent = on ? 'Pausada' : 'Activa'; pill.className = 'pill ' + (on ? 'pill-neutral' : 'pill-ok'); t.textContent = on ? 'Reanudar' : 'Pausar';
-        return toast(on ? 'Campaña pausada en Google Ads' : 'Campaña reanudada');
+        return toast(on ? 'Campaña pausada en Buscador' : 'Campaña reanudada');
       }
       if ((t = el('[data-job]'))) { t.disabled = true; t.innerHTML = '<span class="spin"></span>En cola'; later(() => { t.disabled = false; t.textContent = 'Lanzar ahora'; toast('Tarea completada · 0 propuestas nuevas'); }, 1400); return; }
       if (S.menu && !el('.menu')) { S.menu = null; renderApprovals(); }

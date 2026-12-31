@@ -6,7 +6,7 @@ window.demoPlay = () => {
   switch (document.body.dataset.project) {
     case 'charlador': return click('#cv-cta');
     case 'escaner': return click('[data-act="demo"]');
-    case 'sara': return click('#sa-tour');
+    case 'asistente': return click('#sa-tour');
     case 'anuncios': click('[data-nav="chat"]'); return click('[data-starter="cut"]');
   }
 };

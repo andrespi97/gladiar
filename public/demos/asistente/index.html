@@ -106,7 +106,7 @@
       flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
       font-size: 14px; font-weight: 600;
     }
-    .sa-avatar.is-sara { margin-top: 4px; background: #fff; box-shadow: 0 4px 12px rgba(16, 36, 71, 0.08); }
+    .sa-avatar.is-bot { margin-top: 4px; background: #fff; box-shadow: 0 4px 12px rgba(16, 36, 71, 0.08); }
     .sa-avatar.is-user { margin-top: 20px; background: var(--sa-avatar); color: var(--sa-purple-ink); }
     .sa-avatar.is-agent { margin-top: 20px; background: var(--sa-support-soft); color: #2f63c9; }
     .sa-bubble-user {
@@ -249,7 +249,7 @@
     }
   </style>
 </head>
-<body class="pf" data-project="sara">
+<body class="pf" data-project="asistente">
   <main>
     
 
@@ -261,12 +261,12 @@
             <div class="sa-brand">
               <div class="sa-tile" aria-hidden="true"><svg class="sa-mark" width="22" height="22" viewBox="0 0 24 24"></svg></div>
               <div>
-                <p class="sa-eyebrow">SARA</p>
-                <p class="sa-sub"><span class="sa-health" aria-hidden="true"></span><span id="sa-status">Asistente listo</span></p>
+                <p class="sa-eyebrow">ASISTENTE</p>
+                <p class="sa-sub"><span class="sa-health" aria-hidden="true"></span><span id="sa-status">Listo para ayudarte</span></p>
               </div>
             </div>
             <div class="sa-head-r">
-              <span class="sa-pill sa-company">Talleres Brisa S.L.</span>
+              <span class="sa-pill sa-company">Tu empresa</span>
               <button type="button" class="sa-pill" id="sa-new">Nueva conversación</button>
             </div>
           </header>
@@ -275,7 +275,7 @@
           </div>
           <div class="sa-composer">
             <form class="sa-box" id="sa-form">
-              <textarea id="sa-input" rows="1" placeholder="Escribe tu pregunta..." aria-label="Mensaje para Sara"></textarea>
+              <textarea id="sa-input" rows="1" placeholder="Escribe tu pregunta..." aria-label="Mensaje para el asistente"></textarea>
               <button type="submit" class="sa-send" id="sa-send" aria-label="Enviar" disabled>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20L21 12L3 4V10L15 12L3 14V20Z" fill="currentColor"/></svg>
               </button>
@@ -328,8 +328,8 @@
     const USER = 'Elena';
     const AGENT = { name: 'Lucía', initials: 'LM' };
 
-    // ——— Respuestas de Sara (datos inventados) ———
-    const SARA_INTENTS = [
+    // ——— Respuestas del asistente (datos inventados) ———
+    const INTENTS = [
       {
         key: 'fichajes', test: (t) => /fich/.test(t),
         tool: 'list_time_controls', running: 'Consultando fichajes…', note: 'Consulté fichajes de hoy',
@@ -368,10 +368,10 @@
           caption: 'Facturas pendientes de cobro',
           columns: [['numero', 'Nº'], ['nombre', 'Cliente'], ['vence', 'Vence'], ['importe', 'Importe'], ['estado', 'Estado']], statusKey: 'estado', num: ['importe'],
           rows: [
-            { numero: 'F-2026-0412', nombre: 'Ferretería Lumen S.L.', vence: fmtShort(addDays(-6)), importe: euro(2420), estado: 'Vencida', tone: 'warn' },
-            { numero: 'F-2026-0431', nombre: 'Cafés Aurora', vence: fmtShort(addDays(4)), importe: euro(605.4), estado: 'Pendiente', tone: 'mute' },
-            { numero: 'F-2026-0438', nombre: 'Estudio Norte Arquitectura', vence: fmtShort(addDays(12)), importe: euro(4840), estado: 'Pendiente', tone: 'mute' },
-            { numero: 'F-2026-0440', nombre: 'Panadería O Forno', vence: fmtShort(addDays(25)), importe: euro(1997), estado: 'Pendiente', tone: 'mute' },
+            { numero: 'F-2026-0412', nombre: 'Ferretería', vence: fmtShort(addDays(-6)), importe: euro(2420), estado: 'Vencida', tone: 'warn' },
+            { numero: 'F-2026-0431', nombre: 'Cafetería', vence: fmtShort(addDays(4)), importe: euro(605.4), estado: 'Pendiente', tone: 'mute' },
+            { numero: 'F-2026-0438', nombre: 'Estudio de arquitectura', vence: fmtShort(addDays(12)), importe: euro(4840), estado: 'Pendiente', tone: 'mute' },
+            { numero: 'F-2026-0440', nombre: 'Panadería', vence: fmtShort(addDays(25)), importe: euro(1997), estado: 'Pendiente', tone: 'mute' },
           ],
         },
         suggestions: ['Busca el contacto con CIF B12345678', 'Ofertas de empleo abiertas'],
@@ -397,7 +397,7 @@
         table: {
           caption: 'Contactos · CIF B12345678',
           columns: [['nombre', 'Nombre'], ['cif', 'CIF'], ['email', 'Email'], ['tipo', 'Tipo']], statusKey: 'tipo',
-          rows: [{ nombre: 'Distribuciones Alba S.L.', cif: 'B12345678', email: 'compras@alba.example', tipo: 'Proveedor · Cliente', tone: 'mute' }],
+          rows: [{ nombre: 'Distribuidora', cif: 'B12345678', email: 'compras@empresa.example', tipo: 'Proveedor · Cliente', tone: 'mute' }],
         },
         suggestions: ['Facturas pendientes de cobro'],
       },
@@ -459,15 +459,15 @@
       if (GREETINGS.has(n) || /^hola+a?$/.test(n)) return { intent: 'greeting' };
       if (THANKS.has(n)) return { intent: 'thanks' };
       if (HELP.has(n)) return { intent: 'help' };
-      const sara = SARA_INTENTS.find((i) => i.test(n));
-      if (sara) return { intent: 'sara', data: sara };
+      const hit = INTENTS.find((i) => i.test(n));
+      if (hit) return { intent: 'bot', data: hit };
       const letters = n.replace(/[^a-z]/g, '');
       if (letters.length < 3 || !/[aeiou]/.test(letters) || /(.)\1{3,}/.test(letters) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(letters)) return { intent: 'gibberish' };
       return { intent: 'unknown' };
     }
 
     const CANNED = {
-      greeting: 'Hola, soy Sara, el agente de tu empresa. ¿En qué puedo ayudarte?',
+      greeting: 'Hola, soy el asistente de tu empresa. ¿En qué puedo ayudarte?',
       thanks: 'De nada. ¿Hay algo más en lo que pueda ayudarte?',
       help: 'Claro, dime qué necesitas saber de tu empresa y lo consulto.',
       gibberish: 'No he podido entender tu mensaje. ¿Podrías reformular tu pregunta?',
@@ -498,7 +498,7 @@
     const input = $('#sa-input');
     const send = $('#sa-send');
     let busy = false;
-    let mode = 'sara';          // 'sara' | 'support' | 'closed'
+    let mode = 'bot';          // 'bot' | 'support' | 'closed'
     let support = null;         // { script, step }
 
     const scrollDown = () => { scroller.scrollTop = scroller.scrollHeight; };
@@ -524,7 +524,7 @@
       thread.innerHTML = '';
       el(`<div class="sa-empty">
           <p class="sa-hello">Hola, ${esc(USER)}</p>
-          <h2>Soy Sara. Pregunta por tu empresa.</h2>
+          <h2>Pregunta por tu empresa.</h2>
           <p class="sa-label">Consultas frecuentes</p>
           <div class="sa-chips">${chipsHtml(QUICK)}</div>
           <p class="sa-label">Fuera de su alcance → soporte humano</p>
@@ -572,9 +572,9 @@
       scrollDown();
     }
 
-    // Respuesta de Sara: nota de tool (si hay) → texto en streaming → tabla → sugerencias / botones.
-    async function saraReply({ content, tool, running, note, table, suggestions, handoff, reason }, id) {
-      const row = el(`<div class="sa-row"><div class="sa-avatar is-sara" aria-hidden="true">${markSvg(18)}</div>
+    // Respuesta del asistente: nota de tool (si hay) → texto en streaming → tabla → sugerencias / botones.
+    async function botReply({ content, tool, running, note, table, suggestions, handoff, reason }, id) {
+      const row = el(`<div class="sa-row"><div class="sa-avatar is-bot" aria-hidden="true">${markSvg(18)}</div>
           <div class="sa-col${table ? ' is-wide' : ''}"></div></div>`);
       const col = row.querySelector('.sa-col');
       let noteEl = null;
@@ -635,22 +635,14 @@
       addUser(text);
       if (mode === 'support') return supportTurn(id);
       const { intent, data } = classify(text);
-      if (intent === 'sara') return saraReply(data, id);
-      return saraReply({ content: CANNED[intent], handoff: HANDOFF_INTENTS.has(intent), reason: intent === 'cancellation' ? 'cancellation' : 'default' }, id);
+      if (intent === 'bot') return botReply(data, id);
+      return botReply({ content: CANNED[intent], handoff: HANDOFF_INTENTS.has(intent), reason: intent === 'cancellation' ? 'cancellation' : 'default' }, id);
     }
 
-    // En producción se comprueba L–V 9:00–18:00 (Madrid) y festivos; la demo atiende siempre salvo que se simule lo contrario.
-    const supportOpen = () => !$('#sa-offhours').checked;
-
     async function handoffYes(reason, id) {
-      const check = el(`<div class="sa-divider"><span><span class="sa-spin" aria-hidden="true"></span>Comprobando horario de soporte…</span></div>`);
+      const check = el(`<div class="sa-divider"><span><span class="sa-spin" aria-hidden="true"></span>Buscando a una persona del equipo…</span></div>`);
       await sleep(900, id);
       check.remove();
-      if (!supportOpen()) {
-        await saraReply({ content: 'No hay teleoperadores disponibles en este momento. El horario de atención es de lunes a viernes de 9:00 a 18:00.', suggestions: ['¿Quién no ha fichado hoy?'] }, id);
-        thread.lastElementChild.querySelector('.sa-bubble').classList.add('is-system');
-        return;
-      }
       mode = 'support';
       shell.classList.add('is-support');
       $('#sa-status').textContent = 'Conectando con soporte…';
@@ -744,7 +736,7 @@
         hb.classList.add('is-chosen');
         box.querySelectorAll('button').forEach((b) => { b.disabled = true; });
         if (hb.dataset.handoff === 'yes') return run((id) => handoffYes(box.dataset.reason, id));
-        return run((id) => saraReply({ content: '¿Puedo ayudarte en algo más?', suggestions: QUICK.slice(3) }, id));
+        return run((id) => botReply({ content: '¿Puedo ayudarte en algo más?', suggestions: QUICK.slice(3) }, id));
       }
       const star = e.target.closest('[data-star]');
       if (star && !star.disabled) rate(+star.dataset.star);
@@ -770,10 +762,10 @@
     function reset() {
       runId += 1;
       busy = false;
-      mode = 'sara';
+      mode = 'bot';
       support = null;
       shell.classList.remove('is-support');
-      $('#sa-status').textContent = 'Asistente listo';
+      $('#sa-status').textContent = 'Listo para ayudarte';
       input.value = '';
       input.style.height = '';
       input.disabled = false;
