@@ -14,7 +14,8 @@
 
 	type Config = Parameters<typeof annotate>[1];
 
-	const ICE = '#7df9ff';
+	const ICE = '#7df9ff'; // subrayador, con el texto encima
+	const INK = '#0a9cc4'; // círculos y subrayados: el hielo no se vería sobre blanco
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 	const els = document.querySelectorAll<HTMLElement>('[data-rn]');
 
@@ -30,7 +31,7 @@
 		const type = d.rn as Config['type'];
 		const config: Config = {
 			type,
-			color: ICE,
+			color: type === 'highlight' ? ICE : INK,
 			animate: !reduce.matches,
 			// los trazos que cruzan líneas (texto inline) se dibujan por línea
 			multiline: getComputedStyle(el).display === 'inline',
@@ -57,7 +58,7 @@
 				});
 			}
 		},
-		{ threshold: 1, rootMargin: '0px 0px -15% 0px' },
+		{ threshold: 1 },
 	);
 
 	els.forEach((el) => {

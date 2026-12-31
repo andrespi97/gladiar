@@ -54,20 +54,21 @@ const legal = [
 	.foot {
 		padding: clamp(56px, 7vw, 96px) var(--pad-x) 32px;
 		background: var(--bg);
-		border-top: 1px solid rgb(255 255 255 / 0.1);
-		color: #fff;
+		border-top: 1px solid rgb(10 15 20 / 0.1);
+		color: var(--ink);
 		font-family: var(--sans);
 	}
 	.top { display: grid; gap: 40px; }
 	@media (min-width: 760px) { .top { grid-template-columns: 2fr 1fr 1fr; } }
-	.brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 600; letter-spacing: 0.26em; font-size: 16px; }
+	.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: 0.26em; font-size: 16px; }
+	.brand img { filter: brightness(0); } /* el logo es blanco */
 	.brand sup { font-size: 8px; letter-spacing: 0; }
-	.brand-col p { margin: 18px 0 0; max-width: 36ch; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.6); }
-	h2 { margin: 0 0 14px; font-family: var(--mono); font-size: 12px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+	.brand-col p { margin: 18px 0 0; max-width: 36ch; font-size: 14px; line-height: 1.6; color: rgb(10 15 20 / 0.62); }
+	h2 { margin: 0 0 14px; font-family: var(--mono); font-size: 12px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(10 15 20 / 0.62); }
 	ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
-	a { color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 150ms ease-out; }
-	a:hover { color: var(--ice); }
-	li span { color: rgba(255, 255, 255, 0.6); }
+	a { color: rgb(10 15 20 / 0.8); text-decoration: none; transition: color 150ms ease-out; }
+	a:hover { color: var(--accent); }
+	li span { color: rgb(10 15 20 / 0.62); }
 	.bottom {
 		display: flex;
 		flex-wrap: wrap;
@@ -75,10 +76,10 @@ const legal = [
 		gap: 16px;
 		margin-top: 56px;
 		padding-top: 24px;
-		border-top: 1px solid rgb(255 255 255 / 0.1);
+		border-top: 1px solid rgb(10 15 20 / 0.1);
 		font-size: 13px;
-		color: rgba(255, 255, 255, 0.5);
+		color: rgb(10 15 20 / 0.62);
 	}
 	.bottom ul { display: flex; gap: 20px; font-size: 13px; }
-	.bottom a { color: rgba(255, 255, 255, 0.6); }
+	.bottom a { color: rgb(10 15 20 / 0.62); }
 </style>

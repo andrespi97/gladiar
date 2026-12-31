@@ -5,7 +5,7 @@ export const SITE = {
 	name: 'Gladiar',
 	title: 'Gladiar — Software que entrega resultados',
 	description:
-		'Software a medida y automatización para autónomos y PYMES. Del boceto al primer prototipo en 2 semanas, código 100 % tuyo y 30 días de garantía. Desde Redondela (Galicia).',
+		'Webs que venden y software a medida para autónomos y PYMES. Del boceto al primer prototipo en 2 semanas, código 100 % tuyo y 30 días de garantía. Desde Redondela (Galicia).',
 	// TODO: confirmar el email de contacto (sale del borrador de la landing).
 	email: 'hola@gladiar.com',
 	city: 'Redondela',

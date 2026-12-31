@@ -30,7 +30,7 @@
 					setTimeout(() => kids.forEach((k) => (k as HTMLElement).style.removeProperty('--rd')), 900 + kids.length * STAGGER);
 				}
 			},
-			{ rootMargin: '0px 0px -12% 0px' },
+			{ rootMargin: '0px 0px -4% 0px' },
 		);
 		document.querySelectorAll('[data-reveal], [data-reveal-stagger]').forEach((el) => io.observe(el));
 
@@ -52,7 +52,7 @@
 					el.classList.add('is-in');
 				}
 			},
-			{ rootMargin: '0px 0px -12% 0px' },
+			{ rootMargin: '0px 0px -4% 0px' },
 		);
 		document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
 			split(el);

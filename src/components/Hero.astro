@@ -3,7 +3,7 @@ import GradientASCII from './GradientASCII.astro';
 import { url } from '../site';
 const tabs = [
 	{ label: 'SOFTWARE A MEDIDA', text: 'Deja de perder horas en tareas manuales y haz crecer tu negocio sin que tus herramientas te frenen.' },
-	{ label: 'AUTOMATIZACIÓN', text: 'Conectamos tus herramientas y eliminamos tareas repetitivas: tú y tu equipo producís más sin contratar a nadie.' },
+	{ label: 'WEBS QUE VENDEN', text: 'Una web pensada para que quien entra te llame, te escriba o te compre. No solo para que quede bonita.' },
 	{ label: 'CONFIANZA', text: 'Sin permanencias\nSoporte en horas\nCódigo 100 % propio' },
 ];
 ---
@@ -58,6 +58,8 @@ const tabs = [
 	.hero {
 		--cream: #ffffff;
 		--ice: #7df9ff;
+		--bg: #03060b; /* la única sección oscura */
+		--focus: var(--ice);
 		position: relative;
 		box-sizing: border-box;
 		height: 100svh;

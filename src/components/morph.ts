@@ -25,8 +25,8 @@ interface Box { x: number; y: number; w: number; h: number; radius: string }
 interface Piece { from: Box | null; to: Box | null; i: number; born: boolean; dies: boolean }
 
 // La «placa de hielo» que envuelve cada pieza a mitad de camino. En los extremos es transparente: ahí ya se ve la pieza real.
-const PLATE = { backgroundColor: 'rgb(9 42 63 / 0.86)', boxShadow: '0 0 0 1px rgb(125 249 255 / 0.7), 0 0 44px rgb(125 249 255 / 0.22)' };
-const NO_PLATE = { backgroundColor: 'rgb(9 42 63 / 0)', boxShadow: '0 0 0 1px rgb(125 249 255 / 0), 0 0 44px rgb(125 249 255 / 0)' };
+const PLATE = { backgroundColor: 'rgb(238 248 252 / 0.95)', boxShadow: '0 0 0 1px rgb(0 97 143 / 0.55), 0 12px 44px rgb(0 48 73 / 0.18)' };
+const NO_PLATE = { backgroundColor: 'rgb(238 248 252 / 0)', boxShadow: '0 0 0 1px rgb(0 97 143 / 0), 0 12px 44px rgb(0 48 73 / 0)' };
 
 function box(el: Element): Box | null {
 	const r = el.getBoundingClientRect();

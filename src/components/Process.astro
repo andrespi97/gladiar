@@ -37,15 +37,10 @@ const steps = [
 </section>
 
 <style>
-	/* la primera capa continúa el azul en el que termina la calculadora */
-	.proc-sec {
-		background:
-			linear-gradient(var(--navy), rgb(0 48 73 / 0) 45%),
-			radial-gradient(ellipse at 20% 0%, rgb(0 48 73 / 0.9) 0%, var(--bg) 60%);
-	}
+	.proc-sec { background: var(--bg); }
 
 	.steps {
-		--line: rgb(255 255 255 / 0.18);
+		--line: rgb(10 15 20 / 0.18);
 		position: relative;
 		display: grid;
 		gap: 40px;
@@ -61,7 +56,7 @@ const steps = [
 		top: 24px;
 		bottom: 24px;
 		width: 1px;
-		background: linear-gradient(var(--ice), rgb(125 249 255 / 0.15));
+		background: linear-gradient(var(--accent), rgb(0 97 143 / 0.15));
 		transform-origin: top;
 		transition: scale 1400ms var(--ease-out) 200ms;
 	}
@@ -76,14 +71,14 @@ const steps = [
 		height: 48px;
 		border-radius: 50%;
 		background: var(--bg);
-		box-shadow: 0 0 0 1px var(--ice), 0 0 24px rgb(125 249 255 / 0.25);
+		box-shadow: 0 0 0 1px var(--accent), 0 0 24px rgb(0 97 143 / 0.25);
 		font-family: var(--mono);
 		font-size: 13px;
-		color: var(--ice);
+		color: var(--accent);
 	}
-	.when { display: block; padding-top: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+	.when { display: block; padding-top: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(10 15 20 / 0.62); }
 	h3 { margin: 10px 0 0; font-size: clamp(20px, 2vw, 24px); font-weight: 500; letter-spacing: -0.01em; }
-	.step p { margin: 10px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.72); text-wrap: pretty; }
+	.step p { margin: 10px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.6; color: rgb(10 15 20 / 0.72); text-wrap: pretty; }
 
 	@media (min-width: 860px) {
 		.steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
@@ -94,7 +89,7 @@ const steps = [
 			bottom: auto;
 			width: auto;
 			height: 1px;
-			background: linear-gradient(90deg, var(--ice), rgb(125 249 255 / 0.15));
+			background: linear-gradient(90deg, var(--accent), rgb(0 97 143 / 0.15));
 			transform-origin: left;
 		}
 		.step { padding-left: 0; padding-top: 76px; }

@@ -43,7 +43,8 @@
 
 	let mode: 'idle' | 'slide' | 'travel' = 'idle';
 	let raf = 0;
-	const blocked = () => html.classList.contains('intro-lock');
+	// con el loader o una demo abierta (Projects.astro) la página no se mueve
+	const blocked = () => html.classList.contains('intro-lock') || !!document.querySelector('dialog[open]');
 
 	// La foto del iceberg se pide en cuanto la página queda libre: tiene que estar lista cuando se abra la sección.
 	const warm = () => { const img = document.querySelector<HTMLImageElement>('#g-pain .bg img'); if (img) img.loading = 'eager'; };
@@ -73,6 +74,7 @@
 		const done = () => { mode = 'idle'; settledAt = performance.now(); };
 		if (!hasMorph(sections[from].id, sections[to].id)) return slide(place(), 1000, done, true);
 		cancelAnimationFrame(raf);
+		following = false;
 		mode = 'travel';
 		await morph(sections[from], sections[to], () => jump(place()));
 		done();
@@ -91,6 +93,7 @@
 	// --- Deslizamiento corto dentro de la página ----------------------------------
 	function slide(to: number, ms = SLIDE, onDone?: () => void, lock = false) {
 		cancelAnimationFrame(raf);
+		following = false;
 		const from = scrollY, dist = Math.min(maxScroll(), Math.max(0, to)) - from, t0 = performance.now();
 		mode = lock ? 'travel' : 'slide'; // lock: paso de sección, no se interrumpe
 		const f = (now: number) => {
@@ -106,7 +109,25 @@
 	// La inercia del trackpad sigue mandando eventos cada vez más pequeños cuando el gesto ya ha acabado: solo cuenta
 	// como gesto nuevo una pausa, un acelerón o una rueda que sigue girando sin perder fuerza.
 	let settledAt = 0, lastWheel = 0, lastDelta = 0, runStart = 0, fresh = false, push = 0;
-	let wheelTo = 0;
+	let tail = false; // inercia que queda del gesto que ha cambiado de sección: no debe mover la nueva
+	let wheelTo = 0, following = false;
+
+	/** Lleva la página hacia wheelTo repartiendo cada paso de rueda en unos pocos fotogramas. */
+	function follow() {
+		if (mode === 'slide' && following) return; // ya en marcha: solo ha cambiado el destino
+		mode = 'slide';
+		following = true;
+		let pos = scrollY, last = performance.now();
+		const f = (now: number) => {
+			pos += (wheelTo - pos) * (1 - Math.pow(0.72, Math.max(0, now - last) / 16.67));
+			last = now;
+			if (Math.abs(wheelTo - pos) < 0.5) pos = wheelTo;
+			jump(pos);
+			if (pos !== wheelTo) raf = requestAnimationFrame(f);
+			else { mode = 'idle'; following = false; }
+		};
+		raf = requestAnimationFrame(f);
+	}
 
 	function scrollableAncestor(el: Element | null, dy: number) {
 		for (; el && el !== html && el !== document.body; el = el.parentElement) {
@@ -124,6 +145,7 @@
 			lastWheel = performance.now();
 			lastDelta = Math.abs(e.deltaY);
 			fresh = false;
+			tail = true;
 			runStart = lastWheel;
 			return;
 		}
@@ -140,6 +162,8 @@
 		else if (!fresh && abs >= 40 && abs >= lastDelta && now - Math.max(runStart, settledAt) > 450) { fresh = true; push = 0; }
 		lastWheel = now;
 		lastDelta = abs;
+		if (fresh) tail = false;
+		if (tail) return;
 
 		if (atEdge(dir)) {
 			if (!fresh) return;
@@ -147,13 +171,14 @@
 			if (Math.abs(push) > 16) { fresh = false; step(dir); }
 			return;
 		}
-		// dentro de una sección alta: scroll suave sin pasarse del borde
+		// dentro de una sección alta (o hacia el footer): la página sigue al gesto, sin pasarse del borde
 		fresh = false;
 		runStart = now;
 		const r = range(current());
 		if (mode !== 'slide') wheelTo = scrollY;
+		else if (!following) { cancelAnimationFrame(raf); wheelTo = scrollY; }
 		wheelTo = Math.min(r.end, Math.max(r.top, wheelTo + dy));
-		slide(wheelTo, 420);
+		follow();
 	}, { passive: false });
 
 	// --- Táctil ------------------------------------------------------------------------
@@ -161,7 +186,7 @@
 	let touchRange = { top: 0, end: 0 };
 	addEventListener('touchstart', (e) => {
 		touching = true;
-		if (mode === 'slide') { cancelAnimationFrame(raf); mode = 'idle'; }
+		if (mode === 'slide') { cancelAnimationFrame(raf); following = false; mode = 'idle'; }
 		tx = e.touches[0].clientX;
 		ty = e.touches[0].clientY;
 		gesture = e.touches.length > 1 || reduce.matches || (visualViewport?.scale ?? 1) > 1.01 ? 'native' : 'none';

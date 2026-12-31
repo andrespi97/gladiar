@@ -1,0 +1,9 @@
+/* Marco mínimo de cada demo: se abren dentro de una ventana de la web (src/components/Projects.astro).
+   El interior (.pf-stage) es de cada producto y no hereda nada de aquí. */
+:root { --pf-line: rgb(10 15 20 / 0.14); --pf-text: #0a0f14; --pf-text-dim: rgb(10 15 20 / 0.65); --pf-accent: #00618f; color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.pf { margin: 0; background: #e4f3f8; color: var(--pf-text); font-family: system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.pf-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 16px; }
+.pf-stage { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid var(--pf-line); isolation: isolate; }
+@media (max-width: 640px) { .pf-wrap { padding: 8px; } }

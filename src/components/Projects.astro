@@ -1,0 +1,273 @@
+---
+// Demos que se pueden probar. Textos para clientes: qué consigue su negocio, sin explicar cómo está hecho.
+// En la tarjeta se ve un vídeo mudo de la demo real (600×410 a 2x). Al pulsar se abre la demo de verdad:
+// cada una es una página suelta en public/demos/<slug>/; aquí se abre en una ventana, sin salir de la web.
+import { Picture } from 'astro:assets';
+import { url } from '../site';
+import escaner from '../assets/proyectos/escaner.jpg';
+import escanerV from '../assets/proyectos/escaner.mp4';
+import sara from '../assets/proyectos/sara.jpg';
+import saraV from '../assets/proyectos/sara.mp4';
+import charlador from '../assets/proyectos/charlador.jpg';
+import charladorV from '../assets/proyectos/charlador.mp4';
+import ads from '../assets/proyectos/anuncios.jpg';
+import adsV from '../assets/proyectos/anuncios.mp4';
+
+const projects = [
+	{ slug: 'charlador', img: charlador, video: charladorV, t: 'El teléfono se contesta solo', d: 'Atiende las llamadas de tu negocio y apunta las citas o reservas, aunque estés a tope.', note: 'Voces generadas con IA.' },
+	{ slug: 'escaner', img: escaner, video: escanerV, t: 'Facturas que se apuntan solas', d: 'Sueltas la factura y los datos se rellenan. Tú solo revisas y confirmas.' },
+	{ slug: 'sara', img: sara, video: saraV, t: 'Un asistente que conoce tu empresa', d: 'Le preguntas quién te debe dinero o quién está de vacaciones y te contesta al momento.' },
+	{ slug: 'anuncios', img: ads, video: adsV, t: 'Tus anuncios, bajo control', d: 'Revisa tus campañas y te propone qué cambiar. Tú decides con un clic.' },
+];
+---
+
+<section class="section proj-sec" id="g-proyectos" data-snap tabindex="-1">
+	<div class="wrap">
+		<h2 class="sec-title" data-split>Qué sabemos hacer</h2>
+		<div class="cards" data-reveal-stagger>
+			{projects.map((p) => (
+				<div>
+					<a class="card-demo" href={url(`/demos/${p.slug}/index.html`)} target="_blank" data-demo data-title={p.t} data-note={p.note}>
+						<span class="pan">
+							<span class="shot">
+								<Picture src={p.img} formats={['avif', 'webp']} widths={[480, 760, 1200]} sizes="(min-width: 720px) min(46vw, 480px), 90vw" alt="" loading="lazy" decoding="async" />
+								<video src={p.video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+							</span>
+						</span>
+						<h3>{p.t}</h3>
+						<p>{p.d}</p>
+						<span class="see">Verla funcionar <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+					</a>
+				</div>
+			))}
+		</div>
+		<p class="fine">Son demos con datos inventados.</p>
+	</div>
+
+	<dialog class="demo" aria-labelledby="demo-title">
+		<header class="bar">
+			<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+			<div class="head">
+				<h3 id="demo-title"></h3>
+				<p>Simulación con datos inventados. <span class="demo-note"></span></p>
+			</div>
+			<button type="button" class="b" data-restart>Empezar de nuevo</button>
+			<a class="b go" href="#g-final">Quiero algo así</a>
+			<button type="button" class="b x" data-close aria-label="Cerrar demo">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+			</button>
+		</header>
+		<div class="stage">
+			<iframe title="Demo" allow="autoplay" inert></iframe>
+			<!-- portada con el play: tapa la demo hasta que se pone en marcha -->
+			<div class="cover">
+				<img alt="" />
+				<button type="button" class="play" data-play aria-label="Ver la demo en marcha" autofocus>
+					<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" /></svg>
+				</button>
+			</div>
+		</div>
+	</dialog>
+</section>
+
+<style>
+	.proj-sec { background: var(--bg); }
+	.cards { display: grid; gap: 56px 28px; margin-top: 48px; }
+	@media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+
+	/* ---------- Tarjeta: la demo en marcha sobre un panel claro y el texto debajo ---------- */
+	.card-demo { display: block; color: inherit; text-decoration: none; }
+	.card-demo:focus-visible { border-radius: var(--radius); outline-offset: 8px; }
+	.pan { display: grid; place-items: center; margin-bottom: 22px; padding: clamp(14px, 2vw, 26px); border-radius: var(--radius); background: #e4f3f8; transition: background-color 300ms ease-out; }
+	.shot { position: relative; display: block; width: 100%; aspect-ratio: 600 / 410; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgb(0 48 73 / 0.14); transition: scale 400ms var(--ease-out); }
+	.card-demo:hover .pan, .card-demo:focus-visible .pan { background: #cdeef7; }
+	.card-demo:hover .shot, .card-demo:focus-visible .shot { scale: 1.035; }
+	.shot :global(picture), .shot :global(img), .shot video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+	.shot video { opacity: 0; transition: opacity 300ms ease-out; }
+	.shot video.on { opacity: 1; }
+	.card-demo h3 { margin: 0; font-size: clamp(20px, 2vw, 24px); font-weight: 500; letter-spacing: -0.015em; }
+	.card-demo p { margin: 8px 0 14px; max-width: 44ch; font-size: 16px; line-height: 1.55; color: rgb(10 15 20 / 0.72); text-wrap: pretty; }
+	.see { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--accent); }
+	.bar { display: flex; align-items: center; gap: 7px; }
+	.bar i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: rgb(10 15 20 / 0.18); }
+	.fine { margin: 28px 0 0; font-size: 14px; color: rgb(10 15 20 / 0.65); }
+
+	/* ---------- Ventana ampliada ---------- */
+	.demo {
+		box-sizing: border-box;
+		width: min(1280px, 100vw - 32px);
+		max-width: none;
+		height: min(900px, 100dvh - 32px);
+		max-height: none;
+		padding: 0;
+		border: 0;
+		border-radius: 18px;
+		overflow: hidden;
+		background: #fff;
+		color: var(--ink);
+		box-shadow: 0 30px 90px rgb(0 20 35 / 0.35);
+	}
+	.demo[open] { display: flex; flex-direction: column; }
+	.demo::backdrop { background: rgb(0 30 46 / 0.6); animation: dim 300ms ease-out; }
+	@keyframes dim { from { opacity: 0; } }
+	.demo .bar { padding: 10px 10px 10px 18px; border-bottom: 1px solid rgb(10 15 20 / 0.12); }
+	.head { flex: 1; min-width: 0; padding-left: 10px; }
+	.head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+	.head p { margin: 1px 0 0; font-size: 13px; line-height: 1.4; color: rgb(10 15 20 / 0.68); }
+	.b {
+		flex: none;
+		display: inline-grid;
+		place-items: center;
+		box-sizing: border-box;
+		height: 44px;
+		padding: 0 16px;
+		border: 0;
+		border-radius: 12px;
+		background: rgb(10 15 20 / 0.07);
+		color: var(--ink);
+		font: 500 14px/1 var(--sans);
+		text-decoration: none;
+		cursor: pointer;
+		transition: background-color 150ms ease-out;
+	}
+	.b:hover { background: rgb(10 15 20 / 0.13); }
+	.b.go { background: var(--navy); color: #fff; font-weight: 600; }
+	.b.x { width: 44px; padding: 0; }
+	.demo:not(.is-on) [data-restart] { visibility: hidden; }
+
+	.stage { position: relative; flex: 1; min-height: 0; background: #e4f3f8; }
+	.stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+	.cover { position: absolute; inset: 0; display: grid; place-items: center; background: #e4f3f8; transition: opacity 350ms ease-out, visibility 0s 350ms; }
+	.cover::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgb(0 48 73 / 0.4); }
+	.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+	.is-on .cover { opacity: 0; visibility: hidden; }
+	.play {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 92px;
+		height: 92px;
+		padding: 0 0 0 4px;
+		border: 0;
+		border-radius: 50%;
+		background: var(--ice);
+		color: var(--navy);
+		cursor: pointer;
+		box-shadow: 0 10px 40px rgb(0 48 73 / 0.35);
+		transition: scale 200ms var(--ease-out);
+	}
+	.play:hover { scale: 1.07; }
+	.play:active { scale: 0.97; }
+
+	@media (max-width: 700px) {
+		.demo { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+		.demo .bar { flex-wrap: wrap; padding: 12px; }
+		.demo .bar i { display: none; }
+		.head { flex: 1 0 calc(100% - 54px); order: -2; max-width: calc(100% - 54px); padding: 0; }
+		.b.x { order: -1; }
+		.b:not(.x) { flex: 1; }
+		.demo:not(.is-on) [data-restart] { display: none; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.pan, .shot, .play, .cover { transition: none; }
+		.card-demo:hover .shot, .card-demo:focus-visible .shot, .play:hover { scale: none; }
+		.demo::backdrop { animation: none; }
+	}
+</style>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('dialog.demo')!;
+	const frame = dialog.querySelector('iframe')!;
+	const cover = dialog.querySelector<HTMLImageElement>('.cover img')!;
+	const title = dialog.querySelector('#demo-title')!;
+	const note = dialog.querySelector('.demo-note')!;
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+	type DemoWindow = Window & { demoPlay?: () => void; demoReset?: () => void };
+	const demo = () => frame.contentWindow as DemoWindow;
+
+	// Los vídeos de las tarjetas solo corren mientras se ven, y nunca si se pide menos movimiento.
+	const videos = [...document.querySelectorAll<HTMLVideoElement>('.shot video')];
+	const seen = new Set<Element>();
+	const sync = (v: HTMLVideoElement) => {
+		if (seen.has(v) && !dialog.open && !reduce.matches) v.play().catch(() => {}); // sin permiso se queda la imagen
+		else v.pause();
+	};
+	const io = new IntersectionObserver((es) => es.forEach((e) => {
+		e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+		sync(e.target as HTMLVideoElement);
+	}), { threshold: 0.35 });
+	videos.forEach((v) => {
+		v.addEventListener('playing', () => v.classList.add('on'));
+		io.observe(v);
+	});
+	reduce.addEventListener('change', () => videos.forEach((v) => { if (reduce.matches) v.classList.remove('on'); sync(v); }));
+
+	let card: HTMLElement | null = null;
+	let loaded: Promise<void> = Promise.resolve();
+	let closing = false;
+
+	// La ventana crece desde la tarjeta pulsada y, al cerrar, vuelve a ella.
+	function grow(back: boolean) {
+		if (reduce.matches || !card) return null;
+		const a = card.getBoundingClientRect(), b = dialog.getBoundingClientRect();
+		const from = { transformOrigin: '0 0', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, opacity: 0.4 };
+		const to = { transformOrigin: '0 0', transform: 'none', opacity: 1 };
+		return dialog.animate(back ? [to, from] : [from, to], { duration: back ? 300 : 460, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+	}
+
+	document.querySelectorAll<HTMLAnchorElement>('a[data-demo]').forEach((a) => a.addEventListener('click', (e) => {
+		if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // en otra pestaña, como cualquier enlace
+		e.preventDefault();
+		card = a.querySelector<HTMLElement>('.shot');
+		videos.forEach((v) => v.pause());
+		title.textContent = frame.title = a.dataset.title ?? '';
+		note.textContent = a.dataset.note ?? '';
+		const img = a.querySelector('img')!;
+		cover.src = img.currentSrc || img.src;
+		dialog.classList.remove('is-on');
+		frame.inert = true;
+		loaded = new Promise((ok) => {
+			const on = () => {
+				if (demo().location.href === 'about:blank') return; // la página vacía de la demo anterior
+				frame.removeEventListener('load', on);
+				ok();
+			};
+			frame.addEventListener('load', on);
+		});
+		demo().location.replace(a.href); // replace: no deja una entrada en el historial del navegador
+		dialog.showModal();
+		grow(false);
+	}));
+
+	dialog.querySelector('[data-play]')!.addEventListener('click', async () => {
+		// el sonido ambiente taparía las voces de la demo
+		document.querySelector<HTMLButtonElement>('#sound-btn[aria-pressed="true"]')?.click();
+		await loaded;
+		if (!dialog.open || closing) return;
+		frame.inert = false;
+		dialog.classList.add('is-on');
+		frame.focus();
+		demo().demoPlay?.();
+	});
+	dialog.querySelector('[data-restart]')!.addEventListener('click', () => {
+		demo().demoReset?.();
+		demo().demoPlay?.();
+	});
+
+	async function shut() {
+		if (closing) return;
+		closing = true;
+		await grow(true)?.finished.catch(() => {});
+		dialog.close();
+	}
+	dialog.querySelector('[data-close]')!.addEventListener('click', shut);
+	dialog.addEventListener('cancel', (e) => { e.preventDefault(); shut(); }); // tecla Esc
+	dialog.addEventListener('click', (e) => { if (e.target === dialog) shut(); }); // clic fuera
+	dialog.querySelector('.go')!.addEventListener('click', () => dialog.close()); // y SectionSnap lleva al formulario
+	dialog.addEventListener('close', () => {
+		closing = false;
+		videos.forEach(sync);
+		demo().location.replace('about:blank'); // para el audio
+	});
+</script>

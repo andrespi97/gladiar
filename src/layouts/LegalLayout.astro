@@ -36,19 +36,19 @@ const { title, description, updated } = Astro.props;
 		margin: 0 auto;
 		padding: 28px var(--pad-x);
 	}
-	.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 600; letter-spacing: 0.24em; font-size: 15px; }
+	.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: 0.24em; font-size: 15px; }
 	/* el logo viaja entre páginas (en la home se nombra al salir, ver Nav.astro) */
-	.brand img { view-transition-name: brand; }
-	.back { color: rgba(255, 255, 255, 0.7); font-size: 14px; text-decoration: none; }
-	.back:hover { color: var(--ice); }
+	.brand img { view-transition-name: brand; filter: brightness(0); }
+	.back { color: rgb(10 15 20 / 0.7); font-size: 14px; text-decoration: none; }
+	.back:hover { color: var(--accent); }
 	.legal { max-width: 760px; margin: 0 auto; padding: 48px var(--pad-x) 96px; outline: none; }
 	h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 500; letter-spacing: -0.02em; }
-	.updated { margin: 12px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.5); }
-	.prose { margin-top: 40px; font-size: 16px; line-height: 1.75; color: rgba(255, 255, 255, 0.8); }
-	.prose :global(h2) { margin: 40px 0 12px; font-size: 20px; font-weight: 600; color: #fff; }
+	.updated { margin: 12px 0 0; font-size: 13px; color: rgb(10 15 20 / 0.62); }
+	.prose { margin-top: 40px; font-size: 16px; line-height: 1.75; color: rgb(10 15 20 / 0.8); }
+	.prose :global(h2) { margin: 40px 0 12px; font-size: 20px; font-weight: 600; color: var(--ink); }
 	.prose :global(p), .prose :global(ul) { margin: 0 0 16px; }
-	.prose :global(a) { color: var(--ice); }
+	.prose :global(a) { color: var(--accent); }
 	.prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; }
-	.prose :global(th), .prose :global(td) { padding: 10px 12px; border-bottom: 1px solid rgb(255 255 255 / 0.14); text-align: left; vertical-align: top; }
-	.prose :global(.todo) { padding: 1px 6px; border-radius: 4px; background: rgb(255 200 0 / 0.15); color: #ffd666; }
+	.prose :global(th), .prose :global(td) { padding: 10px 12px; border-bottom: 1px solid rgb(10 15 20 / 0.14); text-align: left; vertical-align: top; }
+	.prose :global(.todo) { padding: 1px 6px; border-radius: 4px; background: rgb(255 200 0 / 0.25); color: #6b4a00; }
 </style>

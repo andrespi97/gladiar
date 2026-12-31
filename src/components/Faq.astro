@@ -30,10 +30,10 @@ import { FAQ } from '../site';
 		.faq-grid { grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
 		.faq-head { position: sticky; top: 120px; }
 	}
-	.sec-lead a { color: var(--ice); text-underline-offset: 4px; }
+	.sec-lead a { color: var(--accent); text-underline-offset: 4px; }
 
-	.faq { border-top: 1px solid rgb(255 255 255 / 0.14); }
-	details { border-bottom: 1px solid rgb(255 255 255 / 0.14); }
+	.faq { border-top: 1px solid rgb(10 15 20 / 0.14); }
+	details { border-bottom: 1px solid rgb(10 15 20 / 0.14); }
 	summary {
 		display: flex;
 		justify-content: space-between;
@@ -47,17 +47,17 @@ import { FAQ } from '../site';
 		transition: color 150ms ease-out;
 	}
 	summary::-webkit-details-marker { display: none; }
-	summary:hover { color: var(--ice); }
+	summary:hover { color: var(--accent); }
 	summary:focus-visible { outline-offset: 6px; border-radius: 4px; }
 
 	/* «+» que gira a «×» al abrir */
-	.ico { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28); transition: rotate 300ms var(--ease-out), background-color 300ms ease-out; }
+	.ico { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(10 15 20 / 0.28); transition: rotate 300ms var(--ease-out), background-color 300ms ease-out; }
 	.ico::before,
 	.ico::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; }
 	.ico::after { rotate: 90deg; }
 	details[open] .ico { rotate: 45deg; background: var(--ice); color: var(--navy); box-shadow: none; }
 
-	.ans p { margin: 0; padding: 0 56px 26px 0; font-size: 15px; line-height: 1.7; color: rgba(255, 255, 255, 0.72); text-wrap: pretty; }
+	.ans p { margin: 0; padding: 0 56px 26px 0; font-size: 15px; line-height: 1.7; color: rgb(10 15 20 / 0.72); text-wrap: pretty; }
 
 	/* Apertura animada donde el navegador lo permite (interpolate-size / ::details-content) */
 	@supports (interpolate-size: allow-keywords) {

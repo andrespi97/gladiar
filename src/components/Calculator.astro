@@ -48,8 +48,8 @@ const pct = (s: (typeof sliders)[number]) => `${((s.value - s.min) / (s.max - s.
 </section>
 
 <style>
-	.calc-sec { background: linear-gradient(180deg, var(--bg) 0%, var(--navy) 100%); }
-	.sec-title span { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+	.calc-sec { background: var(--bg); }
+	.sec-title span { text-decoration: underline; text-decoration-color: rgb(10 15 20 / 0.4); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 
 	.calc { display: grid; gap: 28px; margin-top: 48px; }
 	@media (min-width: 760px) {
@@ -58,7 +58,7 @@ const pct = (s: (typeof sliders)[number]) => `${((s.value - s.min) / (s.max - s.
 
 	.sl { margin-bottom: 24px; }
 	.sl label { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 6px; }
-	.sl output { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ice); }
+	.sl output { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); }
 
 	/* Slider propio: pista con relleno hasta el valor (--p lo actualiza el script) */
 	.sl input[type='range'] {
@@ -73,10 +73,10 @@ const pct = (s: (typeof sliders)[number]) => `${((s.value - s.min) / (s.max - s.
 	.sl input[type='range']::-webkit-slider-runnable-track {
 		height: 6px;
 		border-radius: 999px;
-		background: linear-gradient(90deg, var(--ice) var(--p), rgb(255 255 255 / 0.16) var(--p));
+		background: linear-gradient(90deg, var(--accent) var(--p), rgb(10 15 20 / 0.16) var(--p));
 	}
-	.sl input[type='range']::-moz-range-track { height: 6px; border-radius: 999px; background: rgb(255 255 255 / 0.16); }
-	.sl input[type='range']::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--ice); }
+	.sl input[type='range']::-moz-range-track { height: 6px; border-radius: 999px; background: rgb(10 15 20 / 0.16); }
+	.sl input[type='range']::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--accent); }
 	.sl input[type='range']::-webkit-slider-thumb {
 		-webkit-appearance: none;
 		width: 22px;
@@ -84,8 +84,8 @@ const pct = (s: (typeof sliders)[number]) => `${((s.value - s.min) / (s.max - s.
 		margin-top: -8px;
 		border: 0;
 		border-radius: 50%;
-		background: #fff;
-		box-shadow: 0 0 0 5px rgb(125 249 255 / 0.25), 0 2px 8px rgb(0 0 0 / 0.4);
+		background: var(--navy);
+		box-shadow: 0 0 0 5px rgb(0 97 143 / 0.25), 0 2px 8px rgb(0 0 0 / 0.2);
 		transition: box-shadow 150ms ease-out, scale 150ms ease-out;
 	}
 	.sl input[type='range']::-moz-range-thumb {
@@ -93,21 +93,21 @@ const pct = (s: (typeof sliders)[number]) => `${((s.value - s.min) / (s.max - s.
 		height: 22px;
 		border: 0;
 		border-radius: 50%;
-		background: #fff;
-		box-shadow: 0 0 0 5px rgb(125 249 255 / 0.25), 0 2px 8px rgb(0 0 0 / 0.4);
+		background: var(--navy);
+		box-shadow: 0 0 0 5px rgb(0 97 143 / 0.25), 0 2px 8px rgb(0 0 0 / 0.2);
 	}
 	.sl input[type='range']:hover::-webkit-slider-thumb,
-	.sl input[type='range']:active::-webkit-slider-thumb { box-shadow: 0 0 0 9px rgb(125 249 255 / 0.3), 0 2px 8px rgb(0 0 0 / 0.4); }
+	.sl input[type='range']:active::-webkit-slider-thumb { box-shadow: 0 0 0 9px rgb(0 97 143 / 0.3), 0 2px 8px rgb(0 0 0 / 0.2); }
 	.sl input[type='range']:focus-visible { outline: none; }
-	.sl input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px var(--ice); }
-	.sl input[type='range']:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px var(--ice); }
+	.sl input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--accent); }
+	.sl input[type='range']:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--accent); }
 	.hint { font-size: 14px; line-height: 22px; opacity: 0.75; margin: 4px 0 0; text-wrap: pretty; }
 
 	.loss {
 		padding: 34px 28px;
 		text-align: center;
-		background: rgba(255, 255, 255, 0.08);
-		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 12px 40px rgba(0, 20, 35, 0.35);
+		background: #f5f8fa;
+		box-shadow: 0 0 0 1px rgb(10 15 20 / 0.12), 0 12px 40px rgba(0, 20, 35, 0.08);
 	}
 	.loss small { font-size: 13px; opacity: 0.75; }
 	.loss b {
@@ -118,7 +118,7 @@ const pct = (s: (typeof sliders)[number]) => `${((s.value - s.min) / (s.max - s.
 		font-size: clamp(38px, 5.4vw, 56px);
 		font-weight: 600;
 		letter-spacing: -0.02em;
-		color: #fff;
+		color: var(--ink);
 		font-variant-numeric: tabular-nums;
 	}
 	.loss > span { display: block; font-size: 13px; opacity: 0.75; }
